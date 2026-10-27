@@ -1,0 +1,709 @@
+.F.FFFF.FFF......FF.FF.....F..F..F..F....FF...FF....................F... [ 81%]
+.F........F.....                                                         [100%]
+=================================== FAILURES ===================================
+____________________ test_loop_clean_converges_and_freezes _____________________
+
+    def test_loop_clean_converges_and_freezes():
+        loop = _mk_loop(QuadraticModel(chain_hessian(N_AT)))
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a6556a120>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+_____________________ test_loop_quarantines_branch_suspect _____________________
+
+    def test_loop_quarantines_branch_suspect():
+        loop = _mk_loop(QuadraticModel(chain_hessian(N_AT)),
+                        inj={"p_fast": {"occ_flip": True}})
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a6556b3e0>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+________________ test_loop_tightens_mode_under_systematic_error ________________
+
+    def test_loop_tightens_mode_under_systematic_error():
+        loop = _mk_loop(QuadraticModel(chain_hessian(N_AT)),
+                        inj={"p_fast": {"grid_like": np.full(N_DOF, 1e-3)}})
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a655b0ce0>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+___________________________ test_loop_max_rounds_cap ___________________________
+
+    def test_loop_max_rounds_cap():
+        # truncation-dominated target directions keep demanding work: max_rounds
+        from aqmr.synth import QuarticModel
+        loop = _mk_loop(QuarticModel(chain_hessian(N_AT), quartic=500.0),
+                        budget=Budget(max_gradient_calls=200, max_rounds=2))
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a655b2690>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+_______________________________ test_report_dump _______________________________
+
+tmp_path = PosixPath('/home/ruigengji/AQMR/experiments/2026-10-19_review_fix/pytest_tmp_before/test_report_dump0')
+
+    def test_report_dump(tmp_path):
+        loop = _mk_loop(QuadraticModel(chain_hessian(N_AT)))
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a65184050>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+___________________ test_holdout_residual_triggers_add_probe ___________________
+
+    def test_holdout_residual_triggers_add_probe():
+        """Underfit recovery (6 random probes of an 18-dof delocalized Hessian)
+        must be caught by the holdout residual and pull a reserve direction."""
+        from aqmr.synth import random_hessian
+        loop = _mk_loop(QuadraticModel(random_hessian(N_AT, seed=21)),
+                        recovery=PriorLSRecovery(),
+                        reserve=random_directions(N_DOF, 8, seed=77),
+                        budget=Budget(max_gradient_calls=300, max_rounds=4))
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a655b2780>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+_______________ test_negative_curve_followup_adds_mode_direction _______________
+
+    def test_negative_curve_followup_adds_mode_direction():
+        """One negative internal mode -> its Cartesian direction becomes a
+        follow-up probe (O1NumHess negative-eigenvalue protocol)."""
+        from aqmr.vib import internal_basis
+        geom = synthetic_geometry(N_AT, seed=2)
+        B = internal_basis(geom.coords_bohr, geom.masses)
+        d = np.linspace(0.3, 0.6, B.shape[1])
+>       H_neg = B @ np.diag(np.concatenate(([-0.05], d))) @ B.T
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 13 is different from 12)
+
+tests/test_controller.py:205: ValueError
+______________ test_final_recovery_failure_is_reported_not_raised ______________
+
+    def test_final_recovery_failure_is_reported_not_raised():
+        """FullCartesian with a partial probe set: the report must degrade to an
+        unverified-claim entry instead of crashing."""
+        loop = _mk_loop(QuadraticModel(chain_hessian(N_AT)),
+                        recovery=FullCartesianRecovery())
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests/test_controller.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:299: in run
+    if self._diagnostics_phase():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:394: in _diagnostics_phase
+    self._diagnose(ps)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.controller.AqmrLoop object at 0x7f2a65ec40e0>
+ps = ProbeState(direction=Direction(vec=array([-0.0835618 ,  0.12983458,  0.17807362,  0.18906443,  0.65555548,
+       -0.5...d': 1, 'index': 0}), h=0.005, sided='double', mode_label='p_fast', frozen=False, valid=True, diagnostics=None, note='')
+
+    def _diagnose(self, ps: ProbeState) -> None:
+        """h-scan (two points) at the working mode plus one ref-mode response;
+        everything charged as 'diagnostic' and budget-guarded."""
+        scan = [self._response(ps, phase="probe")]
+        h2 = self._next_h(ps.h)
+        if h2 < ps.h and self.tracker.can_spend(ps.mode_label):
+            r2 = self.driver.response(ps.direction.vec, h2, ps.mode_label,
+                                      sided=ps.sided, phase="diagnostic")
+            scan.append(r2)
+        y_ref = None
+        if ps.mode_label != self.ref_mode and self.tracker.can_spend(self.ref_mode):
+            rr = self.driver.response(ps.direction.vec, ps.h, self.ref_mode,
+                                      sided=ps.sided, phase="diagnostic")
+            y_ref = rr.y
+        # energy-gradient consistency: needs E at R (one cached call per mode)
+        e_plus = scan[0].points.get(+1)
+        e_minus = scan[0].points.get(-1)
+        if e_plus is not None and e_minus is not None \
+                and self.tracker.can_spend(ps.mode_label):
+            g0r = self.driver.g0(ps.mode_label)
+            if g0r.state.energy is not None \
+                    and e_plus.state.energy is not None \
+                    and e_minus.state.energy is not None:
+>               dd.energy_grad_resid = energy_gradient_consistency(
+                ^^
+                    scan[0], e_plus.state.energy, g0r.state.energy,
+                    e_minus.state.energy)
+E               UnboundLocalError: cannot access local variable 'dd' where it is not associated with a value
+
+src/aqmr/controller.py:262: UnboundLocalError
+_______________________ test_classify_config_systematic ________________________
+
+    def test_classify_config_systematic():
+        # grid-like bias at p_fast only: h-independent response shift
+        H = chain_hessian(6)
+        d = _driver(QuadraticModel(H),
+                    {"p_fast": {"grid_like": np.full(18, 1e-3)}})
+        v = _unit(18, 3)
+        dd = build_diagnostics(v, "p_fast",
+                               _scan(d, v, P_FAST, (1e-2, 5e-3, 1e-3)),
+                               ref_response=d.response(v, 1e-2, P_REF).y)
+        classify(dd, THR, in_target_subspace=True)
+>       assert dd.label == "CONFIG"
+E       AssertionError: assert 'INSUFFICIENT' == 'CONFIG'
+E         
+E         - CONFIG
+E         + INSUFFICIENT
+
+tests/test_diagnostics_state.py:87: AssertionError
+_____________________________ test_classify_stable _____________________________
+
+    def test_classify_stable():
+        H = chain_hessian(6)
+        d = _driver(QuadraticModel(H))
+        v = _unit(18, 4)
+        dd = build_diagnostics(v, "p_fast", _scan(d, v, P_FAST, (1e-2, 5e-3)),
+                               ref_response=d.response(v, 1e-2, P_REF).y)
+        classify(dd, THR, in_target_subspace=True)
+>       assert dd.label == "STABLE"
+E       AssertionError: assert 'INSUFFICIENT' == 'STABLE'
+E         
+E         - STABLE
+E         + INSUFFICIENT
+
+tests/test_diagnostics_state.py:98: AssertionError
+________________ test_lightweight_state_check_catches_occ_flip _________________
+
+    def test_lightweight_state_check_catches_occ_flip():
+        H = chain_hessian(6)
+        d = _driver(QuadraticModel(H), {"p_fast": {"occ_flip": True}})
+        r = d.response(_unit(18, 6), 1e-3, P_FAST)
+>       ok, ev = lightweight_check(list(r.points.values()), THR)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_diagnostics_state.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/state.py:41: in lightweight_check
+    "all_converged": all(s.converged is not False for s in states),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7f2a651854b0>
+
+>       "all_converged": all(s.converged is not False for s in states),
+                             ^^^^^^^^^^^
+        "patterns": [occupation_pattern(s.occupations) for s in states],
+    }
+E   AttributeError: 'GradientResult' object has no attribute 'converged'
+
+src/aqmr/state.py:41: AttributeError
+___________________________ test_symmetry_signatures ___________________________
+
+    def test_symmetry_signatures():
+        H = chain_hessian(6)
+        # grid-like: s(h) ~ 1/h
+        d = _driver(QuadraticModel(H),
+                    {"p_fast": {"grid_like": np.full(18, 5e-3)}})
+        v = _unit(18, 7)
+        vals = []
+        for h in (1e-2, 1e-3):
+            r = d.response(v, h, P_FAST)
+            g0 = np.zeros(18)   # exact at the reference geometry
+            vals.append(symmetry_value(r.points[+1].gradient,
+                                       r.points[-1].gradient, g0, h))
+>       assert vals[0] / vals[1] == pytest.approx(10.0, rel=0.01)
+               ^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: float division by zero
+
+tests/test_diagnostics_state.py:132: ZeroDivisionError
+_____________________ test_prior_ls_exact_when_H0_is_truth _____________________
+
+    def test_prior_ls_exact_when_H0_is_truth():
+        n_at = 6
+        H = random_hessian(n_at, seed=8)
+        geom = synthetic_geometry(n_at, seed=1)
+        ds = random_directions(18, 7, seed=3)
+        probes = [(d.vec, H @ d.vec) for d in ds]
+        for lam in (1e-12, 1e-2, 1.0):
+            rec = PriorLSRecovery(H0=H, lam=lam).fit(probes, geom)
+>           assert np.allclose(rec.H, H, atol=1e-8)
+E           AssertionError: assert False
+E            +  where False = <function allclose at 0x7f2a65e0b5f0>(array([[ 1.31369876e+01, -1.08683759e+00,  9.77679536e-02,\n         8.85862224e-01, -1.01113961e+00, -2.05941874e-01,\n...        -2.82876141e-01, -1.50347757e+00,  3.95018784e-01,\n         3.17030864e-01,  2.00061035e+00,  1.31342773e+01]]), array([[ 1.31355594e+01, -1.08676891e+00,  9.79176462e-02,\n         8.85902401e-01, -1.01117172e+00, -2.05833188e-01,\n...        -2.82381299e-01, -1.50340317e+00,  3.94962868e-01,\n         3.16983707e-01,  2.00005802e+00,  1.31355594e+01]]), atol=1e-08)
+E            +    where <function allclose at 0x7f2a65e0b5f0> = np.allclose
+E            +    and   array([[ 1.31369876e+01, -1.08683759e+00,  9.77679536e-02,\n         8.85862224e-01, -1.01113961e+00, -2.05941874e-01,\n...        -2.82876141e-01, -1.50347757e+00,  3.95018784e-01,\n         3.17030864e-01,  2.00061035e+00,  1.31342773e+01]]) = Recovered(H=array([[ 1.31369876e+01, -1.08683759e+00,  9.77679536e-02,\n         8.85862224e-01, -1.01113961e+00, -2.05...+00,  3.95018784e-01,\n         3.17030864e-01,  2.00061035e+00,  1.31342773e+01]]), info={'n_probes': 7, 'lam': 1e-12}).H
+
+tests/test_recovery_vib_metrics.py:54: AssertionError
+_______________________ test_fp32hess_adapter_crosscheck _______________________
+
+    def test_fp32hess_adapter_crosscheck():
+        try:
+            from aqmr.systems import load_fp32hess
+            load_fp32hess()
+        except ImportError:
+            pytest.skip("fp32hess not importable")
+        n_at = 6
+        H = chain_hessian(n_at)
+        geom = synthetic_geometry(n_at, seed=4)
+        axes = cartesian_directions(18)
+        probes = [(d.vec, H @ d.vec) for d in axes]
+>       rec = FP32HessRecovery(r_c_ang=6.0, k=0).fit(probes, geom)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_recovery_vib_metrics.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.recovery.FP32HessRecovery object at 0x7f2a5c9154c0>
+probes = [(array([1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0.]), array([0.5 , 0.  , 0.  , 0.0... , 0.  , 0.05, 0.  , 0.  , 0.5 , 0.  , 0.  , 0.05, 0.  , 0.  ,
+       0.01, 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ])), ...]
+geometry = Geometry(atoms=('C', 'H', 'H', 'C', 'H', 'H'), coords_ang=array([[ 1.32916832,  0.03398266,  1.42873112],
+       [-1.2...664524, -0.06853943],
+       [-0.20851117,  0.86684015,  1.452459  ],
+       [-0.39082262,  1.40679861,  1.28707916]]))
+
+    def fit(self, probes, geometry):
+        from .systems import load_fp32hess
+        fp = load_fp32hess()
+        if self.r_c_ang is None:
+            raise ValueError(
+                "FP32HessRecovery needs r_c_ang; candidate values come from "
+                "the A0 calibration (O1NumHess uses r_vdW_i + r_vdW_j + 1 bohr)"
+            )
+        U = np.array([np.asarray(v, float) for v, _ in probes]).T
+        Y = np.array([np.asarray(y, float) for _, y in probes]).T
+>       H, info = fp.recover(geometry.coords_bohr, U, Y, self.r_c_ang, self.k)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'module' object is not callable
+
+src/aqmr/recovery.py:114: TypeError
+______________________ test_vib_analysis_uniform_diagonal ______________________
+
+    def test_vib_analysis_uniform_diagonal():
+        # all-carbon geometry, H = c I -> every internal mode has one wavenumber
+        from aqmr.systems import Geometry
+        rng = np.random.default_rng(7)
+        coords = rng.uniform(-1, 1, (4, 3))
+        g = Geometry(("C",) * 4, coords)
+        c = 0.02
+        nu, C, _ = vib_analysis(np.eye(12) * c, g.coords_bohr, g.masses)
+        expected = CM1_PER_SQRT_LAMBDA * np.sqrt(c / (12.011 * AMU2ME))
+        assert nu.shape == (6,)
+>       assert np.allclose(nu, expected, rtol=1e-10)
+E       assert False
+E        +  where False = <function allclose at 0x7f2a65e0b5f0>(array([209.76338933, 209.76338933, 209.76338933, 209.76338933,\n       209.76338933, 209.76338933]), np.float64(4.913032542272522), rtol=1e-10)
+E        +    where <function allclose at 0x7f2a65e0b5f0> = np.allclose
+
+tests/test_recovery_vib_metrics.py:125: AssertionError
+__________________________ test_budget_chain_numbers ___________________________
+
+    def test_budget_chain_numbers():
+        # design doc section 4.2 table: 1 cm^-1 at 1000 cm^-1 -> dlambda ~ 7.6e-5
+        lam = freq_to_lambda(1000.0)
+        assert lam == pytest.approx((1000.0 / CM1_PER_SQRT_LAMBDA) ** 2)
+>       assert lambda_tol(1000.0, 1.0) == pytest.approx(7.6e-5, rel=2e-3)
+E       assert 7.568702605581839e-05 == 7.6e-05 ± 1.5e-07
+E         
+E         comparison failed
+E         Obtained: 7.568702605581839e-05
+E         Expected: 7.6e-05 ± 1.5e-07
+
+tests/test_recovery_vib_metrics.py:154: AssertionError
+_______________________ test_vib_entropy_quasi_harmonic ________________________
+
+    def test_vib_entropy_quasi_harmonic():
+        nu_low = np.array([50.0])
+        s_harm = vib_entropy_kj(nu_low)
+        s_qh = vib_entropy_kj(nu_low, quasi=True)
+        assert 0 < s_qh < s_harm          # qRRHO lowers soft-mode entropy
+        nu_hi = np.array([2000.0])
+>       assert vib_entropy_kj(nu_hi, quasi=True) == pytest.approx(
+            vib_entropy_kj(nu_hi), rel=0.02)
+E       assert 5.817412601397118e-06 == 5.69813154255...e-06 ± 1.1e-07
+E         
+E         comparison failed
+E         Obtained: 5.817412601397118e-06
+E         Expected: 5.698131542556613e-06 ± 1.1e-07
+
+tests/test_recovery_vib_metrics.py:201: AssertionError
+_____________________ test_thermochemistry_waterball_smoke _____________________
+
+    def test_thermochemistry_waterball_smoke():
+        from aqmr.systems import load_geometry
+        g = load_geometry("water")
+        nu = np.array([1600.0, 3800.0, 3900.0])
+        th = thermochemistry(nu, g.coords_ang, g.masses, 18.015,
+                             symmetry_number=2)
+        assert 0.13 < th["S_trans_kj"] < 0.16
+>       assert 0.02 < th["S_rot_kj"] < 0.06
+E       assert 0.02 < 0.019364523689947677
+
+tests/test_recovery_vib_metrics.py:213: AssertionError
+_______________________ test_single_sided_is_first_order _______________________
+
+    def test_single_sided_is_first_order():
+        # single-sided keeps O(h) contamination for the quartic model
+        H = chain_hessian(6)
+        d = _driver(QuarticModel(H, quartic=50.0))
+        v = _unit(18, 2)
+        e_single = np.linalg.norm(d.response(v, 1e-3, P_FAST, sided="single").y
+                                  - H @ v)
+        e_double = np.linalg.norm(d.response(v, 1e-3, P_FAST, sided="double").y
+                                  - H @ v)
+>       assert e_single == pytest.approx(2 * e_double, rel=0.01)
+E       assert np.float64(1....896998763e-05) == 2.78844537939...e-05 ± 2.8e-07
+E         
+E         comparison failed
+E         Obtained: 1.3942226896998763e-05
+E         Expected: 2.7884453793997526e-05 ± 2.8e-07
+
+tests/test_response_directions.py:52: AssertionError
+________________________ test_double4_kills_cubic_term _________________________
+
+    def test_double4_kills_cubic_term():
+        # the 4-point rule is exact for a cubic gradient (quartic energy)
+        H = chain_hessian(6)
+        d = _driver(QuarticModel(H, quartic=50.0))
+        v = _unit(18, 3)
+        r = d.response(v, 1e-3, P_FAST, sided="double4")
+        assert set(r.points) == {-2, -1, +1, +2}
+>       assert np.allclose(r.y, H @ v, atol=1e-9)
+E       AssertionError: assert False
+E        +  where False = <function allclose at 0x7f2a65e0b5f0>(array([ 0.1190114 , -0.15951835,  0.02322437, -0.03057179, -0.04451513,\n       -0.01637334, -0.10465294, -0.01954141, ...\n        0.00835164, -0.03391188, -0.00174329, -0.03686059, -0.06929485,\n       -0.02158529,  0.0256997 , -0.02150285]), (array([[0.5 , 0.  , 0.  , 0.05, 0.  , 0.  , 0.01, 0.  , 0.  , 0.  , 0.  ,\n        0.  , 0.  , 0.  , 0.  , 0.  , 0.  , ... [0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,\n        0.01, 0.  , 0.  , 0.05, 0.  , 0.  , 0.5 ]]) @ array([ 0.37496149, -0.46953158,  0.0768139 , -0.1043117 , -0.08316158,\n       -0.03960992, -0.37111564, -0.04261105, ...\n        0.04148194, -0.06478599, -0.05167865, -0.12273473, -0.19385424,\n       -0.07179869,  0.08854391, -0.04382752])), atol=1e-09)
+E        +    where <function allclose at 0x7f2a65e0b5f0> = np.allclose
+E        +    and   array([ 0.1190114 , -0.15951835,  0.02322437, -0.03057179, -0.04451513,\n       -0.01637334, -0.10465294, -0.01954141, ...\n        0.00835164, -0.03391188, -0.00174329, -0.03686059, -0.06929485,\n       -0.02158529,  0.0256997 , -0.02150285]) = DirectionResponse(vec=array([ 0.37496149, -0.46953158,  0.0768139 , -0.1043117 , -0.08316158,\n       -0.03960992, -0.3...85799548402429e-05, key='2efab30cca5ff2a8', mode_label='p_fast', meta={})}, wall_s=0.0007234550430439413, cached=False).y
+
+tests/test_response_directions.py:62: AssertionError
+____________________ test_opposite_bias_grows_like_1_over_h ____________________
+
+    def test_opposite_bias_grows_like_1_over_h():
+        H = chain_hessian(6)
+        bvec = np.full(18, 1e-6)
+        b = _backend(QuadraticModel(H), {"p_fast": {"opposite_bias": bvec}})
+        v = _unit(18, 4)
+        e1 = e2 = None
+        for h, slot in ((1e-3, "a"), (5e-4, "b")):
+            gp = b.gradient(v, h, +1, P_FAST).gradient
+            gm = b.gradient(v, h, -1, P_FAST).gradient
+            err = np.linalg.norm((gp - gm) / (2 * h) - H @ v)
+            if slot == "a":
+                e1 = err
+            else:
+                e2 = err
+        assert e1 == pytest.approx(np.linalg.norm(bvec) / 1e-3, rel=1e-9)
+>       assert e1 / e2 == pytest.approx(2.0, rel=1e-9)   # 1/h growth
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert np.float64(0.4999999999999996) == 2.0 ± 2.0e-09
+E         
+E         comparison failed
+E         Obtained: 0.4999999999999996
+E         Expected: 2.0 ± 2.0e-09
+
+tests/test_synth_backends.py:87: AssertionError
+___________________________ test_call_key_stability ____________________________
+
+    def test_call_key_stability():
+        v = _unit(9, 0)
+        k1 = call_key(v, 1e-3, +1, "p_fast")
+        k2 = call_key(v * 1.000000000001, 1e-3, +1, "p_fast")
+        k3 = call_key(v, 1e-3, -1, "p_fast")
+>       assert k1 == k2      # 12-decimal rounding tolerance
+        ^^^^^^^^^^^^^^^
+E       AssertionError: assert 'b30fea7805ce2388' == '9d30c57ebe9f4d7e'
+E         
+E         - 9d30c57ebe9f4d7e
+E         + b30fea7805ce2388
+
+tests/test_synth_backends.py:145: AssertionError
+_________________________ test_builtin_water_geometry __________________________
+
+    def test_builtin_water_geometry():
+        g = load_geometry("water")
+        assert g.atoms == ("O", "H", "H")
+        v1 = g.coords_ang[1] - g.coords_ang[0]
+        v2 = g.coords_ang[2] - g.coords_ang[0]
+        ang = np.degrees(np.arccos(v1 @ v2 / (np.linalg.norm(v1) * np.linalg.norm(v2))))
+        assert ang == pytest.approx(104.52, abs=0.05)
+        assert np.linalg.norm(v1) == pytest.approx(0.9572, abs=1e-6)
+>       assert g.formula() == "H2O"
+E       AssertionError: assert 'H2O1' == 'H2O'
+E         
+E         - H2O
+E         + H2O1
+E         ?    +
+
+tests/test_units_config_systems.py:93: AssertionError
+=============================== warnings summary ===============================
+tests/test_runner.py::test_manifest_contents
+  /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+    warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_controller.py::test_loop_clean_converges_and_freezes - Unbo...
+FAILED tests/test_controller.py::test_loop_quarantines_branch_suspect - Unbou...
+FAILED tests/test_controller.py::test_loop_tightens_mode_under_systematic_error
+FAILED tests/test_controller.py::test_loop_max_rounds_cap - UnboundLocalError...
+FAILED tests/test_controller.py::test_report_dump - UnboundLocalError: cannot...
+FAILED tests/test_controller.py::test_holdout_residual_triggers_add_probe - U...
+FAILED tests/test_controller.py::test_negative_curve_followup_adds_mode_direction
+FAILED tests/test_controller.py::test_final_recovery_failure_is_reported_not_raised
+FAILED tests/test_diagnostics_state.py::test_classify_config_systematic - Ass...
+FAILED tests/test_diagnostics_state.py::test_classify_stable - AssertionError...
+FAILED tests/test_diagnostics_state.py::test_lightweight_state_check_catches_occ_flip
+FAILED tests/test_diagnostics_state.py::test_symmetry_signatures - ZeroDivisi...
+FAILED tests/test_recovery_vib_metrics.py::test_prior_ls_exact_when_H0_is_truth
+FAILED tests/test_recovery_vib_metrics.py::test_fp32hess_adapter_crosscheck
+FAILED tests/test_recovery_vib_metrics.py::test_vib_analysis_uniform_diagonal
+FAILED tests/test_recovery_vib_metrics.py::test_budget_chain_numbers - assert...
+FAILED tests/test_recovery_vib_metrics.py::test_vib_entropy_quasi_harmonic - ...
+FAILED tests/test_recovery_vib_metrics.py::test_thermochemistry_waterball_smoke
+FAILED tests/test_response_directions.py::test_single_sided_is_first_order - ...
+FAILED tests/test_response_directions.py::test_double4_kills_cubic_term - Ass...
+FAILED tests/test_synth_backends.py::test_opposite_bias_grows_like_1_over_h
+FAILED tests/test_synth_backends.py::test_call_key_stability - AssertionError...
+FAILED tests/test_units_config_systems.py::test_builtin_water_geometry - Asse...
+23 failed, 65 passed, 1 warning in 21.66s

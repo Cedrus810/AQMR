@@ -1,0 +1,81 @@
+{
+  "created": "2026-10-19T20:53:07",
+  "spec": {
+    "system": "water",
+    "backend": "pyscf",
+    "method": "b3lyp",
+    "basis": "def2-svp",
+    "dispersion": "d3bj",
+    "stage": "B1",
+    "recovery": "prior_ls",
+    "r_c_ang": null,
+    "k_lowrank": 0,
+    "seed": 7,
+    "n_random": 8,
+    "n_holdout": 4,
+    "n_reserve": 8,
+    "k_subspace": 6,
+    "cheap_hessian": null,
+    "replay_log": null,
+    "initial_h": 0.005,
+    "holdout_h": 0.001,
+    "working_mode": "p_fast",
+    "ref_mode": "p_ref",
+    "static": false,
+    "initial_set": "default",
+    "out_root": "runs",
+    "budget": {
+      "max_gradient_calls": 400,
+      "max_rounds": 4,
+      "max_wallclock_s": null,
+      "per_mode_caps": {}
+    },
+    "thresholds": {
+      "trunc_config_ratio": 2.0,
+      "config_floor": 0.0001,
+      "trunc_floor": 0.0001,
+      "slope_truncate": [
+        1.2,
+        2.8
+      ],
+      "slope_random": [
+        -1.8,
+        -0.2
+      ],
+      "slope_systematic": [
+        -0.5,
+        0.5
+      ],
+      "occ_must_match": true,
+      "energy_pair_tol": 1e-06,
+      "occ_overlap_min": 0.99,
+      "s2_tol": 0.01,
+      "low_freq_cut": 200.0,
+      "virtual_cos_min": 0.9,
+      "holdout_residual_max": 0.001,
+      "h_grid": [
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "target_subspace_overlap": 0.5
+    }
+  },
+  "backend": "pyscf",
+  "backend_unverified": [
+    "warm-start dm cache semantics",
+    "dispersion string support per pyscf version"
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-7.2.9-2-cachyos-x86_64-with-glibc2.44",
+    "hostname": "kasuga01",
+    "pyscf": "2.14.0",
+    "gpu4pyscf": "1.8.1",
+    "fp32hess": "importable"
+  }
+}

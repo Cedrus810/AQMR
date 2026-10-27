@@ -1,0 +1,254 @@
+{
+  "status": "converged",
+  "n_rounds": 4,
+  "wavenumbers": [
+    973.2974076382663,
+    1899.671353618055,
+    2358.1242141453745,
+    2664.090296366208,
+    3012.228975668319,
+    3200.8231711321164,
+    3387.3148904785858,
+    3439.481942672257,
+    3468.923466604453,
+    3494.4723223274136,
+    3690.9627583908846,
+    3736.4897890511456
+  ],
+  "freq_metrics": {
+    "note": "no online reference; graded claims only"
+  },
+  "zpe_cm1": 17662.940294046537,
+  "thermo": {
+    "rrho": {
+      "T": 298.15,
+      "quasi": false,
+      "symmetry_number": 1,
+      "linear": false,
+      "ZPE_kj": 211.29568851968926,
+      "E_vib_kj": 0.11002848025446504,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 218.8425880887509,
+      "S_vib_kj": 0.00044624132959620693,
+      "S_rot_kj": 0.09257050584622159,
+      "S_trans_kj": 0.15043757214104608,
+      "S_total_kj": 0.2434543193168639,
+      "H_kj": 221.32154511835327,
+      "G_kj": 148.73563981403032
+    },
+    "qrrho": {
+      "T": 298.15,
+      "quasi": true,
+      "symmetry_number": 1,
+      "linear": false,
+      "ZPE_kj": 211.29568851968926,
+      "E_vib_kj": 0.11002848025446504,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 218.8425880887509,
+      "S_vib_kj": 0.0004464439827231934,
+      "S_rot_kj": 0.09257050584622159,
+      "S_trans_kj": 0.15043757214104608,
+      "S_total_kj": 0.24345452196999087,
+      "H_kj": 221.32154511835327,
+      "G_kj": 148.73557939300048
+    }
+  },
+  "cost": {
+    "n_calls": 81,
+    "total_wall_s": 0.008988118439447135,
+    "wall_clock_s": 0.0454669349710457,
+    "by_mode": {
+      "p_fast": {
+        "n": 49,
+        "wall_s": 0.005818435398396105,
+        "scf_iters": 980
+      },
+      "p_ref": {
+        "n": 32,
+        "wall_s": 0.00316968304105103,
+        "scf_iters": 640
+      }
+    },
+    "by_phase": {
+      "probe": {
+        "n": 24,
+        "wall_s": 0.0029653412057086825
+      },
+      "diagnostic": {
+        "n": 49,
+        "wall_s": 0.00535549916094169
+      },
+      "recompute": {
+        "n": 8,
+        "wall_s": 0.000667278072796762
+      }
+    },
+    "recompute_fraction": 0.09876543209876543,
+    "diagnostics_fraction": 0.5958420771846338,
+    "scf_iters_total": 1620
+  },
+  "holdout": {
+    "n": 4,
+    "residuals": [
+      0.3989597841429641,
+      0.27230221580323327,
+      0.10886102620661778,
+      0.433966080656377
+    ],
+    "max": 0.433966080656377,
+    "mean": 0.30352227670229803
+  },
+  "quarantined": [],
+  "unverified_claims": [
+    "no independent reference spectrum in this run; accuracy claims are limited to what the online diagnostics cover",
+    "thermochemistry uses candidate conventions (1 bar, RRHO/qRRHO, symmetry number 1)"
+  ],
+  "action_log": [
+    {
+      "round": 1,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 0 (nu=-193.4 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 1 (nu=-173.3 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#0:random[index=0,seed=1]",
+      "reason": "trunc=4.5713977455425796e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#1:random[index=1,seed=1]",
+      "reason": "trunc=9.940765843288886e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#2:random[index=2,seed=1]",
+      "reason": "trunc=8.105701956201152e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#3:random[index=3,seed=1]",
+      "reason": "trunc=5.764868101822546e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#4:random[index=4,seed=1]",
+      "reason": "trunc=5.373352156435317e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#5:random[index=5,seed=1]",
+      "reason": "trunc=5.273206365117085e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 37
+    },
+    {
+      "round": 2,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 0 (nu=-149.4 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 49
+    },
+    {
+      "round": 2,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 1 (nu=-86.8 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 49
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#6:followup[negative_mode=0]",
+      "reason": "trunc=7.907281725059008e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 49
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#7:followup[negative_mode=1]",
+      "reason": "trunc=6.723631487921172e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 49
+    },
+    {
+      "round": 3,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 0 (nu=-147.8 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 61
+    },
+    {
+      "round": 3,
+      "action": "add_probe",
+      "probe": "negmode",
+      "reason": "negative mode 1 (nu=-38.7 cm^-1) not covered",
+      "label": "-",
+      "n_calls_after": 61
+    },
+    {
+      "round": 3,
+      "action": "freeze",
+      "probe": "#8:followup[negative_mode=0]",
+      "reason": "trunc=8.426710785467707e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 61
+    },
+    {
+      "round": 3,
+      "action": "freeze",
+      "probe": "#9:followup[negative_mode=1]",
+      "reason": "trunc=7.837362087500285e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 61
+    },
+    {
+      "round": 4,
+      "action": "freeze",
+      "probe": "#10:followup[negative_mode=0]",
+      "reason": "trunc=1.0141454131276018e-16 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 73
+    },
+    {
+      "round": 4,
+      "action": "freeze",
+      "probe": "#11:followup[negative_mode=1]",
+      "reason": "trunc=7.91402079111799e-17 cfg=0.0 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 73
+    }
+  ]
+}

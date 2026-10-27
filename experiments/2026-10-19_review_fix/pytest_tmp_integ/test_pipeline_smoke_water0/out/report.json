@@ -1,0 +1,240 @@
+{
+  "status": "converged",
+  "n_rounds": 2,
+  "wavenumbers": [
+    1595.7786105645139,
+    3913.6286713349323,
+    4020.1721205733375
+  ],
+  "freq_metrics": {
+    "note": "no online reference; graded claims only"
+  },
+  "zpe_cm1": 4764.789701236392,
+  "thermo": {
+    "rrho": {
+      "T": 298.15,
+      "quasi": false,
+      "symmetry_number": 2,
+      "linear": false,
+      "ZPE_kj": 56.9995427609305,
+      "E_vib_kj": 0.008642530572356429,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 64.44505638031004,
+      "S_vib_kj": 3.2750433151181254e-05,
+      "S_rot_kj": 0.04370746761302567,
+      "S_trans_kj": 0.14491352864900575,
+      "S_total_kj": 0.1886537466951826,
+      "H_kj": 66.92401340991242,
+      "G_kj": 10.676898832743731
+    },
+    "qrrho": {
+      "T": 298.15,
+      "quasi": true,
+      "symmetry_number": 2,
+      "linear": false,
+      "ZPE_kj": 56.9995427609305,
+      "E_vib_kj": 0.008642530572356429,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 64.44505638031004,
+      "S_vib_kj": 3.2753844278281716e-05,
+      "S_rot_kj": 0.04370746761302567,
+      "S_trans_kj": 0.14491352864900575,
+      "S_total_kj": 0.1886537501063097,
+      "H_kj": 66.92401340991242,
+      "G_kj": 10.676897815716188
+    }
+  },
+  "cost": {
+    "n_calls": 92,
+    "total_wall_s": 21.604618757788558,
+    "wall_clock_s": 25.950129949953407,
+    "by_mode": {
+      "p_fast": {
+        "n": 37,
+        "wall_s": 6.407141853997018,
+        "scf_iters": 218
+      },
+      "p_ref": {
+        "n": 22,
+        "wall_s": 6.872877235000487,
+        "scf_iters": 200
+      },
+      "p_strict": {
+        "n": 33,
+        "wall_s": 8.324599668791052,
+        "scf_iters": 220
+      }
+    },
+    "by_phase": {
+      "probe": {
+        "n": 34,
+        "wall_s": 7.336605791875627
+      },
+      "diagnostic": {
+        "n": 54,
+        "wall_s": 13.06043182592839
+      },
+      "recompute": {
+        "n": 4,
+        "wall_s": 1.2075811399845406
+      }
+    },
+    "recompute_fraction": 0.043478260869565216,
+    "diagnostics_fraction": 0.6045203561493094,
+    "scf_iters_total": 638
+  },
+  "holdout": {
+    "n": 2,
+    "residuals": [
+      1.504016821964238e-05,
+      1.6193887940706245e-05
+    ],
+    "max": 1.6193887940706245e-05,
+    "mean": 1.561702808017431e-05
+  },
+  "quarantined": [],
+  "unverified_claims": [
+    "no independent reference spectrum in this run; accuracy claims are limited to what the online diagnostics cover",
+    "thermochemistry uses candidate conventions (1 bar, RRHO/qRRHO, symmetry number 2)"
+  ],
+  "action_log": [
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#0:cartesian[axis=0]",
+      "reason": "trunc=2.0167979655664423e-05 cfg=0.00031235136020890897 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "freeze",
+      "probe": "#1:cartesian[axis=1]",
+      "reason": "trunc=1.642968170394912e-05 cfg=4.8033965376108506e-05 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#2:cartesian[axis=2]",
+      "reason": "trunc=6.089392082327587e-06 cfg=0.00024252518836372569 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#3:cartesian[axis=3]",
+      "reason": "trunc=1.5463022853198355e-05 cfg=0.00016648034130413919 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#4:cartesian[axis=4]",
+      "reason": "trunc=6.374561235188518e-06 cfg=0.00016364405107558377 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#5:cartesian[axis=5]",
+      "reason": "trunc=3.0917839701786027e-06 cfg=0.00012121947246127512 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#6:cartesian[axis=6]",
+      "reason": "trunc=1.5445072381607922e-05 cfg=0.000166799379012513 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#7:cartesian[axis=7]",
+      "reason": "trunc=2.3011316135175974e-05 cfg=0.00016474362300480106 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 1,
+      "action": "tighten_p",
+      "probe": "#8:cartesian[axis=8]",
+      "reason": "trunc=3.0917840842224898e-06 cfg=0.00012121947266867146 regime=None",
+      "label": "CONFIG",
+      "n_calls_after": 55
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#0:cartesian[axis=0]",
+      "reason": "trunc=1.6527089329884682e-05 cfg=2.2682313600893682e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#2:cartesian[axis=2]",
+      "reason": "trunc=6.081169863543225e-06 cfg=2.828361949408584e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#3:cartesian[axis=3]",
+      "reason": "trunc=1.3576079692975164e-05 cfg=2.845840391919766e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#4:cartesian[axis=4]",
+      "reason": "trunc=6.4534935706611044e-06 cfg=8.089297410714266e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#5:cartesian[axis=5]",
+      "reason": "trunc=3.0347346753098608e-06 cfg=3.3908897627676795e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#6:cartesian[axis=6]",
+      "reason": "trunc=1.3592258544596315e-05 cfg=2.0110852627664817e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#7:cartesian[axis=7]",
+      "reason": "trunc=7.00828052306686e-06 cfg=4.1113037193351006e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    },
+    {
+      "round": 2,
+      "action": "freeze",
+      "probe": "#8:cartesian[axis=8]",
+      "reason": "trunc=3.0347345773669185e-06 cfg=3.391128523858422e-07 regime=None",
+      "label": "STABLE",
+      "n_calls_after": 88
+    }
+  ]
+}

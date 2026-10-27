@@ -1,0 +1,276 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0 -- /home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+rootdir: /home/ruigengji/AQMR
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests_integration/test_backend_pyscf.py::test_knobs_are_actually_applied PASSED
+tests_integration/test_backend_pyscf.py::test_analytic_gradient_matches_energy_differences FAILED
+tests_integration/test_backend_pyscf.py::test_strict_mode_kills_hot_start_bias FAILED
+tests_integration/test_backend_pyscf.py::test_dispersion_changes_the_energy FAILED
+tests_integration/test_backend_pyscf.py::test_statesnapshot_has_orbitals_for_overlap FAILED
+tests_integration/test_gpu_and_smoke.py::test_gpu4pyscf_matches_cpu FAILED
+tests_integration/test_gpu_and_smoke.py::test_pipeline_smoke_water FAILED
+
+=================================== FAILURES ===================================
+______________ test_analytic_gradient_matches_energy_differences _______________
+
+water = (MoleculeSpec(name='water', family='smoke', formula='H2O', role='smoke', charge=0, spin=0, xyz=None, builder='builtin:...     ,  0.        ],
+       [ 0.75695033,  0.58588228,  0.        ],
+       [-0.75695033,  0.58588228,  0.        ]])))
+
+    def test_analytic_gradient_matches_energy_differences(water):
+        """A0 core: the backend's analytic gradient is the derivative of the
+        energy the same backend computes (right operator, right units)."""
+        spec, geom = water
+        b = PySCFBackend()
+        b.prepare(spec, geom)
+        h = 5e-4
+        for axis in (0, 4):  # one O coordinate, one H coordinate
+            v = np.zeros(9); v[axis] = 1.0
+>           gp = _grad(b, v, h, +1, P_REF)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_integration/test_backend_pyscf.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_integration/test_backend_pyscf.py:21: in _grad
+    return backend.gradient(vec, h, sign, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.PySCFBackend object at 0x7f7bbfd8b7a0>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.0005, sign = 1
+mode = PrecisionMode(label='p_ref', conv_tol=1e-12, conv_tol_grad=1e-08, cold_start=True, grid_level=3, grid_response=True, float_path='fp64', cosx=None, max_cycle=100, notes=('C1-anchored: kills hot-start bias; grid_response on',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+____________________ test_strict_mode_kills_hot_start_bias _____________________
+
+water = (MoleculeSpec(name='water', family='smoke', formula='H2O', role='smoke', charge=0, spin=0, xyz=None, builder='builtin:...     ,  0.        ],
+       [ 0.75695033,  0.58588228,  0.        ],
+       [-0.75695033,  0.58588228,  0.        ]])))
+
+    def test_strict_mode_kills_hot_start_bias(water):
+        """C1 reproduction at toy scale: loose orbital-gradient criterion leaves
+        a hot-start energy difference; p_ref-level settings must not."""
+        spec, geom = water
+        b_loose = PySCFBackend()
+        b_loose.prepare(spec, geom)
+        v = np.zeros(9); v[0] = 1.0
+        h = 5e-4
+        # warm start on purpose: run displaced points twice, keep second (cached dm)
+        for _ in range(2):
+>           g1 = _grad(b_loose, v, h, +1, P_FAST)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_integration/test_backend_pyscf.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_integration/test_backend_pyscf.py:21: in _grad
+    return backend.gradient(vec, h, sign, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.PySCFBackend object at 0x7f7bbfdd26c0>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.0005, sign = 1
+mode = PrecisionMode(label='p_fast', conv_tol=1e-08, conv_tol_grad=1e-06, cold_start=False, grid_level=2, grid_response=False...th='staged-fp32', cosx=None, max_cycle=100, notes=('PLACEHOLDER: uncalibrated guess, must be re-set at B1',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+______________________ test_dispersion_changes_the_energy ______________________
+
+water = (MoleculeSpec(name='water', family='smoke', formula='H2O', role='smoke', charge=0, spin=0, xyz=None, builder='builtin:...     ,  0.        ],
+       [ 0.75695033,  0.58588228,  0.        ],
+       [-0.75695033,  0.58588228,  0.        ]])))
+
+    def test_dispersion_changes_the_energy(water):
+        spec, geom = water
+        b = PySCFBackend(dispersion=None)
+        b.prepare(spec, geom)
+        bd = PySCFBackend(dispersion="d3bj")
+        bd.prepare(spec, geom)
+        v = np.zeros(9); v[0] = 1.0
+>       e0 = _grad(b, v, 0.0, 0, P_REF).state.energy
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_integration/test_backend_pyscf.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_integration/test_backend_pyscf.py:21: in _grad
+    return backend.gradient(vec, h, sign, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.PySCFBackend object at 0x7f7bba919940>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.0, sign = 0
+mode = PrecisionMode(label='p_ref', conv_tol=1e-12, conv_tol_grad=1e-08, cold_start=True, grid_level=3, grid_response=True, float_path='fp64', cosx=None, max_cycle=100, notes=('C1-anchored: kills hot-start bias; grid_response on',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+_________________ test_statesnapshot_has_orbitals_for_overlap __________________
+
+water = (MoleculeSpec(name='water', family='smoke', formula='H2O', role='smoke', charge=0, spin=0, xyz=None, builder='builtin:...     ,  0.        ],
+       [ 0.75695033,  0.58588228,  0.        ],
+       [-0.75695033,  0.58588228,  0.        ]])))
+
+    def test_statesnapshot_has_orbitals_for_overlap(water):
+        spec, geom = water
+        b = PySCFBackend()
+        b.prepare(spec, geom)
+        v = np.zeros(9); v[0] = 1.0
+>       g = _grad(b, v, 1e-3, +1, P_REF)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_integration/test_backend_pyscf.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_integration/test_backend_pyscf.py:21: in _grad
+    return backend.gradient(vec, h, sign, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.PySCFBackend object at 0x7f7bba91a330>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.001, sign = 1
+mode = PrecisionMode(label='p_ref', conv_tol=1e-12, conv_tol_grad=1e-08, cold_start=True, grid_level=3, grid_response=True, float_path='fp64', cosx=None, max_cycle=100, notes=('C1-anchored: kills hot-start bias; grid_response on',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+__________________________ test_gpu4pyscf_matches_cpu __________________________
+
+    def test_gpu4pyscf_matches_cpu():
+        gpu4pyscf = pytest.importorskip("gpu4pyscf")
+        spec, geom = load_system("water")
+        bg = GPU4PySCFBackend()
+        bg.prepare(spec, geom)
+        bc = PySCFBackend()
+        bc.prepare(spec, geom)
+        v = np.zeros(9); v[0] = 1.0
+        from aqmr.config import P_REF
+>       rg = bg.gradient(v, 1e-3, +1, P_REF)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests_integration/test_gpu_and_smoke.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.GPU4PySCFBackend object at 0x7f7bba8b25a0>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.001, sign = 1
+mode = PrecisionMode(label='p_ref', conv_tol=1e-12, conv_tol_grad=1e-08, cold_start=True, grid_level=3, grid_response=True, float_path='fp64', cosx=None, max_cycle=100, notes=('C1-anchored: kills hot-start bias; grid_response on',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+__________________________ test_pipeline_smoke_water ___________________________
+
+tmp_path = PosixPath('/home/ruigengji/AQMR/experiments/2026-10-19_review_fix/pytest_tmp_integ/test_pipeline_smoke_water0')
+
+    def test_pipeline_smoke_water(tmp_path):
+        """Full loop on water: ~ (9 axes x 2 + diagnostics) SCF gradients at
+        grid 2/3.  Expect n_vib = 3, no imaginary modes, gas-phase-ish OH/HH
+        wavenumbers at this cheap setting.  Loose bounds on purpose."""
+        spec, geom = load_system("water")
+        backend = PySCFBackend()
+        backend.prepare(spec, geom)
+        led = CostLedger()
+        driver = ResponseDriver(backend, tmp_path / "calls.jsonl", led)
+        initial = cartesian_directions(9)
+        holdout = random_directions(9, 2, seed=0)
+        loop = AqmrLoop(
+            driver=driver,
+            recovery=FullCartesianRecovery(),
+            geometry=geom,
+            spec_masses=geom.masses,
+            initial=initial,
+            holdout=holdout,
+            budget=Budget(max_gradient_calls=200, max_rounds=3),
+            thresholds=DiagnosticsThresholds(),
+            initial_h=5e-3,
+            holdout_h=2e-3,
+            working_mode="p_fast",
+            ref_mode="p_ref",
+            symmetry_number=2,
+        )
+>       rep = loop.run()
+              ^^^^^^^^^^
+
+tests_integration/test_gpu_and_smoke.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/aqmr/controller.py:314: in run
+    if self._probe_phase():
+       ^^^^^^^^^^^^^^^^^^^
+src/aqmr/controller.py:404: in _probe_phase
+    self._response(ps)
+src/aqmr/controller.py:232: in _response
+    return self.driver.response(ps.direction.vec, ps.h, ps.mode_label,
+src/aqmr/response.py:126: in response
+    pts[sign] = self._grad(v, h * abs(sign), int(np.sign(sign)),
+src/aqmr/response.py:73: in _grad
+    res = self.backend.gradient(vec, h, sign, mode)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <aqmr.backends.PySCFBackend object at 0x7f7b77b8eba0>
+vec = array([1., 0., 0., 0., 0., 0., 0., 0., 0.]), h = 0.005, sign = 1
+mode = PrecisionMode(label='p_fast', conv_tol=1e-08, conv_tol_grad=1e-06, cold_start=False, grid_level=2, grid_response=False...th='staged-fp32', cosx=None, max_cycle=100, notes=('PLACEHOLDER: uncalibrated guess, must be re-set at B1',), extra={})
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from pyscf import gto
+        v = np.asarray(vec, float)
+        # v is a unit Cartesian direction, h is in bohr; mol uses Angstrom
+>       coords = self._base + sign * h * v * 0.529177210903
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: operands could not be broadcast together with shapes (3,3) (9,)
+
+src/aqmr/backends.py:272: ValueError
+============================== slowest durations ===============================
+0.59s call     tests_integration/test_gpu_and_smoke.py::test_gpu4pyscf_matches_cpu
+0.08s call     tests_integration/test_backend_pyscf.py::test_knobs_are_actually_applied
+0.04s setup    tests_integration/test_gpu_and_smoke.py::test_pipeline_smoke_water
+0.02s call     tests_integration/test_gpu_and_smoke.py::test_pipeline_smoke_water
+0.01s call     tests_integration/test_backend_pyscf.py::test_dispersion_changes_the_energy
+
+(16 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests_integration/test_backend_pyscf.py::test_analytic_gradient_matches_energy_differences
+FAILED tests_integration/test_backend_pyscf.py::test_strict_mode_kills_hot_start_bias
+FAILED tests_integration/test_backend_pyscf.py::test_dispersion_changes_the_energy
+FAILED tests_integration/test_backend_pyscf.py::test_statesnapshot_has_orbitals_for_overlap
+FAILED tests_integration/test_gpu_and_smoke.py::test_gpu4pyscf_matches_cpu - ...
+FAILED tests_integration/test_gpu_and_smoke.py::test_pipeline_smoke_water - V...
+========================= 6 failed, 1 passed in 0.97s ==========================

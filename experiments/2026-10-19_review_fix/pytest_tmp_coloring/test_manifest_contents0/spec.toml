@@ -1,0 +1,8 @@
+
+[run]
+system = "water"
+backend = "pyscf"
+method = "b3lyp"
+basis = "def2-svp"
+stage = "B1"
+seed = 7

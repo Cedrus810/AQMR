@@ -1,0 +1,2 @@
+p_fast: wall 14.3 s, scf_iters 10, converged True, knobs ['disp=d3bj', 'grids.level=2', 'grid_response=False']
+p_ref: wall 29.8 s, scf_iters 14, converged True, knobs ['disp=d3bj', 'grids.level=3', 'grid_response=True']

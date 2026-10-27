@@ -1,0 +1,18 @@
+{"round": 1, "action": "add_probe", "probe": "negmode", "reason": "negative mode 0 (nu=-193.4 cm^-1) not covered", "label": "-", "n_calls_after": 37}
+{"round": 1, "action": "add_probe", "probe": "negmode", "reason": "negative mode 1 (nu=-173.3 cm^-1) not covered", "label": "-", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#0:random[index=0,seed=1]", "reason": "trunc=4.5713977455425796e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#1:random[index=1,seed=1]", "reason": "trunc=9.940765843288886e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#2:random[index=2,seed=1]", "reason": "trunc=8.105701956201152e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#3:random[index=3,seed=1]", "reason": "trunc=5.764868101822546e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#4:random[index=4,seed=1]", "reason": "trunc=5.373352156435317e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 1, "action": "freeze", "probe": "#5:random[index=5,seed=1]", "reason": "trunc=5.273206365117085e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 37}
+{"round": 2, "action": "add_probe", "probe": "negmode", "reason": "negative mode 0 (nu=-149.4 cm^-1) not covered", "label": "-", "n_calls_after": 49}
+{"round": 2, "action": "add_probe", "probe": "negmode", "reason": "negative mode 1 (nu=-86.8 cm^-1) not covered", "label": "-", "n_calls_after": 49}
+{"round": 2, "action": "freeze", "probe": "#6:followup[negative_mode=0]", "reason": "trunc=7.907281725059008e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 49}
+{"round": 2, "action": "freeze", "probe": "#7:followup[negative_mode=1]", "reason": "trunc=6.723631487921172e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 49}
+{"round": 3, "action": "add_probe", "probe": "negmode", "reason": "negative mode 0 (nu=-147.8 cm^-1) not covered", "label": "-", "n_calls_after": 61}
+{"round": 3, "action": "add_probe", "probe": "negmode", "reason": "negative mode 1 (nu=-38.7 cm^-1) not covered", "label": "-", "n_calls_after": 61}
+{"round": 3, "action": "freeze", "probe": "#8:followup[negative_mode=0]", "reason": "trunc=8.426710785467707e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 61}
+{"round": 3, "action": "freeze", "probe": "#9:followup[negative_mode=1]", "reason": "trunc=7.837362087500285e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 61}
+{"round": 4, "action": "freeze", "probe": "#10:followup[negative_mode=0]", "reason": "trunc=1.0141454131276018e-16 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 73}
+{"round": 4, "action": "freeze", "probe": "#11:followup[negative_mode=1]", "reason": "trunc=7.91402079111799e-17 cfg=0.0 regime=None", "label": "STABLE", "n_calls_after": 73}

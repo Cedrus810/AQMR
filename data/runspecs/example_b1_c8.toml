@@ -1,0 +1,44 @@
+# Example run spec: stage B1 single-direction diagnostics on octane (C8).
+# Copy and edit; run with:
+#   cd <AQMR> && python -m aqmr.runner --spec data/runspecs/example_b1_c8.toml [--dry-run]
+# All values below are CANDIDATES (design doc v0.2 pending D-decisions).
+
+[run]
+system = "octane"            # registry name (aqmr-runner --list-systems)
+backend = "pyscf"            # pyscf | gpu4pyscf | replay
+method = "b3lyp"
+basis = "def2-svp"
+dispersion = "d3bj"
+stage = "B1"
+seed = 0
+
+# recovery: prior_ls (self-contained) | full_cartesian (baseline) | fp32hess
+recovery = "fp32hess"
+r_c_ang = 4.0                # 2026-10-19: was 6.0. Colouring at 6 A gives 78 probes on C8
+                             # (= full Cartesian); 4.0 ~ O1NumHess C-C cutoff 2 r_vdW(C) + 1 bohr
+                             # = 3.93 A -> 51 probes. Candidate, A0/B1 calibration item.
+initial_set = "coloring"     # fp32hess CPR probes; rigid motions enter the fit as free zero responses
+k_lowrank = 0
+
+# probe schedule
+n_random = 8
+n_holdout = 4
+k_subspace = 6
+# cheap_hessian = "data/cheap_h/octane_xtb.npy"   # optional xTB Hessian (Hartree/bohr^2, Cartesian)
+initial_h = 0.005
+holdout_h = 0.001
+working_mode = "p_fast"      # PLACEHOLDER preset until B1 calibrates it
+ref_mode = "p_ref"
+
+out_root = "runs"
+
+[run.budget]
+max_gradient_calls = 600
+max_rounds = 4
+# per_mode_caps = { p_ref = 80 }
+
+[run.thresholds]
+# defaults from aqmr.config.DiagnosticsThresholds; override examples:
+# trunc_config_ratio = 2.0
+# config_floor = 1e-4
+# h_grid = [0.01, 0.005, 0.002, 0.001, 0.0005]

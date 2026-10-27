@@ -1,0 +1,39 @@
+# Frozen-configuration baseline for the F3 paired comparison (design doc
+# section 9, row 4: "same recovery algorithm + fixed mixed-precision config").
+# Pair it with example_b1_c8.toml on the SAME system/hardware/seed.
+
+[run]
+system = "octane"
+backend = "pyscf"
+method = "b3lyp"
+basis = "def2-svp"
+dispersion = "d3bj"
+stage = "BASE"
+seed = 0
+
+static = true                  # no adaptation: probe once, no diagnostics loop
+working_mode = "p_fast"        # the config being frozen (PLACEHOLDER preset)
+initial_h = 0.005
+holdout_h = 0.001
+ref_mode = "p_ref"
+
+recovery = "fp32hess"          # SAME recovery as the adaptive run
+r_c_ang = 4.0                # 2026-10-19: was 6.0. Colouring at 6 A gives 78 probes on C8
+                             # (= full Cartesian); 4.0 ~ O1NumHess C-C cutoff 2 r_vdW(C) + 1 bohr
+                             # = 3.93 A -> 51 probes. Candidate, A0/B1 calibration item.
+initial_set = "coloring"     # fp32hess CPR probes; rigid motions enter the fit as free zero responses
+k_lowrank = 0
+
+n_random = 8                   # same initial set as the adaptive run
+n_holdout = 4
+n_reserve = 8
+
+out_root = "runs"
+
+[run.budget]
+max_gradient_calls = 600
+max_rounds = 1
+
+# Conventional full double-sided numerical Hessian baseline (row 1 of the
+# section 9 table) = same file with:
+#   recovery = "full_cartesian", initial_set = "cartesian", n_random = 0

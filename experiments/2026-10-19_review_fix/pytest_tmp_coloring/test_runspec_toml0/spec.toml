@@ -1,0 +1,14 @@
+
+[run]
+system = "water"
+stage = "B1"
+n_random = 6
+initial_h = 0.005
+
+[run.budget]
+max_gradient_calls = 120
+max_rounds = 3
+
+[run.thresholds]
+config_floor = 2e-4
+h_grid = [0.01, 0.005, 0.001]
