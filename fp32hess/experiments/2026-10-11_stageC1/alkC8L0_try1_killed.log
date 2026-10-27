@@ -1,0 +1,246 @@
+[2026-10-11 14:33:47 +     0.0s] START alkane 8 L0 hf/sto-3g stages=opt,hess,noise,o1nh host=kasuga01 OMP=16 lib.num_threads=16
+geometric-optimize called with the following command line:
+scripts/c1_real.py alkane 8 L0 experiments/2026-10-11_stageC1/alkC8L0 --fd2 --dmaxs 1.0,2.0
+
+                                        [91m())))))))))))))))/[0m                     
+                                    [91m())))))))))))))))))))))))),[0m                
+                                [91m*)))))))))))))))))))))))))))))))))[0m             
+                        [94m#,[0m    [91m()))))))))/[0m                [91m.)))))))))),[0m          
+                      [94m#%%%%,[0m  [91m())))))[0m                        [91m.))))))))*[0m        
+                      [94m*%%%%%%,[0m  [91m))[0m              [93m..[0m              [91m,))))))).[0m      
+                        [94m*%%%%%%,[0m         [93m***************/.[0m        [91m.)))))))[0m     
+                [94m#%%/[0m      [94m(%%%%%%,[0m    [93m/*********************.[0m       [91m)))))))[0m    
+              [94m.%%%%%%#[0m      [94m*%%%%%%,[0m  [93m*******/,[0m     [93m**********,[0m      [91m.))))))[0m   
+                [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [93m**[0m              [93m********[0m      [91m.))))))[0m  
+          [94m##[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m                  [93m,******[0m      [91m/)))))[0m  
+        [94m%%%%%%[0m      [94m.%%%%%%#[0m      [94m*%%%%%%,[0m    [92m,/////.[0m       [93m******[0m      [91m))))))[0m 
+      [94m#%[0m      [94m%%[0m      [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [92m////////,[0m      [93m*****/[0m     [91m,)))))[0m 
+    [94m#%%[0m  [94m%%%[0m  [94m%%%#[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m  [92m///////.[0m     [93m/*****[0m      [91m))))).[0m
+  [94m#%%%%.[0m      [94m%%%%%#[0m      [94m/%%%%%%*[0m      [94m#%%%%%%[0m   [92m/////)[0m     [93m******[0m      [91m))))),[0m
+    [94m#%%%%##%[0m  [94m%%%#[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m  [92m///////.[0m     [93m/*****[0m      [91m))))).[0m
+      [94m##[0m     [94m%%%[0m      [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [92m////////.[0m      [93m*****/[0m     [91m,)))))[0m 
+        [94m#%%%%#[0m      [94m/%%%%%%/[0m      [94m(%%%%%%[0m      [92m/)/)//[0m       [93m******[0m      [91m))))))[0m 
+          [94m##[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m                  [93m*******[0m      [91m))))))[0m  
+                [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [93m**.[0m             [93m/*******[0m      [91m.))))))[0m  
+              [94m*%%%%%%/[0m      [94m(%%%%%%[0m   [93m********/*..,*/*********[0m       [91m*))))))[0m   
+                [94m#%%/[0m      [94m(%%%%%%,[0m    [93m*********************/[0m        [91m)))))))[0m    
+                        [94m*%%%%%%,[0m         [93m,**************/[0m         [91m,))))))/[0m     
+                      [94m(%%%%%%[0m   [91m()[0m                              [91m))))))))[0m       
+                      [94m#%%%%,[0m  [91m())))))[0m                        [91m,)))))))),[0m        
+                        [94m#,[0m    [91m())))))))))[0m                [91m,)))))))))).[0m          
+                                 [91m()))))))))))))))))))))))))))))))/[0m             
+                                    [91m())))))))))))))))))))))))).[0m                
+                                         [91m())))))))))))))),[0m                     
+
+-=# [1;94m geomeTRIC started. Version: 1.1.1 [0m #=-
+Current date and time: 2026-10-11 14:33:47
+#========================================================#
+#| [92m    Arguments passed to driver run_optimizer():     [0m |#
+#========================================================#
+convergence_set           GAU_TIGHT 
+customengine              <pyscf.geomopt.geometric_solver.PySCFEngine object at 0x7f9a7eb1ddf0> 
+input                     /tmp/tmpvy35nnj9/f00ae87d-cbb9-4d86-854d-30bca4bb3c1c 
+logIni                    /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/geomopt/log.ini 
+maxiter                   200 
+----------------------------------------------------------
+Custom engine selected.
+Bonds will be generated from interatomic distances less than 1.20 times sum of covalent radii
+78 internal coordinates being used (instead of 78 Cartesians)
+Internal coordinate system (atoms numbered from 1):
+Distance 1-2
+Distance 1-9
+Distance 1-10
+Distance 1-11
+Distance 2-3
+Distance 2-12
+Distance 2-13
+Distance 3-4
+Distance 3-14
+Distance 3-15
+Distance 4-5
+Distance 4-16
+Distance 4-17
+Distance 5-6
+Distance 5-18
+Distance 5-19
+Distance 6-7
+Distance 6-20
+Distance 6-21
+Distance 7-8
+Distance 7-22
+Distance 7-23
+Distance 8-24
+Distance 8-25
+Distance 8-26
+Angle 2-1-9
+Angle 2-1-10
+Angle 2-1-11
+Angle 9-1-10
+Angle 9-1-11
+Angle 10-1-11
+Angle 1-2-3
+Angle 1-2-12
+Angle 1-2-13
+Angle 3-2-12
+Angle 3-2-13
+Angle 12-2-13
+Angle 2-3-4
+Angle 2-3-14
+Angle 2-3-15
+Angle 4-3-14
+Angle 4-3-15
+Angle 14-3-15
+Angle 3-4-5
+Angle 3-4-16
+Angle 3-4-17
+Angle 5-4-16
+Angle 5-4-17
+Angle 16-4-17
+Angle 4-5-6
+Angle 4-5-18
+Angle 4-5-19
+Angle 6-5-18
+Angle 6-5-19
+Angle 18-5-19
+Angle 5-6-7
+Angle 5-6-20
+Angle 5-6-21
+Angle 7-6-20
+Angle 7-6-21
+Angle 20-6-21
+Angle 6-7-8
+Angle 6-7-22
+Angle 6-7-23
+Angle 8-7-22
+Angle 8-7-23
+Angle 22-7-23
+Angle 7-8-24
+Angle 7-8-25
+Angle 7-8-26
+Angle 24-8-25
+Angle 24-8-26
+Angle 25-8-26
+Dihedral 9-1-2-3
+Dihedral 9-1-2-12
+Dihedral 9-1-2-13
+Dihedral 10-1-2-3
+Dihedral 10-1-2-12
+Dihedral 10-1-2-13
+Dihedral 11-1-2-3
+Dihedral 11-1-2-12
+Dihedral 11-1-2-13
+Dihedral 1-2-3-4
+Dihedral 1-2-3-14
+Dihedral 1-2-3-15
+Dihedral 12-2-3-4
+Dihedral 12-2-3-14
+Dihedral 12-2-3-15
+Dihedral 13-2-3-4
+Dihedral 13-2-3-14
+Dihedral 13-2-3-15
+Dihedral 2-3-4-5
+Dihedral 2-3-4-16
+Dihedral 2-3-4-17
+Dihedral 14-3-4-5
+Dihedral 14-3-4-16
+Dihedral 14-3-4-17
+Dihedral 15-3-4-5
+Dihedral 15-3-4-16
+Dihedral 15-3-4-17
+Dihedral 3-4-5-6
+Dihedral 3-4-5-18
+Dihedral 3-4-5-19
+Dihedral 16-4-5-6
+Dihedral 16-4-5-18
+Dihedral 16-4-5-19
+Dihedral 17-4-5-6
+Dihedral 17-4-5-18
+Dihedral 17-4-5-19
+Dihedral 4-5-6-7
+Dihedral 4-5-6-20
+Dihedral 4-5-6-21
+Dihedral 18-5-6-7
+Dihedral 18-5-6-20
+Dihedral 18-5-6-21
+Dihedral 19-5-6-7
+Dihedral 19-5-6-20
+Dihedral 19-5-6-21
+Dihedral 5-6-7-8
+Dihedral 5-6-7-22
+Dihedral 5-6-7-23
+Dihedral 20-6-7-8
+Dihedral 20-6-7-22
+Dihedral 20-6-7-23
+Dihedral 21-6-7-8
+Dihedral 21-6-7-22
+Dihedral 21-6-7-23
+Dihedral 6-7-8-24
+Dihedral 6-7-8-25
+Dihedral 6-7-8-26
+Dihedral 22-7-8-24
+Dihedral 22-7-8-25
+Dihedral 22-7-8-26
+Dihedral 23-7-8-24
+Dihedral 23-7-8-25
+Dihedral 23-7-8-26
+Translation-X 1-26
+Translation-Y 1-26
+Translation-Z 1-26
+Rotation-A 1-26
+Rotation-B 1-26
+Rotation-C 1-26
+<class 'geometric.internal.Distance'> : 25
+<class 'geometric.internal.Angle'> : 48
+<class 'geometric.internal.Dihedral'> : 63
+<class 'geometric.internal.TranslationX'> : 1
+<class 'geometric.internal.TranslationY'> : 1
+<class 'geometric.internal.TranslationZ'> : 1
+<class 'geometric.internal.RotationA'> : 1
+<class 'geometric.internal.RotationB'> : 1
+<class 'geometric.internal.RotationC'> : 1
+> ===== Optimization Info: ====
+> Job type: Energy minimization
+> Maximum number of optimization cycles: 200
+> Initial / maximum trust radius (Angstrom): 0.100 / 0.300
+> Convergence Criteria:
+> Will converge when all 5 criteria are reached:
+>  |Delta-E| < 1.00e-06
+>  RMS-Grad  < 1.00e-05
+>  Max-Grad  < 1.50e-05
+>  RMS-Disp  < 4.00e-05
+>  Max-Disp  < 6.00e-05
+> === End Optimization Info ===
+Step    0 : Gradient = 9.379e-03/1.771e-02 (rms/max) Energy = -309.7822987164
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.48126e-01 3.48126e-01 3.48126e-01
+Step    1 : Displace = [0m1.082e-01[0m/[0m1.746e-01[0m (rms/max) Trust = 1.000e-01 (=) Grad = [0m3.746e-03[0m/[0m6.994e-03[0m (rms/max) E (change) = -309.7861204074 ([0m-3.822e-03[0m) Quality = [0m0.511[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.48126e-01 3.48126e-01 4.34356e-01
+Step    2 : Displace = [0m3.599e-02[0m/[0m5.682e-02[0m (rms/max) Trust = 1.000e-01 (=) Grad = [0m4.460e-04[0m/[0m9.129e-04[0m (rms/max) E (change) = -309.7874592194 ([0m-1.339e-03[0m) Quality = [0m1.047[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.48126e-01 3.48126e-01 4.13724e-01
+Step    3 : Displace = [0m2.271e-03[0m/[0m3.740e-03[0m (rms/max) Trust = 1.414e-01 ([92m+[0m) Grad = [0m1.101e-04[0m/[0m2.140e-04[0m (rms/max) E (change) = -309.7874660176 ([0m-6.798e-06[0m) Quality = [0m0.805[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.48126e-01 3.66008e-01 4.31665e-01
+Step    4 : Displace = [0m2.823e-04[0m/[0m4.480e-04[0m (rms/max) Trust = 2.000e-01 ([92m+[0m) Grad = [0m1.585e-05[0m/[0m3.200e-05[0m (rms/max) E (change) = -309.7874664226 ([92m-4.049e-07[0m) Quality = [0m0.909[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.48126e-01 3.85647e-01 4.30836e-01
+Step    5 : Displace = [0m5.593e-05[0m/[0m9.767e-05[0m (rms/max) Trust = 2.828e-01 ([92m+[0m) Grad = [92m2.734e-06[0m/[92m5.517e-06[0m (rms/max) E (change) = -309.7874664311 ([92m-8.539e-09[0m) Quality = [0m0.851[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.49709e-01 3.88847e-01 4.24758e-01
+Step    6 : Displace = [92m9.934e-06[0m/[92m1.698e-05[0m (rms/max) Trust = 3.000e-01 ([92m+[0m) Grad = [92m7.132e-07[0m/[92m1.440e-06[0m (rms/max) E (change) = -309.7874664314 ([92m-3.184e-10[0m) Quality = [0m0.811[0m
+Hessian Eigenvalues: 2.30000e-02 2.30000e-02 2.30000e-02 ... 3.49709e-01 3.88847e-01 4.24758e-01
+Converged! =D
+
+    #==========================================================================#
+    #| If this code has benefited your research, please support us by citing: |#
+    #|                                                                        |#
+    #| Wang, L.-P.; Song, C.C. (2016) "Geometry optimization made simple with |#
+    #| translation and rotation coordinates", J. Chem, Phys. 144, 214108.     |#
+    #| http://dx.doi.org/10.1063/1.4952956                                    |#
+    #==========================================================================#
+    Time elapsed since start of run_optimizer: 68.425 seconds
+[2026-10-11 14:34:55 +    68.7s] opt: done t=68.5s -> /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0/opt.xyz
+[2026-10-11 14:37:03 +   196.1s] hess: E=-309.7874664314 max|g|=1.23e-06 t_hess=117.6s asym=3.6e-09 -> /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0/ref.h5
+[2026-10-11 14:38:27 +   279.9s] noise noise_ct1e-06 h=0.00125 rms|FD-Hu|=2.44e-04 sigma_est=4.3e-07
+[2026-10-11 14:39:31 +   344.3s] noise noise_ct1e-06 h=0.00250 rms|FD-Hu|=2.44e-04 sigma_est=8.6e-07
+[2026-10-11 14:40:28 +   400.9s] noise noise_ct1e-06 h=0.00500 rms|FD-Hu|=2.44e-04 sigma_est=1.7e-06
+[2026-10-11 14:41:23 +   456.6s] noise noise_ct1e-06 h=0.01000 rms|FD-Hu|=2.44e-04 sigma_est=3.5e-06
+[2026-10-11 14:42:18 +   511.8s] noise noise_ct1e-06 h=0.02000 rms|FD-Hu|=6.89e-05 sigma_est=1.9e-06
+[2026-10-11 14:42:18 +   511.8s] noise noise_ct1e-06: cold-vs-warm rms|dg|=5.3e-07 grads computed=31 t_grad/call=9.4s
+[2026-10-11 14:43:31 +   584.3s] noise noise_ct1e-08 h=0.00125 rms|FD-Hu|=2.44e-04 sigma_est=4.3e-07
+已完成                  python -u scripts/c1_real.py alkane 8 L0 experiments/2026-10-11_stageC1/alkC8L0 --fd2 --dmaxs 1.0,2.0 2>&1 | grep -v "Detect OpenMP"

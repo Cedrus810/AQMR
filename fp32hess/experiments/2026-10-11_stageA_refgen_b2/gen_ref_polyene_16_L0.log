@@ -1,0 +1,5 @@
+[2026-10-11 09:51:52 +     0.0s] START C16H18 natm=34 nao=98 hf/sto-3g max_memory=16000 eri_GB=0.1 host=kasuga02 OMP=2
+[2026-10-11 09:51:54 +     2.5s] SCF E=-608.6854006159 t=2.5s
+[2026-10-11 09:52:09 +    17.4s] grad max|g|=5.586e-02 t=14.8s
+[2026-10-11 09:56:05 +   252.8s] hess t=235.5s asym_max=1.89e-08 |H|max=1.072e+00
+[2026-10-11 09:56:05 +   252.8s] END wrote /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../data/ref/polyene_C16H18_L0.h5

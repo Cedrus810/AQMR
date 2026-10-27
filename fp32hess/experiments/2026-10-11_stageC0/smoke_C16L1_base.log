@@ -1,0 +1,5 @@
+[2026-10-11 11:52:18 +     0.1s] START C16H34 L1 n=150 base=../../data/ref/alkane_C16H34_L0.h5 sigmas=[0.0]
+[2026-10-11 11:52:27 +     8.8s] o1nh    base=none sigma=0e+00 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15}  max|dnu|=    3.45 MAD=  0.41 neg 10/10
+[2026-10-11 11:52:35 +    17.3s] o1nh_base base=L0   sigma=0e+00 grads=  60 {'r_c': nan, 'k': -1, 'm': 64, 'nimag': 13, 'use_base': True}  max|dnu|=    2.03 MAD=  0.31 neg 10/10
+[2026-10-11 11:52:43 +    25.5s] o1nh_H0 base=none sigma=0e+00 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15}  max|dnu|=    3.88 MAD=  0.44 neg 10/10
+[2026-10-11 11:52:43 +    25.5s] END wrote smoke_C16L1_base.csv (3 rows)

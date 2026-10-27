@@ -1,0 +1,41 @@
+[2026-10-25 14:53:58 +     0.2s] START alkane 8 L1 b3lyp/def2-svp stages=o1nh host=yayoi14.cluster.local OMP=48 lib.num_threads=48 nwork=47
+[2026-10-25 14:53:58 +     0.6s] o1nh: ref nu_min=51.21 n_neg=0 n=78
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:177: ComplexWarning: Casting complex values to real discards the imaginary part
+  P[3*i:3*i+3,Ntr] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:236: ComplexWarning: Casting complex values to real discards the imaginary part
+  Prot[3*i:3*i+3,j] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:240: ComplexWarning: Casting complex values to real discards the imaginary part
+  g[3*i:3*i+3,j] = np.cross(ax[:,j],g0[3*i:3*i+3])/Prot_norm
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 14:54:17 +    19.8s] o1nh_sim     vs analytic grads=  53 {'dmax': 1.0, 'conv_tol': nan, 'conv_grad': nan, 'nimag': 6} max|dnu|=   1.38 MAD= 0.255 neg 0/0 nu_min ref/apx 51.2/51.3
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 14:57:06 +   188.6s] o1nh_real    vs analytic grads=  51 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 4, 't_grad_per_call': 102.30245840549469} max|dnu|=  13.33 MAD= 1.257 neg 0/0 nu_min ref/apx 51.2/47.9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 14:57:22 +   204.7s] o1nh_real_h  vs analytic grads=  49 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 2, 'delta': 0.001} max|dnu|=   7.32 MAD= 0.739 neg 0/0 nu_min ref/apx 51.2/47.3
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 14:57:49 +   231.5s] o1nh_real_ds vs analytic grads=  95 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 2} max|dnu|=   5.45 MAD= 0.544 neg 0/0 nu_min ref/apx 51.2/46.9
+[2026-10-25 14:57:49 +   231.7s] fd2_real     vs analytic grads= 156 {'dmax': nan, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 0, 'asym': np.float64(0.0003134485924166294)} max|dnu|=   2.63 MAD= 0.301 neg 0/0 nu_min ref/apx 51.2/48.6
+[2026-10-25 14:57:49 +   231.7s] o1nh o1_ct1e-10: computed 2 new gradients, not converged 0
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 15:05:00 +   662.8s] o1nh_real    vs analytic grads=  51 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 4, 't_grad_per_call': 150.45810025346046} max|dnu|=  13.25 MAD= 1.249 neg 0/0 nu_min ref/apx 51.2/47.9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 15:09:36 +   938.1s] o1nh_real_h  vs analytic grads=  49 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 2, 'delta': 0.001} max|dnu|=   6.66 MAD= 0.682 neg 0/0 nu_min ref/apx 51.2/47.3
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-25 15:16:02 +  1324.3s] o1nh_real_ds vs analytic grads=  95 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 2} max|dnu|=   5.62 MAD= 0.540 neg 0/0 nu_min ref/apx 51.2/46.9
+[2026-10-25 15:25:30 +  1892.2s] fd2_real     vs analytic grads= 156 {'dmax': nan, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 0, 'asym': np.float64(0.0001743109479614433)} max|dnu|=   2.70 MAD= 0.269 neg 0/0 nu_min ref/apx 51.2/48.5
+[2026-10-25 15:25:30 +  1892.2s] o1nh o1_ct1e-12: computed 303 new gradients, not converged 0
+[2026-10-25 15:25:30 +  1892.3s] o1nh_sim     vs fd2      grads=  53 {'dmax': 1.0, 'conv_tol': nan, 'conv_grad': nan, 'nimag': 6} max|dnu|=   2.78 MAD= 0.404 neg 0/0 nu_min ref/apx 48.5/51.3
+[2026-10-25 15:25:30 +  1892.3s] o1nh_real    vs fd2      grads=  51 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 4, 't_grad_per_call': 102.30245840549469} max|dnu|=  13.59 MAD= 1.200 neg 0/0 nu_min ref/apx 48.5/47.9
+[2026-10-25 15:25:30 +  1892.3s] o1nh_real_h  vs fd2      grads=  49 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 2, 'delta': 0.001} max|dnu|=   7.58 MAD= 0.610 neg 0/0 nu_min ref/apx 48.5/47.3
+[2026-10-25 15:25:30 +  1892.3s] o1nh_real_ds vs fd2      grads=  95 {'dmax': 1.0, 'conv_tol': 1e-10, 'conv_grad': nan, 'nimag': 2} max|dnu|=   3.93 MAD= 0.395 neg 0/0 nu_min ref/apx 48.5/46.9
+[2026-10-25 15:25:30 +  1892.4s] o1nh_real    vs fd2      grads=  51 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 4, 't_grad_per_call': 150.45810025346046} max|dnu|=  13.51 MAD= 1.193 neg 0/0 nu_min ref/apx 48.5/47.9
+[2026-10-25 15:25:30 +  1892.4s] o1nh_real_h  vs fd2      grads=  49 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 2, 'delta': 0.001} max|dnu|=   6.42 MAD= 0.545 neg 0/0 nu_min ref/apx 48.5/47.3
+[2026-10-25 15:25:30 +  1892.4s] o1nh_real_ds vs fd2      grads=  95 {'dmax': 1.0, 'conv_tol': 1e-12, 'conv_grad': nan, 'nimag': 2} max|dnu|=   4.10 MAD= 0.389 neg 0/0 nu_min ref/apx 48.5/46.9
+[2026-10-25 15:25:30 +  1892.8s] END

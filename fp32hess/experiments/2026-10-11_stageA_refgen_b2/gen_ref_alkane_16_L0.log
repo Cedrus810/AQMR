@@ -1,0 +1,5 @@
+[2026-10-11 09:51:52 +     0.0s] START C16H34 natm=50 nao=114 hf/sto-3g max_memory=16000 eri_GB=0.2 host=kasuga02 OMP=2
+[2026-10-11 09:51:57 +     4.8s] SCF E=-618.4176973122 t=4.8s
+[2026-10-11 09:52:27 +    35.6s] grad max|g|=1.803e-02 t=30.8s
+[2026-10-11 10:00:54 +   542.0s] hess t=506.4s asym_max=1.40e-08 |H|max=9.010e-01
+[2026-10-11 10:00:54 +   542.1s] END wrote /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../data/ref/alkane_C16H34_L0.h5

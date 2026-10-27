@@ -1,0 +1,39 @@
+[2026-10-11 14:45:48 +     0.1s] START alkane 8 L0 hf/sto-3g stages=opt,hess,noise,o1nh host=kasuga01 OMP=8 lib.num_threads=8 nwork=24
+[2026-10-11 14:45:48 +     0.1s] opt: SKIP (/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0/opt.xyz exists)
+[2026-10-11 14:45:48 +     0.1s] hess: SKIP (/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0/ref.h5 exists)
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06 h=0.00125 rms|FD-Hu|=2.44e-04 sigma_est=4.3e-07
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06 h=0.00250 rms|FD-Hu|=2.44e-04 sigma_est=8.6e-07
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06 h=0.00500 rms|FD-Hu|=2.44e-04 sigma_est=1.7e-06
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06 h=0.01000 rms|FD-Hu|=2.44e-04 sigma_est=3.5e-06
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06 h=0.02000 rms|FD-Hu|=6.89e-05 sigma_est=1.9e-06
+[2026-10-11 14:46:01 +    13.8s] noise noise_ct1e-06: cold-vs-warm rms|dg|=5.3e-07 grads computed=0 t_grad/call=0.0s
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08 h=0.00125 rms|FD-Hu|=2.44e-04 sigma_est=4.3e-07
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08 h=0.00250 rms|FD-Hu|=6.90e-05 sigma_est=2.4e-07
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08 h=0.00500 rms|FD-Hu|=6.90e-05 sigma_est=4.9e-07
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08 h=0.01000 rms|FD-Hu|=4.66e-06 sigma_est=6.6e-08
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08 h=0.02000 rms|FD-Hu|=4.73e-06 sigma_est=1.3e-07
+[2026-10-11 14:46:25 +    36.8s] noise noise_ct1e-08: cold-vs-warm rms|dg|=1.8e-07 grads computed=21 t_grad/call=12.1s
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10 h=0.00125 rms|FD-Hu|=4.68e-06 sigma_est=8.3e-09
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10 h=0.00250 rms|FD-Hu|=2.39e-06 sigma_est=8.4e-09
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10 h=0.00500 rms|FD-Hu|=9.52e-07 sigma_est=6.7e-09
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10 h=0.01000 rms|FD-Hu|=9.75e-07 sigma_est=1.4e-08
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10 h=0.02000 rms|FD-Hu|=1.52e-06 sigma_est=4.3e-08
+[2026-10-11 14:46:57 +    69.4s] noise noise_ct1e-10: cold-vs-warm rms|dg|=2.0e-09 grads computed=31 t_grad/call=12.0s
+[2026-10-11 14:46:57 +    69.6s] o1nh: ref nu_min=49.68 n_neg=0 n=78
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:177: ComplexWarning: Casting complex values to real discards the imaginary part
+  P[3*i:3*i+3,Ntr] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:236: ComplexWarning: Casting complex values to real discards the imaginary part
+  Prot[3*i:3*i+3,j] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:240: ComplexWarning: Casting complex values to real discards the imaginary part
+  g[3*i:3*i+3,j] = np.cross(ax[:,j],g0[3*i:3*i+3])/Prot_norm
+[2026-10-11 14:47:03 +    75.0s] o1nh_sim  grads=  47 {'dmax': 1.0, 'conv_tol': nan, 'nimag': 0} max|dnu|=   2.39 MAD= 0.326 neg 0/0 nu_min ref/apx 49.7/47.3
+[2026-10-11 14:47:09 +    81.2s] o1nh_sim  grads=  59 {'dmax': 2.0, 'conv_tol': nan, 'nimag': 0} max|dnu|=   2.09 MAD= 0.145 neg 0/0 nu_min ref/apx 49.7/48.4
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:48:02 +   134.5s] o1nh_real grads=  50 {'dmax': 1.0, 'conv_tol': 1e-10, 'nimag': 3, 't_grad_per_call': 11.98854733467102} max|dnu|=   9.34 MAD= 1.542 neg 0/0 nu_min ref/apx 49.7/49.7
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:48:58 +   190.8s] o1nh_real grads=  62 {'dmax': 2.0, 'conv_tol': 1e-10, 'nimag': 3, 't_grad_per_call': 11.84867539755795} max|dnu|=   9.93 MAD= 1.284 neg 0/0 nu_min ref/apx 49.7/51.2
+[2026-10-11 14:50:32 +   284.2s] fd2_real  grads= 156 {'dmax': nan, 'conv_tol': 1e-10, 'nimag': 0, 'asym': np.float64(8.759338298350278e-06)} max|dnu|=   0.15 MAD= 0.021 neg 0/0 nu_min ref/apx 49.7/49.7
+[2026-10-11 14:50:32 +   284.2s] o1nh o1_ct1e-10: computed 265 new gradients, not converged 0
+[2026-10-11 14:50:32 +   284.5s] END

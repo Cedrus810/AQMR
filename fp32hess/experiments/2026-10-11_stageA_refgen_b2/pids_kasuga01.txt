@@ -1,0 +1,3 @@
+418212 kasuga01 gen_ref_xtb_diamondoid_6.75
+418218 kasuga01 gen_ref_xtb_diamondoid_8.0 (segfault 09:51, stack)
+420597 kasuga01 gen_ref_xtb_diamondoid_8.0

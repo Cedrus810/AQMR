@@ -1,0 +1,23 @@
+[2026-10-11 11:51:18 +     0.5s] START C16H34 L0 n=150 base=None sigmas=[0.0]
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:51:26 +     9.1s] o1nh    base=none sigma=0e+00 grads=  52 {'r_c': nan, 'k': -1, 'm': 56, 'nimag': 5}  max|dnu|=    3.18 MAD=  0.35 neg 3/3
+[2026-10-11 11:51:26 +     9.2s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 4.0, 'k': 0, 'm': 56}  max|dnu|=   42.68 MAD=  1.93 neg 3/1
+[2026-10-11 11:51:26 +     9.4s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 4.0, 'k': 10, 'm': 56}  max|dnu|=   41.32 MAD=  1.86 neg 3/1
+[2026-10-11 11:51:27 +     9.5s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 5.0, 'k': 0, 'm': 56}  max|dnu|=   40.42 MAD=  1.44 neg 3/1
+[2026-10-11 11:51:27 +     9.8s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 5.0, 'k': 10, 'm': 56}  max|dnu|=   28.43 MAD=  1.25 neg 3/2
+[2026-10-11 11:51:27 +    10.0s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 6.0, 'k': 0, 'm': 56}  max|dnu|=    3.62 MAD=  0.47 neg 3/3
+[2026-10-11 11:51:27 +    10.3s] o1dir   base=none sigma=0e+00 grads=  52 {'r_c': 6.0, 'k': 10, 'm': 56}  max|dnu|=    3.12 MAD=  0.45 neg 3/3
+[2026-10-11 11:51:27 +    10.4s] color   base=none sigma=0e+00 grads= 102 {'r_c': 4.0, 'k': 0, 'm': 51, 'use_base': False}  max|dnu|=   31.00 MAD=  1.32 neg 3/1
+[2026-10-11 11:51:28 +    10.4s] color   base=none sigma=0e+00 grads= 102 {'r_c': 4.0, 'k': 10, 'm': 51, 'use_base': False}  max|dnu|=   30.89 MAD=  1.29 neg 3/1
+[2026-10-11 11:51:28 +    10.4s] color   base=none sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|=   31.87 MAD=  0.99 neg 3/1
+[2026-10-11 11:51:28 +    10.5s] color   base=none sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|=   12.08 MAD=  0.58 neg 3/2
+[2026-10-11 11:51:28 +    10.5s] color   base=none sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|=    4.33 MAD=  0.20 neg 3/3
+[2026-10-11 11:51:28 +    10.6s] color   base=none sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|=    2.00 MAD=  0.13 neg 3/3
+[2026-10-11 11:51:29 +    11.7s] random  base=none sigma=0e+00 grads=  52 {'r_c': 4.0, 'k': 0, 'm': 26, 'use_base': False}  max|dnu|= 3740.25 MAD=508.23 neg 3/21
+[2026-10-11 11:51:30 +    12.9s] random  base=none sigma=0e+00 grads=  52 {'r_c': 4.0, 'k': 10, 'm': 26, 'use_base': False}  max|dnu|= 3740.26 MAD=508.24 neg 3/21
+[2026-10-11 11:51:31 +    13.8s] random  base=none sigma=0e+00 grads=  52 {'r_c': 5.0, 'k': 0, 'm': 26, 'use_base': False}  max|dnu|= 3730.45 MAD=1414.33 neg 3/61
+[2026-10-11 11:51:32 +    14.7s] random  base=none sigma=0e+00 grads=  52 {'r_c': 5.0, 'k': 10, 'm': 26, 'use_base': False}  max|dnu|= 3730.45 MAD=1414.33 neg 3/61
+[2026-10-11 11:51:32 +    15.0s] random  base=none sigma=0e+00 grads=  52 {'r_c': 6.0, 'k': 0, 'm': 26, 'use_base': False}  max|dnu|= 3321.19 MAD=1552.15 neg 3/69
+[2026-10-11 11:51:32 +    15.3s] random  base=none sigma=0e+00 grads=  52 {'r_c': 6.0, 'k': 10, 'm': 26, 'use_base': False}  max|dnu|= 3321.19 MAD=1552.15 neg 3/69
+[2026-10-11 11:51:32 +    15.3s] END wrote smoke_C16L0.csv (19 rows)

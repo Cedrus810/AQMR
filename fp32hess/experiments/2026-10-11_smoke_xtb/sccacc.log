@@ -1,0 +1,5 @@
+sccacc=0.001 step 0.005 vs 0.0025: 7.9e-06
+sccacc=0.001 step 0.0025 vs 0.001: 4.2e-05
+sccacc=0.001 step 0.001 vs 0.0005: 9.7e-05
+Richardson(0.005,0.0025) vs Richardson(0.001,0.0005): 9.2e-05
+Richardson(0.005,0.0025) vs plain 0.001: 4.2e-05;  vs plain 0.0025: 2.6e-06

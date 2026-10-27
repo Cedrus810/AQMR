@@ -1,0 +1,2 @@
+sccacc=1e-4: step 0.01 vs 0.005: 2.7e-05   0.005 vs 0.0025: 6.7e-06
+step 0.005: sccacc 1e-3 vs 1e-4: 6.4e-06

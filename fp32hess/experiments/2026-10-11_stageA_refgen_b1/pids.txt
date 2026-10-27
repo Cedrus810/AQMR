@@ -1,0 +1,5 @@
+# pid tag  (python worker PIDs; 1280686 = diamondoid direct-SCF run, killed 08:23)
+1280213 alkane_32_L0
+1280685 polyene_32_L0
+1280687 alkane_8_L1 (finished 08:24)
+1280952 diamondoid_4.25_L0_mem20000 (parent subshell 1280951)

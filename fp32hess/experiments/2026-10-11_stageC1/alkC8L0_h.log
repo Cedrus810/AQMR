@@ -1,0 +1,22 @@
+[2026-10-11 14:53:12 +     0.1s] START alkane 8 L0 hf/sto-3g stages=o1nh host=kasuga01 OMP=8 lib.num_threads=8 nwork=24
+[2026-10-11 14:53:12 +     0.1s] o1nh: ref nu_min=49.68 n_neg=0 n=78
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:177: ComplexWarning: Casting complex values to real discards the imaginary part
+  P[3*i:3*i+3,Ntr] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:236: ComplexWarning: Casting complex values to real discards the imaginary part
+  Prot[3*i:3*i+3,j] = np.cross(ax[:,j],xyz[i,:]-barycen)
+/home/ruigengji/FP32_Hessian/scripts/../third_party/O1NumHess_QC/O1NumHess_QC/geometry.py:240: ComplexWarning: Casting complex values to real discards the imaginary part
+  g[3*i:3*i+3,j] = np.cross(ax[:,j],g0[3*i:3*i+3])/Prot_norm
+[2026-10-11 14:53:21 +     8.8s] o1nh_sim  grads=  47 {'dmax': 1.0, 'conv_tol': nan, 'nimag': 0} max|dnu|=   2.39 MAD= 0.326 neg 0/0 nu_min ref/apx 49.7/47.3
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:53:29 +    17.3s] o1nh_real grads=  50 {'dmax': 1.0, 'conv_tol': 1e-10, 'nimag': 3, 't_grad_per_call': 0.0} max|dnu|=   9.34 MAD= 1.542 neg 0/0 nu_min ref/apx 49.7/49.7
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:54:08 +    55.7s] o1nh_real_h grads=  48 {'dmax': 1.0, 'conv_tol': 1e-10, 'nimag': 1, 'delta': 0.001} max|dnu|=   2.02 MAD= 0.404 neg 0/0 nu_min ref/apx 49.7/50.6
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:54:41 +    88.6s] o1nh_real_h grads=  47 {'dmax': 1.0, 'conv_tol': 1e-10, 'nimag': 0, 'delta': 0.0005} max|dnu|=   3.23 MAD= 0.410 neg 0/0 nu_min ref/apx 49.7/46.4
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 14:54:48 +    96.0s] o1nh_real_ds grads=  91 {'dmax': 1.0, 'conv_tol': 1e-10, 'nimag': 0} max|dnu|=   2.31 MAD= 0.326 neg 0/0 nu_min ref/apx 49.7/47.4
+[2026-10-11 14:54:48 +    96.1s] fd2_real  grads= 156 {'dmax': nan, 'conv_tol': 1e-10, 'nimag': 0, 'asym': np.float64(8.759338298350278e-06)} max|dnu|=   0.15 MAD= 0.021 neg 0/0 nu_min ref/apx 49.7/49.7
+[2026-10-11 14:54:48 +    96.2s] o1nh o1_ct1e-10: computed 93 new gradients, not converged 0
+[2026-10-11 14:54:48 +    96.4s] END

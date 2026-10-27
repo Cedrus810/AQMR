@@ -1,0 +1,132 @@
+[2026-10-11 11:53:19 +     0.1s] START C16H34 L1 n=150 base=../../data/ref/alkane_C16H34_L0.h5 sigmas=[0.0, 1e-07, 1e-06, 1e-05, 0.0001]
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:53:32 +    12.3s] o1nh    base=none sigma=0e+00 grads=  60 {'r_c': nan, 'k': -1, 'm': 64, 'nimag': 13, 'dmax': 0.5}  max|dnu|=    4.26 MAD=  0.59 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:53:51 +    31.3s] o1nh    base=none sigma=0e+00 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15, 'dmax': 1.0}  max|dnu|=    3.45 MAD=  0.41 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:54:36 +    76.7s] o1nh    base=none sigma=0e+00 grads=  74 {'r_c': nan, 'k': -1, 'm': 78, 'nimag': 15, 'dmax': 2.0}  max|dnu|=    1.76 MAD=  0.15 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:54:56 +    97.1s] o1nh_base base=L0   sigma=0e+00 grads=  60 {'r_c': nan, 'k': -1, 'm': 64, 'nimag': 13, 'dmax': 0.5, 'use_base': True}  max|dnu|=    2.41 MAD=  0.35 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:55:09 +   109.1s] o1nh_base base=L0   sigma=0e+00 grads=  60 {'r_c': nan, 'k': -1, 'm': 64, 'nimag': 13, 'dmax': 1.0, 'use_base': True}  max|dnu|=    2.03 MAD=  0.31 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:55:32 +   132.2s] o1nh_base base=L0   sigma=0e+00 grads=  73 {'r_c': nan, 'k': -1, 'm': 77, 'nimag': 14, 'dmax': 2.0, 'use_base': True}  max|dnu|=    0.85 MAD=  0.07 neg 10/10
+[2026-10-11 11:55:32 +   132.3s] color   base=none sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|=   30.23 MAD=  1.11 neg 10/9
+[2026-10-11 11:55:32 +   132.4s] color   base=none sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|=   35.89 MAD=  1.18 neg 10/8
+[2026-10-11 11:55:32 +   132.4s] color   base=none sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|=    4.75 MAD=  0.24 neg 10/10
+[2026-10-11 11:55:32 +   132.5s] color   base=none sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|=    3.59 MAD=  0.18 neg 10/10
+[2026-10-11 11:55:32 +   132.5s] color   base=L0   sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': True}  max|dnu|=   10.71 MAD=  0.36 neg 10/10
+[2026-10-11 11:55:32 +   132.6s] color   base=L0   sigma=0e+00 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': True}  max|dnu|=   31.24 MAD=  0.53 neg 10/9
+[2026-10-11 11:55:32 +   132.6s] color   base=L0   sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': True}  max|dnu|=    0.89 MAD=  0.09 neg 10/10
+[2026-10-11 11:55:32 +   132.7s] color   base=L0   sigma=0e+00 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': True}  max|dnu|=    1.75 MAD=  0.09 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:55:48 +   148.5s] o1nh    base=none sigma=1e-07 grads=  60 {'r_c': nan, 'k': -1, 'm': 64, 'nimag': 13, 'dmax': 0.5}  max|dnu|=    4.14 MAD=  0.62 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:56:01 +   161.7s] o1nh    base=none sigma=1e-07 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15, 'dmax': 1.0}  max|dnu|=    3.58 MAD=  0.47 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:56:25 +   185.4s] o1nh    base=none sigma=1e-07 grads=  75 {'r_c': nan, 'k': -1, 'm': 79, 'nimag': 16, 'dmax': 2.0}  max|dnu|=    2.00 MAD=  0.24 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:56:45 +   205.8s] o1nh_base base=L0   sigma=1e-07 grads=  61 {'r_c': nan, 'k': -1, 'm': 65, 'nimag': 14, 'dmax': 0.5, 'use_base': True}  max|dnu|=    2.01 MAD=  0.38 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:57:01 +   221.8s] o1nh_base base=L0   sigma=1e-07 grads=  61 {'r_c': nan, 'k': -1, 'm': 65, 'nimag': 14, 'dmax': 1.0, 'use_base': True}  max|dnu|=    1.97 MAD=  0.35 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:57:22 +   242.9s] o1nh_base base=L0   sigma=1e-07 grads=  73 {'r_c': nan, 'k': -1, 'm': 77, 'nimag': 14, 'dmax': 2.0, 'use_base': True}  max|dnu|=    2.12 MAD=  0.15 neg 10/10
+[2026-10-11 11:57:22 +   242.9s] color   base=none sigma=1e-07 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|=   38.04 MAD=  1.30 neg 10/8
+[2026-10-11 11:57:22 +   243.0s] color   base=none sigma=1e-07 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|=   42.27 MAD=  1.29 neg 10/8
+[2026-10-11 11:57:22 +   243.0s] color   base=none sigma=1e-07 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|=    4.76 MAD=  0.37 neg 10/10
+[2026-10-11 11:57:23 +   243.1s] color   base=none sigma=1e-07 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|=    4.49 MAD=  0.30 neg 10/10
+[2026-10-11 11:57:23 +   243.1s] color   base=L0   sigma=1e-07 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': True}  max|dnu|=   17.53 MAD=  0.45 neg 10/10
+[2026-10-11 11:57:23 +   243.2s] color   base=L0   sigma=1e-07 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': True}  max|dnu|=   35.32 MAD=  0.59 neg 10/9
+[2026-10-11 11:57:23 +   243.2s] color   base=L0   sigma=1e-07 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': True}  max|dnu|=    2.61 MAD=  0.22 neg 10/10
+[2026-10-11 11:57:23 +   243.3s] color   base=L0   sigma=1e-07 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': True}  max|dnu|=    2.33 MAD=  0.20 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:57:35 +   255.1s] o1nh    base=none sigma=1e-06 grads=  61 {'r_c': nan, 'k': -1, 'm': 65, 'nimag': 14, 'dmax': 0.5}  max|dnu|=   48.15 MAD=  1.76 neg 10/9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:57:49 +   269.5s] o1nh    base=none sigma=1e-06 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15, 'dmax': 1.0}  max|dnu|=   35.41 MAD=  1.60 neg 10/9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:58:04 +   284.3s] o1nh    base=none sigma=1e-06 grads=  74 {'r_c': nan, 'k': -1, 'm': 78, 'nimag': 15, 'dmax': 2.0}  max|dnu|=   12.93 MAD=  1.09 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:58:17 +   297.9s] o1nh_base base=L0   sigma=1e-06 grads=  61 {'r_c': nan, 'k': -1, 'm': 65, 'nimag': 14, 'dmax': 0.5, 'use_base': True}  max|dnu|=   43.44 MAD=  1.60 neg 10/9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:58:30 +   310.9s] o1nh_base base=L0   sigma=1e-06 grads=  62 {'r_c': nan, 'k': -1, 'm': 66, 'nimag': 15, 'dmax': 1.0, 'use_base': True}  max|dnu|=   36.79 MAD=  1.58 neg 10/9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:58:43 +   323.1s] o1nh_base base=L0   sigma=1e-06 grads=  73 {'r_c': nan, 'k': -1, 'm': 77, 'nimag': 14, 'dmax': 2.0, 'use_base': True}  max|dnu|=   12.74 MAD=  1.18 neg 10/10
+[2026-10-11 11:58:43 +   323.1s] color   base=none sigma=1e-06 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|=   59.66 MAD=  2.27 neg 10/9
+[2026-10-11 11:58:43 +   323.2s] color   base=none sigma=1e-06 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|=   45.33 MAD=  2.15 neg 10/9
+[2026-10-11 11:58:43 +   323.2s] color   base=none sigma=1e-06 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|=   26.88 MAD=  1.99 neg 10/10
+[2026-10-11 11:58:43 +   323.3s] color   base=none sigma=1e-06 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|=   30.64 MAD=  2.28 neg 10/9
+[2026-10-11 11:58:43 +   323.3s] color   base=L0   sigma=1e-06 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': True}  max|dnu|=   51.80 MAD=  2.09 neg 10/9
+[2026-10-11 11:58:43 +   323.4s] color   base=L0   sigma=1e-06 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': True}  max|dnu|=   39.66 MAD=  2.37 neg 10/9
+[2026-10-11 11:58:43 +   323.4s] color   base=L0   sigma=1e-06 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': True}  max|dnu|=   26.88 MAD=  1.96 neg 10/10
+[2026-10-11 11:58:43 +   323.5s] color   base=L0   sigma=1e-06 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': True}  max|dnu|=   24.48 MAD=  2.17 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:58:54 +   334.5s] o1nh    base=none sigma=1e-05 grads=  63 {'r_c': nan, 'k': -1, 'm': 67, 'nimag': 16, 'dmax': 0.5}  max|dnu|=  116.72 MAD= 15.10 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:59:02 +   343.1s] o1nh    base=none sigma=1e-05 grads=  63 {'r_c': nan, 'k': -1, 'm': 67, 'nimag': 16, 'dmax': 1.0}  max|dnu|=  134.79 MAD= 15.98 neg 10/9
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:59:18 +   358.8s] o1nh    base=none sigma=1e-05 grads=  74 {'r_c': nan, 'k': -1, 'm': 78, 'nimag': 15, 'dmax': 2.0}  max|dnu|=  164.46 MAD= 13.68 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:59:28 +   368.2s] o1nh_base base=L0   sigma=1e-05 grads=  63 {'r_c': nan, 'k': -1, 'm': 67, 'nimag': 16, 'dmax': 0.5, 'use_base': True}  max|dnu|=  130.74 MAD= 15.32 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:59:38 +   378.7s] o1nh_base base=L0   sigma=1e-05 grads=  63 {'r_c': nan, 'k': -1, 'm': 67, 'nimag': 16, 'dmax': 1.0, 'use_base': True}  max|dnu|=  115.79 MAD= 15.49 neg 10/10
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 11:59:51 +   391.9s] o1nh_base base=L0   sigma=1e-05 grads=  74 {'r_c': nan, 'k': -1, 'm': 78, 'nimag': 15, 'dmax': 2.0, 'use_base': True}  max|dnu|=  159.04 MAD= 14.14 neg 10/10
+[2026-10-11 11:59:51 +   391.9s] color   base=none sigma=1e-05 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|=  232.01 MAD= 30.79 neg 10/12
+[2026-10-11 11:59:51 +   392.0s] color   base=none sigma=1e-05 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|=  323.73 MAD= 34.90 neg 10/12
+[2026-10-11 11:59:51 +   392.0s] color   base=none sigma=1e-05 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|=  197.90 MAD= 27.06 neg 10/13
+[2026-10-11 11:59:52 +   392.1s] color   base=none sigma=1e-05 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|=  265.25 MAD= 34.23 neg 10/13
+[2026-10-11 11:59:52 +   392.1s] color   base=L0   sigma=1e-05 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': True}  max|dnu|=  232.02 MAD= 30.99 neg 10/12
+[2026-10-11 11:59:52 +   392.2s] color   base=L0   sigma=1e-05 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': True}  max|dnu|=  325.80 MAD= 35.00 neg 10/12
+[2026-10-11 11:59:52 +   392.2s] color   base=L0   sigma=1e-05 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': True}  max|dnu|=  197.93 MAD= 27.02 neg 10/13
+[2026-10-11 11:59:52 +   392.3s] color   base=L0   sigma=1e-05 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': True}  max|dnu|=  264.06 MAD= 34.36 neg 10/13
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:00 +   400.9s] o1nh    base=none sigma=1e-04 grads=  77 {'r_c': nan, 'k': -1, 'm': 81, 'nimag': 30, 'dmax': 0.5}  max|dnu|= 1389.23 MAD=186.72 neg 10/21
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:09 +   409.6s] o1nh    base=none sigma=1e-04 grads=  77 {'r_c': nan, 'k': -1, 'm': 81, 'nimag': 30, 'dmax': 1.0}  max|dnu|= 1471.96 MAD=185.58 neg 10/20
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:20 +   421.0s] o1nh    base=none sigma=1e-04 grads=  87 {'r_c': nan, 'k': -1, 'm': 91, 'nimag': 28, 'dmax': 2.0}  max|dnu|= 1575.49 MAD=173.34 neg 10/21
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:35 +   435.5s] o1nh_base base=L0   sigma=1e-04 grads=  77 {'r_c': nan, 'k': -1, 'm': 81, 'nimag': 30, 'dmax': 0.5, 'use_base': True}  max|dnu|= 1390.24 MAD=187.00 neg 10/21
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:45 +   445.4s] o1nh_base base=L0   sigma=1e-04 grads=  77 {'r_c': nan, 'k': -1, 'm': 81, 'nimag': 30, 'dmax': 1.0, 'use_base': True}  max|dnu|= 1473.59 MAD=185.52 neg 10/20
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:00:56 +   456.3s] o1nh_base base=L0   sigma=1e-04 grads=  87 {'r_c': nan, 'k': -1, 'm': 91, 'nimag': 28, 'dmax': 2.0, 'use_base': True}  max|dnu|= 1575.52 MAD=173.35 neg 10/21
+[2026-10-11 12:00:56 +   456.3s] color   base=none sigma=1e-04 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': False}  max|dnu|= 1646.90 MAD=453.97 neg 10/34
+[2026-10-11 12:00:56 +   456.4s] color   base=none sigma=1e-04 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': False}  max|dnu|= 2090.37 MAD=510.17 neg 10/34
+[2026-10-11 12:00:56 +   456.4s] color   base=none sigma=1e-04 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': False}  max|dnu|= 1473.25 MAD=429.60 neg 10/33
+[2026-10-11 12:00:56 +   456.5s] color   base=none sigma=1e-04 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': False}  max|dnu|= 2206.67 MAD=480.16 neg 10/32
+[2026-10-11 12:00:56 +   456.5s] color   base=L0   sigma=1e-04 grads= 132 {'r_c': 5.0, 'k': 0, 'm': 66, 'use_base': True}  max|dnu|= 1646.86 MAD=453.93 neg 10/34
+[2026-10-11 12:00:56 +   456.6s] color   base=L0   sigma=1e-04 grads= 132 {'r_c': 5.0, 'k': 10, 'm': 66, 'use_base': True}  max|dnu|= 2090.75 MAD=510.14 neg 10/34
+[2026-10-11 12:00:56 +   456.6s] color   base=L0   sigma=1e-04 grads= 168 {'r_c': 6.0, 'k': 0, 'm': 84, 'use_base': True}  max|dnu|= 1473.25 MAD=429.59 neg 10/33
+[2026-10-11 12:00:56 +   456.7s] color   base=L0   sigma=1e-04 grads= 168 {'r_c': 6.0, 'k': 10, 'm': 84, 'use_base': True}  max|dnu|= 2207.82 MAD=480.13 neg 10/32
+[2026-10-11 12:00:56 +   456.7s] END wrote scan_alkC16L1.csv (70 rows)

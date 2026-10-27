@@ -1,0 +1,5 @@
+[2026-10-11 08:24:05 +     0.5s] START C44H42 natm=86 nao=262 hf/sto-3g max_memory=20000 eri_GB=4.7 host=kasuga02 OMP=10
+[2026-10-11 08:24:43 +    38.5s] SCF E=-1671.2413674651 t=38.0s
+[2026-10-11 08:29:03 +   298.4s] grad max|g|=1.181e-02 t=259.9s
+[2026-10-11 09:39:55 +  4550.9s] hess t=4252.5s asym_max=1.21e-08 |H|max=7.969e-01
+[2026-10-11 09:39:55 +  4551.0s] END wrote /home/ruigengji/FP32_Hessian/scripts/../data/ref/diamondoid_C44H42_L0.h5

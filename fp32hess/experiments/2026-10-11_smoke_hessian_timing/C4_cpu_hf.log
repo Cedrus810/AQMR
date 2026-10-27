@@ -1,0 +1,6 @@
+[08:00:06 +    0.4s] START df=False C4 natm=14 nao=106 hf/def2-svp backend=cpu OMP=32
+[08:00:06 +    0.6s] SCF E=-157.1862968339 conv=True t=0.2s
+[08:00:09 +    3.3s] grad |g|max=3.050e-02 t=2.7s
+[08:00:42 +   36.9s] hess shape=(14, 14, 3, 3) t=33.6s
+[08:00:42 +   36.9s] asym |H-H^T|max=6.61e-09  |H|max=7.044e-01
+[08:00:42 +   37.0s] END

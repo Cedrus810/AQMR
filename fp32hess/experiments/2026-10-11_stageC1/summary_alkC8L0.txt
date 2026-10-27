@@ -1,0 +1,25 @@
+Stage C1 — alkane C8H18, HF/STO-3G (L0), geomeTRIC GAU_TIGHT optimized, analytic Hessian ref (nu_min 49.7 cm-1, 0 neg)
+181, 2026-10-11 14:33–14:55. Logs: alkC8L0.log (noise + first o1nh), alkC8L0_ds.log, alkC8L0_h.log; CSV in alkC8L0/
+(alkC8L0_try1_killed.log = first serial attempt, killed by PID after 10 min: PySCF gradient J/K derivative is single-threaded here)
+
+1) FD(H u) - analytic H u, rms over components (Eh/Bohr^2), mean over 3 random unit u; double-sided, warm-start SCF (dm0 = x0 density)
+   conv_tol   h=0.00125  0.0025   0.005    0.01     0.02     cold-vs-warm rms|dg| at x0
+   1e-6       2.4e-4     2.4e-4   2.4e-4   2.4e-4   6.9e-5   5.3e-7
+   1e-8       2.4e-4     6.9e-5   6.9e-5   4.7e-6   4.7e-6   1.8e-7
+   1e-10      4.7e-6     2.4e-6   9.5e-7   9.8e-7   1.5e-6   2.0e-9
+   For conv_tol 1e-6/1e-8 the error does NOT scale like 1/h (random noise) but is h-independent and takes a few
+   discrete values -> warm-started SCF stops after k cycles leaving a residual proportional to the displacement,
+   i.e. a systematic bias of the FD Hessian, set by the SCF iteration count. Not covered by C0's iid noise model.
+   conv_tol 1e-10: 1/h part at small h gives sigma_est ~ 8e-9 Eh/Bohr; h^2 truncation visible at h=0.02.
+
+2) O1NumHess (dmax=1 unless noted), conv_tol 1e-10, vs analytic Hessian           grads  MAD    max|dnu|  (cm-1)
+   o1nh_sim     analytic-H oracle, no noise, one-sided h=0.005                     47     0.33   2.4
+   o1nh_real    real gradients, one-sided h=0.005 (paper default)                  50     1.54   9.3   (3 spurious neg. modes in stage 1)
+   o1nh_real_h  real, one-sided h=0.001                                            48     0.40   2.0
+   o1nh_real_h  real, one-sided h=0.0005                                           47     0.41   3.2
+   o1nh_real_ds real, all directions double-sided h=0.005                          91     0.33   2.3
+   fd2_real     conventional double-sided, h=0.005                                156     0.021  0.15
+   (dmax=2: sim 59 grads MAD 0.15 / real one-sided 62 grads 1.28 / real ds 115 grads 0.16)
+
+   real_ds == sim to 2 digits -> the whole real-vs-sim gap at h=0.005 is the O(h) truncation (anharmonicity) of
+   one-sided differences, which C0's linear oracle cannot produce; gradient noise at conv_tol 1e-10 is negligible.

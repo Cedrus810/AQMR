@@ -1,0 +1,7 @@
+[2026-10-11 17:08:27 +   17.0s] reference densities done
+[2026-10-11 17:10:33 +  143.6s] a_ct1e-10_warm           h=0.0025 rms|FD-Hu|=6.12e-05 SCF cycles +/- 5/5
+[2026-10-11 17:10:33 +  143.6s] a_ct1e-10_warm           h=0.0100 rms|FD-Hu|=3.47e-05 SCF cycles +/- 6/6
+[2026-10-11 17:10:33 +  143.6s] b_ct1e-12_gt1e-8_warm    h=0.0025 rms|FD-Hu|=3.51e-05 SCF cycles +/- 9/9
+[2026-10-11 17:10:33 +  143.6s] b_ct1e-12_gt1e-8_warm    h=0.0100 rms|FD-Hu|=3.51e-05 SCF cycles +/- 10/12
+[2026-10-11 17:10:33 +  143.6s] c_ct1e-10_cold           h=0.0025 rms|FD-Hu|=3.51e-05 SCF cycles +/- 10/10
+[2026-10-11 17:10:33 +  143.6s] c_ct1e-10_cold           h=0.0100 rms|FD-Hu|=3.51e-05 SCF cycles +/- 10/10

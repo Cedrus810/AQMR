@@ -1,0 +1,5 @@
+[2026-10-11 11:53:49 +     1.3s] START C294H166 L2 n=1380 base=None sigmas=[0.0]
+The gradients cannot be exactly reproduced by a symmetric Hessian.
+[2026-10-11 12:10:16 +   988.0s] o1nh    base=none sigma=0e+00 grads= 209 {'r_c': nan, 'k': -1, 'm': 213, 'nimag': 0, 'dmax': 1.0}  max|dnu|=    2.80 MAD=  0.47 neg 0/0
+[2026-10-11 12:10:18 +   989.9s] color   base=none sigma=0e+00 grads= 768 {'r_c': 5.0, 'k': 0, 'm': 384, 'use_base': False}  max|dnu|=    7.49 MAD=  0.52 neg 0/0
+[2026-10-11 12:10:18 +   990.0s] END wrote smoke_dia460.csv (2 rows)
