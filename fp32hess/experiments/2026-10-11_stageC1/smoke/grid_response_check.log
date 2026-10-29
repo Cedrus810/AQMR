@@ -1,2 +1,0 @@
-[2026-10-11 17:13:33 +  152.5s] grid_response=False |v.Hu - u.Hv|/|u.H_ref.v| = 2.74e-04 (v.Hu=-0.06130728 u.Hv=-0.06132406 ref=-0.06126690) rms|FD Hu - H_ref u|=3.51e-05 rms|FD Hv - H_ref v|=2.16e-05
-[2026-10-11 17:13:33 +  152.5s] grid_response=True  |v.Hu - u.Hv|/|u.H_ref.v| = 9.40e-08 (v.Hu=-0.06131788 u.Hv=-0.06131789 ref=-0.06126690) rms|FD Hu - H_ref u|=5.49e-05 rms|FD Hv - H_ref v|=4.04e-05

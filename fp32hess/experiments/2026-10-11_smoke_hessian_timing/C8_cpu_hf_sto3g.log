@@ -1,6 +1,0 @@
-[08:02:24 +    0.4s] START df=False C8 natm=26 nao=58 hf/sto-3g backend=cpu OMP=12
-[08:02:24 +    0.7s] SCF E=-309.7822987164 conv=True t=0.3s
-[08:02:33 +    9.7s] grad |g|max=1.771e-02 t=9.0s
-[08:04:18 +  114.4s] hess shape=(26, 26, 3, 3) t=104.7s
-[08:04:18 +  114.4s] asym |H-H^T|max=4.65e-09  |H|max=9.010e-01
-[08:04:18 +  114.4s] END

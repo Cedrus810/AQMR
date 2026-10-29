@@ -13,4 +13,6 @@
 ## 协作
 
 - 代码与 STATUS/HANDOVER/README 最初由 ZCode 写成（2026-10-18）。Claude 2026-10-19 按用户指示"顺着验收清单修"，修改记录见 `HANDOVER.md` 末尾"2026-10-19 Claude 修复记录"。
-- 依托项目 `FP32_Hessian`、`pyscf_wb97mv`、`r2scan_jax` 只读。
+- 依托项目 `pyscf_wb97mv`、`r2scan_jax` 只读。
+- **FP32_Hessian 已并入本仓**（2026-10-28，用户原话："是的我们要 合并俩本地项目到一个整库"）：物理位置 `AQMR/FP32_Hessian/`，旧路径 `/home/ruigengji/FP32_Hessian` 是指向它的软链接（别的窗口/旧文档照常可用，勿删）。FP32_Hessian 自己的规则见 `FP32_Hessian/CLAUDE.md`。`aqmr.systems.load_fp32hess` 默认从仓内 `FP32_Hessian/src` 导入。
+- 本仓尚未接远端：git 由用户执行，方案见 `.commit_drafts/`。

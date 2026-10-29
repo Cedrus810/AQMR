@@ -1,2 +1,0 @@
-method,vs,grads,conv_grads,dmax,conv_tol,conv_grad,nimag,n_vib,nu_min_ref,nu_min_apx,n_neg_ref,n_neg_apx,max_abs_dnu,mad_dnu,max_abs_dnu_lt_200,n_lt_200,max_abs_dnu_200_1000,n_200_1000,max_abs_dnu_1000_inf,n_1000_inf,max_angle_low10_deg,rel_err_2
-o1nh_sim,analytic,53,156,1.0,nan,nan,6,72,51.21341600436038,51.29097908040567,0,0,1.3778168094378316,0.25478542020914346,0.7239490279682741,7,1.3778168094378316,14,0.8285058838378063,51,1.020623351239241,0.0010547806348985386

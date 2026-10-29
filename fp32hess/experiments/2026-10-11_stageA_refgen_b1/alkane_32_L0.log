@@ -1,5 +1,0 @@
-[2026-10-11 08:11:42 +     0.1s] START C32H66 natm=98 nao=226 hf/sto-3g host=kasuga02 OMP=10
-[2026-10-11 08:11:48 +     5.9s] SCF E=-1235.6884893290 t=5.8s
-[2026-10-11 08:12:27 +    44.7s] grad max|g|=1.804e-02 t=38.9s
-[2026-10-11 08:36:56 +  1514.6s] hess t=1469.8s asym_max=1.93e-08 |H|max=9.010e-01
-[2026-10-11 08:36:57 +  1514.7s] END wrote /home/ruigengji/FP32_Hessian/scripts/../data/ref/alkane_C32H66_L0.h5

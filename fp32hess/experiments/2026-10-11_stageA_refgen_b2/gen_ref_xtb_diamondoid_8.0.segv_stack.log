@@ -1,2 +1,0 @@
-[2026-10-11 09:51:53 +     1.8s] START C294H166 natm=460 GFN2-xTB step=0.005 acc=0.0001 host=kasuga01 OMP=16 work=/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../experiments/xtb_work/diamondoid_C294H166_L2
-[2026-10-11 09:51:59 +     7.4s] xtb FAILED rc=174, see /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../experiments/xtb_work/diamondoid_C294H166_L2/xtb.log

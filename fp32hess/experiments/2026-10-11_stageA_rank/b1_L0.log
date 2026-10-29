@@ -1,5 +1,0 @@
-[2026-10-11 09:41:17 +     0.0s] START 3 refs leaf=8
-[2026-10-11 09:41:17 +     0.7s] C32H66 L0 n=294 noise=2.1e-08 done (12 eps)
-[2026-10-11 09:41:17 +     0.9s] C32H34 L0 n=198 noise=5.4e-08 done (11 eps)
-[2026-10-11 09:41:18 +     1.4s] C44H42 L0 n=258 noise=1.5e-08 done (12 eps)
-[2026-10-11 09:41:18 +     1.4s] END wrote experiments/2026-10-11_stageA_rank/b1_L0.csv (35 rows)

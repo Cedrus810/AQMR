@@ -1,5 +1,0 @@
-[2026-10-11 09:51:52 +     0.0s] START C8H18 natm=26 nao=58 hf/sto-3g max_memory=16000 eri_GB=0.0 host=kasuga02 OMP=2
-[2026-10-11 09:51:53 +     1.0s] SCF E=-309.7822987164 t=1.0s
-[2026-10-11 09:52:06 +    13.7s] grad max|g|=1.771e-02 t=12.7s
-[2026-10-11 09:54:06 +   134.3s] hess t=120.6s asym_max=4.65e-09 |H|max=9.010e-01
-[2026-10-11 09:54:06 +   134.4s] END wrote /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../data/ref/alkane_C8H18_L0.h5

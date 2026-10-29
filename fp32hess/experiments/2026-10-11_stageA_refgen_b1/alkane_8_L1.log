@@ -1,5 +1,0 @@
-[2026-10-11 08:14:13 +     0.0s] START C8H18 natm=26 nao=202 b3lyp/def2-svp host=kasuga02 OMP=10
-[2026-10-11 08:14:24 +    11.3s] SCF E=-315.4753323339 t=11.3s
-[2026-10-11 08:14:38 +    25.1s] grad max|g|=3.872e-02 t=13.8s
-[2026-10-11 08:24:46 +   633.1s] hess t=608.0s asym_max=8.35e-07 |H|max=6.544e-01
-[2026-10-11 08:24:46 +   633.2s] END wrote /home/ruigengji/FP32_Hessian/scripts/../data/ref/alkane_C8H18_L1.h5

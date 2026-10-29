@@ -1,3 +1,0 @@
-[2026-10-11 09:53:23 +     1.5s] START C294H166 natm=460 GFN2-xTB step=0.005 acc=0.0001 host=kasuga01 OMP=16 work=/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../experiments/xtb_work/diamondoid_C294H166_L2
-[2026-10-11 10:44:03 +  3042.0s] hess t=3039.8s E=-718.8840793361 |H|max=4.874e-01
-[2026-10-11 10:44:04 +  3042.8s] END wrote /home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageA_refgen_b2/../../scripts/../data/ref/diamondoid_C294H166_L2.h5

@@ -16,3 +16,5 @@ researchd.plan.toml
 fullval_frames.jsonl
 *.out
 hessian
+FP32_Hessian/literature/
+FP32_Hessian/tmps5t5mn01/

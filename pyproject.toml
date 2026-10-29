@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "aqmr"
 version = "0.1.0"
 description = "Adaptive Quantum Molecular Response: precision/schedule control for vibration-targeted quantum chemistry"
-license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
@@ -18,8 +17,8 @@ pyscf = ["pyscf>=2.6"]
 test = ["pytest>=7"]
 
 # fp32hess is not on PyPI; it is used through the guarded adapter in
-# aqmr/systems.py (path from env FP32HESS_SRC, default
-# /home/ruigengji/FP32_Hessian/src).  gpu4pyscf likewise has no pin here.
+# aqmr/systems.py (path from env FP32HESS_SRC, default in-repo
+# FP32_Hessian/src).  gpu4pyscf likewise has no pin here.
 
 [tool.setuptools.packages.find]
 where = ["src"]

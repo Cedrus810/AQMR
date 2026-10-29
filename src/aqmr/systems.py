@@ -132,11 +132,14 @@ def load_fp32hess():
     """Import fp32hess read-only (never writes to that project).
 
     fp32hess/__init__.py is empty, so submodules must be imported explicitly.
+    Default source is the in-repo FP32_Hessian/src (merged 2026-10-28).
     """
     try:
         import fp32hess  # noqa
     except ImportError:
-        src = os.environ.get("FP32HESS_SRC", "/home/ruigengji/FP32_Hessian/src")
+        src = os.environ.get(
+            "FP32HESS_SRC",
+            str(Path(__file__).resolve().parents[2] / "FP32_Hessian" / "src"))
         if Path(src, "fp32hess").is_dir():
             if src not in sys.path:
                 sys.path.insert(0, src)

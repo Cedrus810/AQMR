@@ -1,5 +1,0 @@
-[2026-10-11 08:14:13 +     0.0s] START C32H34 natm=66 nao=194 hf/sto-3g host=kasuga02 OMP=10
-[2026-10-11 08:14:17 +     4.4s] SCF E=-1216.2470631899 t=4.3s
-[2026-10-11 08:14:38 +    24.8s] grad max|g|=5.586e-02 t=20.5s
-[2026-10-11 08:27:22 +   789.3s] hess t=764.5s asym_max=5.74e-08 |H|max=1.072e+00
-[2026-10-11 08:27:22 +   789.4s] END wrote /home/ruigengji/FP32_Hessian/scripts/../data/ref/polyene_C32H34_L0.h5

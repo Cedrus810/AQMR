@@ -21,7 +21,7 @@
 | 本节点 | yayoi.cluster.local(**登录节点**;只写代码+静态验证) |
 | Python | `/home/ruigengji/miniforge3/envs/pyscf-env/bin/python`(3.12.14) |
 | 依赖 | numpy 2.5.3、scipy 1.18.1、pytest 9.1.1、pyscf 2.14.0 |
-| fp32hess | 经 `/home/ruigengji/FP32_Hessian/src` 守卫导入(只读) |
+| fp32hess | 经仓内 `FP32_Hessian/src` 守卫导入(只读;2026-10-28 并入本仓,旧路径为软链接) |
 | 计算节点 | PBS(同 FP32_Hessian C1 用法) |
 
 **纪律**:登录节点不跑任何计算/测试;git 完全不动;不碰 pyscf_wb97mv / r2scan_jax / FP32_Hessian 三个目录(只读)。

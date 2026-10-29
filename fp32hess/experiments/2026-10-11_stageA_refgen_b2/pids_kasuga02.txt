@@ -1,6 +1,0 @@
-1292258       00:06 46.9 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py polyene 16 L1
-1292263       00:06 48.3 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py alkane 16 L1
-1292268       00:06 16.1 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py alkane 8 L0
-1292273       00:06 16.9 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py alkane 16 L0
-1292278       00:06 17.3 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py polyene 8 L0
-1292283       00:06 16.0 /home/ruigengji/miniforge3/envs/pyscf-env/bin/python -W ignore ../../scripts/gen_ref.py polyene 16 L0

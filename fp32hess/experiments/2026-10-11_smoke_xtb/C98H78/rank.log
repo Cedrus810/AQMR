@@ -1,4 +1,0 @@
-C98H78 xtb: N=176 diameter 11.8 A; decay: 0-2:3e-01 2-4:4e-02 4-6:2e-03 6-8:5e-04 8-10:7e-05 10-12:3e-05
-   eps=1e-03 max rank by level=[107, 53, 25, 21, 13] top block size=264 store=0.44
-   eps=1e-04 max rank by level=[162, 83, 40, 28, 15] top block size=264 store=0.65
-   eps=1e-05 max rank by level=[211, 107, 56, 32, 15] top block size=264 store=0.83
