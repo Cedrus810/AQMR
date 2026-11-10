@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import subprocess
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -200,11 +202,16 @@ class PySCFBackend(GradientBackend):
     )
 
     def __init__(self, method: str = "b3lyp", basis: str = "def2-svp",
-                 dispersion: str | None = "d3bj", verbose: int = 0):
+                 dispersion: str | None = "d3bj", verbose: int = 0,
+                 nlc: str | None = None):
         self.method = method
         self.basis = basis
         self.dispersion = dispersion
         self.verbose = verbose
+        # NLC (e.g. 'vv10' for wb97m_v): applied when the PySCF object carries
+        # the knob; recorded as skipped otherwise.  Default None keeps the
+        # historical behaviour for the B3LYP route.
+        self.nlc = nlc
         self._mol_template = None
         self._spec = None
         self._dm_cache: dict[str, np.ndarray] = {}
@@ -248,6 +255,12 @@ class PySCFBackend(GradientBackend):
         mf.max_cycle = mode.max_cycle
         mf.grids.level = mode.grid_level
         self.applied_knobs.append(f"grids.level={mode.grid_level}")
+        if self.nlc:
+            if hasattr(mf, "nlc"):
+                mf.nlc = self.nlc
+                self.applied_knobs.append(f"nlc={self.nlc}")
+            else:
+                self.skipped_knobs.append(f"nlc={self.nlc} (no attribute on mf)")
         if mode.float_path != "fp64":
             self.skipped_knobs.append(
                 f"float_path={mode.float_path} (PySCF backend is fp64 only)")
@@ -353,3 +366,98 @@ class GPU4PySCFBackend(PySCFBackend):
             mf.disp = self.dispersion
         self.applied_knobs.append(f"device=gpu ({type(mf).__module__})")
         return mf
+
+
+# ---------------------------------------------------------------------------
+# ORCA analytic-gradient probes (fp32hess charged-label route, track A)
+
+
+class OrcaEnGradBackend(GradientBackend):
+    """ORCA EnGrad probes at the wave1 charged protocol (wB97M-V/def2-TZVPD,
+    DEFGRID2, TightSCF - keyword string fixed in aqmr.orca.grad_input_text).
+
+    The SCF protocol lives in the ORCA keywords, not in PrecisionMode knobs:
+    whatever the mode asks for beyond the fixed protocol (conv_tol etc.) is
+    recorded as skipped knobs, never silently applied.  The ORCA binary comes
+    from ``orca_cmd`` / env ``ORCA_CMD``; **stdin is /dev/null** (mpirun would
+    eat it, 2026-11-08 charged_labels lesson).  Per-call input/output/.gbw
+    files are kept under ``workdir`` for provenance and optional Moread
+    guess reuse (``use_moread``: rate lever only, recorded per call)."""
+
+    name = "orca_engrad"
+    unverified = (
+        "probe gradients vs wave1 gold EnGrad (F0 smoke must pass first)",
+        "Moread reuse rate gain",
+        "nlc survives GPU4PySCF to_gpu() (if ever combined)",
+    )
+
+    def __init__(self, nprocs: int | None = None, maxcore: int | None = None,
+                 use_moread: bool = False, workdir: str | Path | None = None,
+                 orca_cmd: str | None = None):
+        self.nprocs = int(nprocs or os.environ.get("CCM_ORCA_NPROCS", "8"))
+        self.maxcore = int(maxcore or os.environ.get("CCM_ORCA_MAXCORE", "1667"))
+        self.use_moread = bool(use_moread)
+        self.orca_cmd = orca_cmd or os.environ.get("ORCA_CMD", "orca")
+        self.workdir = Path(workdir) if workdir else Path("orca_probe_calls")
+        self._last_gbw: Path | None = None
+        self._spec = None
+        self._call_seq = 0
+
+    def prepare(self, spec: MoleculeSpec, geometry: Geometry):
+        self._spec = spec
+        self._atoms = list(geometry.atoms)
+        self._base = geometry.coords_ang.copy()
+        self._n_dof = geometry.n_dof
+        self.workdir.mkdir(parents=True, exist_ok=True)
+
+    def _skipped_for_mode(self, mode: PrecisionMode) -> list[str]:
+        return [
+            f"conv_tol={mode.conv_tol} (ORCA protocol fixes TightSCF)",
+            f"conv_tol_grad={mode.conv_tol_grad} (not an ORCA knob here)",
+            f"grids.level={mode.grid_level} (ORCA protocol fixes DEFGRID2)",
+        ]
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        mode = get_mode(mode)
+        from .orca import grad_input_text, parse_out_summary, read_engrad
+        v = np.asarray(vec, float)
+        coords = self._base + sign * h * v.reshape(-1, 3) * 0.529177210903
+        geom = Geometry(tuple(self._atoms), coords)
+        self._call_seq += 1
+        cdir = self.workdir / f"call_{self._call_seq:06d}"
+        cdir.mkdir(parents=True, exist_ok=True)
+        moread = self._last_gbw if (self.use_moread and self._last_gbw) else None
+        inp = cdir / "probe.inp"
+        inp.write_text(grad_input_text(
+            geom, self._spec.charge, self._spec.spin + 1,
+            job="EnGrad", nprocs=self.nprocs, maxcore=self.maxcore,
+            moread=moread))
+        t0 = time.perf_counter()
+        with open(cdir / "probe.stdout", "w") as fh:
+            proc = subprocess.run([self.orca_cmd, "probe.inp"], cwd=cdir,
+                                  stdin=subprocess.DEVNULL, stdout=fh,
+                                  stderr=subprocess.STDOUT)
+        wall = time.perf_counter() - t0
+        out_text = (cdir / "probe.out").read_text() if (cdir / "probe.out").exists() else ""
+        summary = parse_out_summary(out_text)
+        if proc.returncode != 0 or not summary["terminated_normally"]:
+            raise RuntimeError(
+                f"ORCA probe failed (rc={proc.returncode}, "
+                f"terminated={summary['terminated_normally']}); see {cdir}")
+        rec = read_engrad(cdir / "probe.engrad")
+        gbw = cdir / "probe.gbw"
+        if gbw.exists():
+            self._last_gbw = gbw
+        snap = StateSnapshot(
+            energy=summary["final_energy_eh"], converged=True,
+            scf_iters=None, occupations=(), s2=summary["s2"],
+            term_reason="terminated_normally",
+            meta={"orca_input": str(inp), "nprocs": self.nprocs,
+                  "maxcore": self.maxcore, "moread": str(moread) if moread else None},
+        )
+        return GradientResult(
+            ok=True, gradient=rec.gradient, state=snap, wall_s=wall,
+            key=call_key(v, h, sign, mode.label), mode_label=mode.label,
+            meta={"skipped": self._skipped_for_mode(mode),
+                  "orca_input": str(inp)},
+        )
