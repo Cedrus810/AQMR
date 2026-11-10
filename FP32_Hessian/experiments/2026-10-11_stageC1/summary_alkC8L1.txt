@@ -1,0 +1,51 @@
+Stage C1 — alkane C8H18, B3LYP/def2-SVP (L1, PySCF grid level 3 unless noted), geomeTRIC GAU_TIGHT optimized
+(96 s), analytic Hessian ref (408 s, 24 threads; nu_min 51.2 cm-1, 0 neg). 181, 2026-10-11 15:46–17:16.
+Logs: alkC8L1.log (main), alkC8L1_vsfd2.log (re-analysis from cache, 0 new gradients), smoke/scf_bias_check.log,
+smoke/grid_response_check.log. alkC8L1_try1_blas24_killed.log = first launch, killed by PID: workers inherited
+OPENBLAS/MKL/OMP_NUM_THREADS=24 (24 x 24 threads, 256 s/gradient instead of ~100-130 s); fixed in c1_real.main.
+Gradient cost (1 thread/worker, 24 workers): ~120-130 s grid 3, ~171 s grid 5.
+
+1) FD(H u) - analytic H u, rms (Eh/Bohr^2), mean over 3 random unit u, double-sided, warm start
+   conv_tol grid  h=0.00125  0.0025   0.005    0.01     0.02     cold-vs-warm rms|dg| at x0
+   1e-8     3     1.7e-4     1.0e-4   1.0e-4   4.2e-5   5.0e-5   7.0e-7
+   1e-8     5     1.7e-4     1.0e-4   1.0e-4   4.0e-5   5.0e-5   7.0e-7
+   1e-10    3     5.0e-5     5.0e-5   4.4e-5   2.6e-5   2.4e-5   2.2e-8
+   1e-10    5     5.0e-5     5.0e-5   4.4e-5   2.6e-5   2.5e-5   2.2e-8
+   (grid 5 rows are FD at grid 5 vs the grid-3 analytic Hessian.)
+   Nothing scales like 1/h. Two systematic parts, separated by the smoke checks (direction u0):
+   a) warm-start SCF bias. conv_tol 1e-10 with PySCF's default conv_tol_grad = sqrt(conv_tol) = 1e-5:
+        h=0.0025: 6.1e-5 (5 cycles), h=0.01: 3.5e-5 (6 cycles)
+      conv_tol 1e-12 + conv_tol_grad 1e-8 (warm) and conv_tol 1e-10 cold start: 3.51e-5 at both h.
+   b) a floor of 3.5e-5, independent of h, SCF settings and start: neither the PySCF DFT gradient nor the analytic
+      Hessian includes the grid-weight response, so the gradient is not the exact derivative of E.
+        u.(FD H v) vs v.(FD H u), relative:  grid_response=False 2.7e-4   grid_response=True 9.4e-8
+      With grid_response=True the FD Hessian is symmetric but moves further from the analytic one
+      (rms 5.5e-5), i.e. the analytic reference itself carries this error (~1e-4 relative).
+
+2) O1NumHess (dmax=1), conv_tol 1e-10 (default conv_tol_grad), grid 3     grads   vs analytic H     vs fd2_real
+                                                                                   MAD   max         MAD   max  (cm-1)
+   o1nh_sim     analytic-H oracle, one-sided h=0.005                        53     0.26  1.4          -     -
+   o1nh_real    real, one-sided h=0.005 (paper default)                     51     1.26  13.3         1.22  13.6
+   o1nh_real_h  real, one-sided h=0.001                                     49     0.74  7.3          0.61  7.6
+   o1nh_real_ds real, all double-sided h=0.005                              95     0.54  5.5          0.42  4.0
+   fd2_real     conventional double-sided h=0.005 (asym 3.1e-4)            156     0.30  2.6          (ref)
+   vs fd2_real = against the FD Hessian of the same gradients, which removes the gradient/analytic-Hessian
+   inconsistency of 1b). On that footing: one-sided h=0.005 is again the big error (as in L0); h=0.001 recovers
+   half of it (L0: nearly all); double-sided 0.42 vs L0 0.32. h=0.001 at L1 is limited by 1a) and the larger
+   gradient scatter; it was run with the default conv_tol_grad — tightening it is untested.
+
+3) 2026-10-25, PBS yayoi14 (48 cores, job 18978, 14:53–15:25), log alkC8L1_ct12_yayoi14.log
+   Same O1NumHess set with SCF conv_tol 1e-12 (conv_tol_grad left at PySCF default sqrt(conv_tol) = 1e-6).
+   303 new gradients, 150 s/gradient (1 thread, 47 workers). ct1e-10 rows recomputed from cache (2 new gradients),
+   numbers identical to 1). vs fd2 = vs fd2_real of conv_tol 1e-12 (asym 1.7e-4, was 3.1e-4 at 1e-10).
+                                   grads  vs analytic       vs fd2(1e-12)
+                                          MAD   max         MAD   max
+   one-sided h=0.005  ct1e-10       51    1.26  13.3        1.20  13.6
+                      ct1e-12       51    1.25  13.3        1.19  13.5
+   one-sided h=0.001  ct1e-10       49    0.74  7.3         0.61  7.6
+                      ct1e-12       49    0.68  6.7         0.55  6.4
+   all double-sided   ct1e-10       95    0.54  5.5         0.40  3.9
+                      ct1e-12       95    0.54  5.6         0.39  4.1
+   fd2_real           ct1e-12      156    0.27  2.7         (ref)
+   Tighter SCF helps one-sided h=0.001 only a little (0.61 -> 0.55); it stays ~40% above double-sided (L0: ~20%).
+   What remains is not identified (grid-weight response not included; not tested).
