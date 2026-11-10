@@ -17,6 +17,8 @@ export FP32HESS_SRC=/path/to/AQMR/fp32hess/src
 
 ## 闭环
 
+与 CC-MACE 的参考数据衔接见 [FP32_Hessian / AQMR → CC-MACE 施工提案](CC_MACE_BRIDGE_PLAN_2026-10-30.md)：先复用已有复算 E/F/H，统一参考协议与单位，再验收非驻点响应和少方向恢复；目前尚未实现数据桥。
+
 每轮:探测 → 诊断(五个估计子:截断 T̂、配置差 Ê、能量–梯度一致性、对称性、斜率检验)→ 中间重拟合 + 留出残差触发 ADD_PROBE + 负曲率本征矢跟进(O1NumHess 协议)→ 决策表(§7.4)。`static = true` 的 runspec 走冻结配置基线(F3 配对实验的对照腿)。
 
 ## 布局

@@ -53,6 +53,8 @@ $PY -m aqmr.runner --spec data/runspecs/example_b1_c8.toml
 
 ## 与依托项目的关系(只读接入)
 
+与 CC-MACE 的参考数据衔接见 [FP32_Hessian / AQMR → CC-MACE 施工提案](CC_MACE_BRIDGE_PLAN_2026-10-30.md)：先复用已有复算 E/F/H，统一参考协议与单位，再验收非驻点响应和少方向恢复；目前尚未实现数据桥。
+
 - **FP32_Hessian**:`fp32hess` 恢复/振动/几何程序经 `FP32HESS_SRC`(默认仓内 `FP32_Hessian/src`,2026-10-28 并入)守卫导入;AQMR 不改它一行。
 - **pyscf_wb97mv / r2scan_jax**:A0 核实其梯度接口后再接;当前默认后端是 CPU PySCF。
 
