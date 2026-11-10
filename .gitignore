@@ -25,3 +25,5 @@ experiments/**/*.log
 FP32_Hessian/experiments/**/*.log
 experiments/**/pids*.txt
 FP32_Hessian/experiments/**/pids*.txt
+experiments/**/*.o[0-9]*
+FP32_Hessian/experiments/**/*.o[0-9]*
