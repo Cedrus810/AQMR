@@ -18,3 +18,10 @@ fullval_frames.jsonl
 hessian
 FP32_Hessian/literature/
 FP32_Hessian/tmps5t5mn01/
+
+# 2026-11-11: run logs and pid lists under experiment trees (small records stay)
+.commit_drafts/
+experiments/**/*.log
+FP32_Hessian/experiments/**/*.log
+experiments/**/pids*.txt
+FP32_Hessian/experiments/**/pids*.txt
