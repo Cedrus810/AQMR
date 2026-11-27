@@ -1,0 +1,29 @@
+{
+ "frame": "w1_config:methylamide_an_opt_01",
+ "engine": "gpu4pyscf",
+ "nao": 110,
+ "grids": 3,
+ "nlcgrids": 1,
+ "df": true,
+ "e_tot": -95.18044577869847,
+ "t_scf_s": 1.2433090209960938,
+ "t_hess_s": 4.204626798629761,
+ "t_total_s": 5.4479358196258545,
+ "vs_gold": {
+  "n_vib": 12,
+  "nu_min_ref": 603.6960970486917,
+  "nu_min_apx": 612.6196575274457,
+  "n_neg_ref": 0,
+  "n_neg_apx": 0,
+  "max_abs_dnu": 8.923560478753984,
+  "mad_dnu": 2.630417831304508,
+  "max_abs_dnu_lt_200": NaN,
+  "n_lt_200": 0,
+  "max_abs_dnu_200_1000": 8.923560478753984,
+  "n_200_1000": 1,
+  "max_abs_dnu_1000_inf": 7.133182538391793,
+  "n_1000_inf": 11,
+  "max_angle_low10_deg": 0.2044536671377408,
+  "rel_err_2": 0.005323405118438357
+ }
+}

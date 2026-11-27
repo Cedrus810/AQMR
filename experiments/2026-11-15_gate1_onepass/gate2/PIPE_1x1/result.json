@@ -1,0 +1,26 @@
+{
+ "variant": "pipe_1x1",
+ "gpu_threads": 8,
+ "cpu_threads": 32,
+ "g32": 4e-06,
+ "max32": 8,
+ "n_displaced": 36,
+ "wall_total_s": 438.91998863220215,
+ "wall_ref_s": 17.80021595954895,
+ "wall_displaced_s": 420.8775985240936,
+ "throughput_s_per_grad": 11.691044403447044,
+ "latency_median_s": 16.973318338394165,
+ "median": {
+  "t_gpu": 11.58153212070465,
+  "cyc32": 8.0,
+  "g32": 3.3789417016106975e-06,
+  "wait_in_queue": 0.0018124580383300781,
+  "t_cpu_scf": 2.781748414039612,
+  "cyc64": 1.0,
+  "g64": 8.196007273081393e-07,
+  "t_grad": 2.6100378036499023
+ },
+ "all_converged": true,
+ "fallbacks": 0,
+ "asym_raw_maxabs_eh_bohr2": 0.0005567391154304574
+}

@@ -1,0 +1,111 @@
+== warm: wall 9.48s  {"wall_s": 9.463861465454102, "scf_s": 6.599037170410156, "grad_s": 1.5964031219482422, "cycles": 11, "e_tot": -154.0737756613649, "nao": 159, "warm": true}
+
+-- by cumulative --
+         7907350 function calls (7905604 primitive calls) in 9.476 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1067 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    9.476    9.476 /home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/race_orca_vs_wb97mvfast.py:64(fast_grad)
+        1    0.000    0.000    6.592    6.592 <string>:1(kernel)
+        1    0.000    0.000    6.592    6.592 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/scf/hf.py:2069(scf)
+        1    0.001    0.001    6.580    6.580 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/scf/hf.py:49(kernel)
+       12    0.001    0.000    6.433    0.536 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:152(get_veff)
+       12    0.001    0.000    5.980    0.498 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/threading.py:1018(_bootstrap)
+       12    0.000    0.000    5.945    0.495 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/threading.py:1058(_bootstrap_inner)
+       12    0.000    0.000    5.944    0.495 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/threading.py:1001(run)
+       12    0.001    0.000    5.914    0.493 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:171(xc_job)
+       12    0.000    0.000    5.868    0.489 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/threading.py:1117(join)
+    84/60    0.003    0.000    5.867    0.098 {method 'acquire' of '_thread.lock' objects}
+       12    0.000    0.000    5.867    0.489 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/threading.py:1155(_wait_for_tstate_lock)
+    38/19    0.000    0.000    5.742    0.302 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:99(_run_with_oom_retry)
+1096/1018    0.183    0.000    4.649    0.005 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:229(_eval_group)
+  274/254    0.115    0.000    4.621    0.018 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:186(eval)
+1096/1031    1.358    0.001    4.110    0.004 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:255(_eval_shell_chunk)
+        8    0.000    0.000    3.515    0.439 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:277(nr_nlc_vxc)
+        8    0.151    0.019    3.515    0.439 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/vv10.py:268(gpu_nr_nlc_vxc)
+40416/40253    0.735    0.000    2.871    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:443(einsum)
+        1    0.000    0.000    2.865    2.865 /home/ruigengji/pyscf_wb97mv/benchmarks/xc/dm_grad_common.py:32(observables)
+       13    0.000    0.000    2.767    0.213 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/sgx/sgx.py:188(get_veff)
+       13    0.002    0.000    2.517    0.194 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/rks.py:37(get_veff)
+       26    0.000    0.000    2.459    0.095 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/sgx/sgx.py:157(get_jk)
+       10    0.000    0.000    1.946    0.195 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:264(nr_rks)
+       24    0.004    0.000    1.861    0.078 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/core/sgx_patch.py:33(get_jk)
+    27/26    0.005    0.000    1.831    0.070 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/sgx/sgx.py:502(get_jk)
+       10    0.022    0.002    1.711    0.171 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/xc.py:130(gpu_nr_rks)
+        1    0.000    0.000    1.596    1.596 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/grad/rhf.py:439(kernel)
+        1    0.000    0.000    1.596    1.596 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/grad/rhf.py:33(grad_elec)
+        1    0.003    0.003    1.587    1.587 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/df/grad/rks.py:32(get_veff)
+       20    0.000    0.000    1.342    0.067 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:299(get_k_only)
+       13    0.000    0.000    1.303    0.100 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/scf/hf.py:2166(get_k)
+40416/40253    0.362    0.000    1.148    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:348(reduced_binary_einsum)
+        2    1.123    0.562    1.124    0.562 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:471(_vv10nlc)
+        1    0.003    0.003    0.922    0.922 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/grad/rks.py:179(get_nlc_vxc)
+       20    0.001    0.000    0.801    0.040 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/install.py:313(flow)
+       20    0.001    0.000    0.687    0.034 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/sgx_k.py:983(get_k_only_gpu)
+        1    0.001    0.001    0.625    0.625 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:1347(nr_nlc_vxc)
+       20    0.004    0.000    0.552    0.028 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/sgx_k.py:663(get_k)
+       88    0.005    0.000    0.548    0.006 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/xc.py:94(chain_rule)
+       84    0.304    0.004    0.500    0.006 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:734(_scale_ao)
+88687/88475    0.021    0.000    0.496    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/_creation/from_data.py:59(asarray)
+  219/203    0.001    0.000    0.478    0.002 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/lib/numpy_helper.py:825(ddot)
+  219/203    0.475    0.002    0.465    0.002 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/lib/numpy_helper.py:980(_dgemm)
+        8    0.411    0.051    0.416    0.052 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/sgx/sgx_jk.py:1373(k_part)
+
+
+
+-- by own time --
+         7907350 function calls (7905604 primitive calls) in 9.476 seconds
+
+   Ordered by: internal time
+   List reduced from 1067 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+1096/1031    1.358    0.001    4.110    0.004 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:255(_eval_shell_chunk)
+        2    1.123    0.562    1.124    0.562 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:471(_vv10nlc)
+40416/40253    0.735    0.000    2.871    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:443(einsum)
+  219/203    0.475    0.002    0.465    0.002 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/lib/numpy_helper.py:980(_dgemm)
+        8    0.411    0.051    0.416    0.052 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/sgx/sgx_jk.py:1373(k_part)
+40416/40253    0.362    0.000    1.148    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:348(reduced_binary_einsum)
+       62    0.325    0.005    0.331    0.005 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/gto/eval_gto.py:32(eval_gto)
+       84    0.304    0.004    0.500    0.006 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:734(_scale_ao)
+      313    0.256    0.001    0.256    0.001 {method 'argsort' of 'numpy.ndarray' objects}
+8352/8335    0.208    0.000    0.222    0.000 {built-in method cupy._core._routines_linalg.matmul}
+1096/1018    0.183    0.000    4.649    0.005 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:229(_eval_group)
+        1    0.172    0.172    0.303    0.303 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/shellpairs.py:123(_bound_c)
+  126/124    0.156    0.001    0.157    0.001 {method 'get' of 'cupy._core.core._ndarray_base' objects}
+       96    0.153    0.002    0.159    0.002 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/libxc.py:1077(_eval_xc)
+        8    0.151    0.019    3.515    0.439 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/vv10.py:268(gpu_nr_nlc_vxc)
+        4    0.140    0.035    0.286    0.071 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/grad/rks.py:213(_make_dR_dao_w)
+169519/169119    0.128    0.000    0.262    0.000 {built-in method cupy._core.core.array}
+    40416    0.122    0.000    0.218    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:66(_parse_einsum_input)
+  274/254    0.115    0.000    4.621    0.018 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:186(eval)
+   158076    0.114    0.000    0.114    0.000 {method 'reshape' of 'cupy._core.core._ndarray_base' objects}
+   242496    0.097    0.000    0.143    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:439(_tuple_sorted_by_0)
+   121248    0.080    0.000    0.121    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:175(_parse_ellipsis_subscript)
+    64128    0.078    0.000    0.192    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:312(_expand_dims_transpose)
+   121248    0.077    0.000    0.077    0.000 {method 'transpose' of 'cupy._core.core._ndarray_base' objects}
+    45/44    0.076    0.002    0.079    0.002 {built-in method posix.stat}
+       33    0.072    0.002    0.349    0.011 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/numint.py:836(_dot_ao_ao_sparse)
+  1278170    0.068    0.000    0.068    0.000 {built-in method builtins.len}
+       28    0.065    0.002    0.086    0.003 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/scf/_vhf.py:505(nr_direct_drv)
+2100/2096    0.064    0.000    0.097    0.000 /home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu/ao_eval.py:358(_cart_to_sph)
+84720/84575    0.061    0.000    0.075    0.000 {method 'astype' of 'cupy._core.core._ndarray_base' objects}
+    80832    0.060    0.000    0.215    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:421(_make_transpose_axes)
+   773912    0.059    0.000    0.059    0.000 {method 'append' of 'list' objects}
+    72144    0.056    0.000    0.056    0.000 {method 'squeeze' of 'cupy._core.core._ndarray_base' objects}
+    40416    0.042    0.000    0.048    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/__init__.py:376(result_type)
+    40416    0.035    0.000    0.044    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:225(_einsum_diagonals)
+    80832    0.035    0.000    0.070    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:259(_iter_path_pairs)
+    16704    0.034    0.000    0.074    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py:280(_flatten_transpose)
+1676/1674    0.032    0.000    0.142    0.000 {method 'sum' of 'cupy._core.core._ndarray_base' objects}
+     1028    0.031    0.000    0.033    0.000 {built-in method cupy._core._routines_manipulation.concatenate_method}
+   283235    0.031    0.000    0.031    0.000 {built-in method builtins.sorted}
+        6    0.028    0.005    0.028    0.005 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/gto/moleintor.py:530(getints3c)
+    80832    0.027    0.000    0.043    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/copy.py:61(copy)
+      320    0.027    0.000    0.062    0.000 {method 'nonzero' of 'cupy._core.core._ndarray_base' objects}
+   202830    0.027    0.000    0.027    0.000 {method 'split' of 'str' objects}
+      112    0.025    0.000    0.027    0.000 /home/ruigengji/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/dft/gen_grid.py:378(gen_grid_partition)
+
+

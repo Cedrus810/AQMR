@@ -1,0 +1,25 @@
+# One Hessian label through AQMR x pyscf_wb97mv (2026-11-11).
+# Static full-Cartesian double-sided baseline at p_fast (pyscf_wb97mv production config).
+[run]
+system = "oxocarb_cat_opt_03"
+backend = "wb97mv"
+method = "wb97m-v"
+basis = "def2-tzvpd"
+dispersion = ""
+stage = "LABEL"
+seed = 0
+static = true
+initial_set = "cartesian"
+recovery = "full_cartesian"
+working_mode = "p_fast"
+ref_mode = "p_ref"
+initial_h = 0.005
+holdout_h = 0.001
+n_random = 0
+n_holdout = 0
+n_reserve = 0
+out_root = "runs"
+
+[run.budget]
+max_gradient_calls = 200
+max_rounds = 1

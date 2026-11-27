@@ -1,0 +1,29 @@
+{
+ "frame": "w1_config:methoxide_an_opt_01",
+ "engine": "gpu4pyscf",
+ "nao": 104,
+ "grids": 3,
+ "nlcgrids": 1,
+ "df": true,
+ "e_tot": -115.0907352230551,
+ "t_scf_s": 1.258768081665039,
+ "t_hess_s": 3.5242416858673096,
+ "t_total_s": 4.783009767532349,
+ "vs_gold": {
+  "n_vib": 9,
+  "nu_min_ref": 904.6779462854405,
+  "nu_min_apx": 906.011231690141,
+  "n_neg_ref": 0,
+  "n_neg_apx": 0,
+  "max_abs_dnu": 4.259323264025625,
+  "mad_dnu": 1.6118365115699413,
+  "max_abs_dnu_lt_200": NaN,
+  "n_lt_200": 0,
+  "max_abs_dnu_200_1000": 1.3332854047005185,
+  "n_200_1000": 1,
+  "max_abs_dnu_1000_inf": 4.259323264025625,
+  "n_1000_inf": 8,
+  "max_angle_low9_deg": 1.9090959104164224e-06,
+  "rel_err_2": 0.0073370081885586625
+ }
+}

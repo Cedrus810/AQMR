@@ -91,7 +91,8 @@ def run_frame(fp, fr, args) -> dict:
             "max_eV_A2": float(np.abs(d).max() * EH_BOHR2_TO_EV_A2),
             "lam1_err_eV_A2": abs(ev_r - ev_t) * EH_BOHR2_TO_EV_A2,
             "n_neg_rec": int((np.linalg.eigvalsh(H_rec) * EH_BOHR2_TO_EV_A2 < -1e-6).sum()),
-            "n_neg_true": int((ev_t * EH_BOHR2_TO_EV_A2 < -1e-6) * 1),
+            # 2026-11-11 Claude: was int((ev_t*... < -1e-6)*1) -> 0/1 flag, not a count
+            "n_neg_true": int((np.linalg.eigvalsh(H_true) * EH_BOHR2_TO_EV_A2 < -1e-6).sum()),
             "holdout_max_eh_bohr2": hold,
             "lsqr_iters": info.get("lsqr_iters"),
             "wall_s": time.perf_counter() - t0,

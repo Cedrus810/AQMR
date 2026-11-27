@@ -1,5 +1,7 @@
 # fp32hess 带电标签路线 — F0/M1 代码与运行记录
 
+> 全量总账见 [`../../HANDOFF_2026-11-11_label_route.md`](../../HANDOFF_2026-11-11_label_route.md)。
+
 设计稿:[../../FP32HESS_CHARGED_LABEL_ROUTE_2026-11-11.md](../../FP32HESS_CHARGED_LABEL_ROUTE_2026-11-11.md)(§4 协议、§5 成本、§7 验收、§8 阶段门)。
 
 ## 状态(2026-11-11)

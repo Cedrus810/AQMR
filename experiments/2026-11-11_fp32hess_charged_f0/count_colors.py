@@ -42,8 +42,10 @@ def o1nh_graph(geom: Geometry) -> np.ndarray:
     """Adjacency (incl. self) under the per-atom-pair O1NumHess cutoff."""
     X = geom.coords_bohr
     rvw = np.array([BONDI[a] for a in geom.atoms])
-    D = np.linalg.norm(X[:, None] - X[None], axis=2) / 0.529177210903  # -> A
-    A = D <= (rvw[:, None] + rvw[None, :] + 1.0 / 0.529177210903)
+    # 2026-11-11 Claude: was "/ 0.529" and "+ 1.0 / 0.529" (bohr->A inverted, 1 bohr = 0.529 A),
+    # which inflated D ~3.6x and made the graph artificially sparse.
+    D = np.linalg.norm(X[:, None] - X[None], axis=2) * 0.529177210903  # bohr -> A
+    A = D <= (rvw[:, None] + rvw[None, :] + 0.529177210903)
     np.fill_diagonal(A, True)
     return A
 

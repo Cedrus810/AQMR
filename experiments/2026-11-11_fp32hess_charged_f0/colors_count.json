@@ -1,0 +1,571 @@
+{
+ "r_c_list": [
+  4.0
+ ],
+ "per_system": {
+  "acetaldehyde": {
+   "n_atoms": 7,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "acetate_an": {
+   "n_atoms": 7,
+   "n_geoms": 5,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "acetoneH_cat": {
+   "n_atoms": 11,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 33,
+    "probes_med": 33.0,
+    "probes_max": 33
+   },
+   "o1nh": {
+    "probes_min": 33,
+    "probes_med": 33.0,
+    "probes_max": 33
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "acetyl_rad": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "acylium_cat": {
+   "n_atoms": 6,
+   "n_geoms": 5,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "allyl_an": {
+   "n_atoms": 8,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "o1nh": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "allyl_cat": {
+   "n_atoms": 8,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "o1nh": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "aminomethyl_rad": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "ammonia": {
+   "n_atoms": 4,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "o1nh": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "benzyl_cat": {
+   "n_atoms": 14,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 42,
+    "probes_med": 42.0,
+    "probes_max": 42
+   },
+   "o1nh": {
+    "probes_min": 39,
+    "probes_med": 42.0,
+    "probes_max": 42
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "cyanomethyl_an": {
+   "n_atoms": 5,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "dmb_cat": {
+   "n_atoms": 19,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 57,
+    "probes_med": 57.0,
+    "probes_max": 57
+   },
+   "o1nh": {
+    "probes_min": 54,
+    "probes_med": 57.0,
+    "probes_max": 57
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "enolate_an": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "ethane": {
+   "n_atoms": 8,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "o1nh": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "ethyl_an": {
+   "n_atoms": 7,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "ethyl_cat": {
+   "n_atoms": 7,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "ethyl_rad": {
+   "n_atoms": 7,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "formamide": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "formate_an": {
+   "n_atoms": 4,
+   "n_geoms": 5,
+   "fixed_4": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "o1nh": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "formic_acid": {
+   "n_atoms": 5,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "hydroxymethyl_rad": {
+   "n_atoms": 5,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "iminium_cat": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "ipr_cat": {
+   "n_atoms": 10,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 30,
+    "probes_med": 30.0,
+    "probes_max": 30
+   },
+   "o1nh": {
+    "probes_min": 30,
+    "probes_med": 30.0,
+    "probes_max": 30
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "ipr_rad": {
+   "n_atoms": 10,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 30,
+    "probes_med": 30.0,
+    "probes_max": 30
+   },
+   "o1nh": {
+    "probes_min": 30,
+    "probes_med": 30.0,
+    "probes_max": 30
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "methanol": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "methoxide_an": {
+   "n_atoms": 5,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "methyl_an": {
+   "n_atoms": 4,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "o1nh": {
+    "probes_min": 12,
+    "probes_med": 12.0,
+    "probes_max": 12
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "methylamide_an": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "methylamine": {
+   "n_atoms": 7,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "o1nh": {
+    "probes_min": 21,
+    "probes_med": 21.0,
+    "probes_max": 21
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "nitromethanide_an": {
+   "n_atoms": 6,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "o1nh": {
+    "probes_min": 18,
+    "probes_med": 18.0,
+    "probes_max": 18
+   },
+   "charge": -1,
+   "mult": 1
+  },
+  "oxocarb_cat": {
+   "n_atoms": 8,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "o1nh": {
+    "probes_min": 24,
+    "probes_med": 24.0,
+    "probes_max": 24
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "propene": {
+   "n_atoms": 9,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 27,
+    "probes_med": 27.0,
+    "probes_max": 27
+   },
+   "o1nh": {
+    "probes_min": 27,
+    "probes_med": 27.0,
+    "probes_max": 27
+   },
+   "charge": 0,
+   "mult": 1
+  },
+  "tbu_rad": {
+   "n_atoms": 13,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 39,
+    "probes_med": 39.0,
+    "probes_max": 39
+   },
+   "o1nh": {
+    "probes_min": 39,
+    "probes_med": 39.0,
+    "probes_max": 39
+   },
+   "charge": 0,
+   "mult": 2
+  },
+  "vinyl_cat": {
+   "n_atoms": 5,
+   "n_geoms": 6,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": 1,
+   "mult": 1
+  },
+  "vinyl_rad": {
+   "n_atoms": 5,
+   "n_geoms": 5,
+   "fixed_4": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "o1nh": {
+    "probes_min": 15,
+    "probes_med": 15.0,
+    "probes_max": 15
+   },
+   "charge": 0,
+   "mult": 2
+  }
+ },
+ "grand_median_probes": {
+  "fixed_4": 18.0,
+  "o1nh": 18.0
+ }
+}

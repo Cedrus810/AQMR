@@ -1,0 +1,94 @@
+{
+  "status": "static_baseline",
+  "n_rounds": 0,
+  "wavenumbers": [
+    -278.84630605851095,
+    493.23978145011847,
+    669.4810359738208,
+    901.3769662091875,
+    966.3692191223768,
+    1180.1822420634248,
+    1254.0094398704045,
+    1259.1038271132832,
+    1374.2364075821624,
+    1472.4017403322896,
+    1513.5932108340276,
+    1521.7084129386535,
+    1563.5770857689924,
+    2251.9379085818446,
+    2445.9695280225037,
+    2864.9064068840403,
+    3034.7741401839207,
+    3922.4049030180254
+  ],
+  "freq_metrics": {
+    "note": "no online reference; graded claims only"
+  },
+  "zpe_cm1": 14484.059281003792,
+  "thermo": {
+    "rrho": {
+      "T": 298.15,
+      "quasi": false,
+      "symmetry_number": 1,
+      "linear": false,
+      "ZPE_kj": 173.26782672595203,
+      "E_vib_kj": 2.5452282384046523,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 183.24992605316385,
+      "S_vib_kj": 0.01247411343541027,
+      "S_rot_kj": 0.09101458708106429,
+      "S_trans_kj": 0.15634773208084354,
+      "S_total_kj": 0.2598364325973181,
+      "H_kj": 185.72888308276623,
+      "G_kj": 108.25865070387584
+    },
+    "qrrho": {
+      "T": 298.15,
+      "quasi": true,
+      "symmetry_number": 1,
+      "linear": false,
+      "ZPE_kj": 173.26782672595203,
+      "E_vib_kj": 2.5452282384046523,
+      "E_rot_kj": 3.718435544403583,
+      "E_trans_kj": 3.718435544403583,
+      "E_total_kj": 183.24992605316385,
+      "S_vib_kj": 0.012500508807200722,
+      "S_rot_kj": 0.09101458708106429,
+      "S_trans_kj": 0.15634773208084354,
+      "S_total_kj": 0.25986282796910853,
+      "H_kj": 185.72888308276623,
+      "G_kj": 108.25078092377653
+    }
+  },
+  "cost": {
+    "n_calls": 48,
+    "total_wall_s": 309.3357232445851,
+    "wall_clock_s": 311.0337994340807,
+    "by_mode": {
+      "p_fast": {
+        "n": 48,
+        "wall_s": 309.3357232445851,
+        "scf_iters": 678
+      }
+    },
+    "by_phase": {
+      "probe": {
+        "n": 48,
+        "wall_s": 309.3357232445851
+      }
+    },
+    "recompute_fraction": 0.0,
+    "diagnostics_fraction": 0.0,
+    "scf_iters_total": 678
+  },
+  "holdout": {
+    "n": 0
+  },
+  "quarantined": [],
+  "unverified_claims": [
+    "no independent reference spectrum in this run; accuracy claims are limited to what the online diagnostics cover",
+    "thermochemistry uses candidate conventions (1 bar, RRHO/qRRHO, symmetry number 1)"
+  ],
+  "action_log": []
+}

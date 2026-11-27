@@ -1,0 +1,13 @@
+[
+ {
+  "frame": "w1_config:oxocarb_cat_opt_03",
+  "natoms": 8,
+  "anfreq_s": 158.582,
+  "anfreq_ranks": 40,
+  "numfreq_s": 117.844,
+  "numfreq_ranks": 32,
+  "mad": 0.027040932159056612,
+  "max": 0.1485672594026255,
+  "nneg": "1/1"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "frame": "w1_config:oxocarb_cat_opt_03",
+ "natoms": 8,
+ "workers": 8,
+ "threads_per_worker": 3,
+ "mem_fraction_per_worker": 0.08888888888888889,
+ "n_displaced_grads": 36,
+ "numfreq_grads": 42,
+ "wall_total_s": 210.2940695285797,
+ "wall_x0_s": 8.364360809326172,
+ "wall_displaced_s": 201.90905261039734,
+ "per_grad_s_median": 20.889751076698303,
+ "throughput_s_per_grad": 5.608584794733259,
+ "cycles_median": 11.0,
+ "vs_gold": {
+  "n_vib": 18,
+  "nu_min_ref": -278.56179789293384,
+  "nu_min_apx": -277.90454031603394,
+  "n_neg_ref": 1,
+  "n_neg_apx": 1,
+  "max_abs_dnu": 3.5626207156057035,
+  "mad_dnu": 0.9319495457087675,
+  "max_abs_dnu_lt_200": 0.6572575768998945,
+  "n_lt_200": 1,
+  "max_abs_dnu_200_1000": 3.5626207156057035,
+  "n_200_1000": 4,
+  "max_abs_dnu_1000_inf": 1.713684346008904,
+  "n_1000_inf": 13,
+  "max_angle_low10_deg": 0.44263106142838277,
+  "rel_err_2": 0.0018597532741691418
+ },
+ "gold_numfreq_wall_s_note": "118 s (32 ranks, wave1 run; different machine)"
+}

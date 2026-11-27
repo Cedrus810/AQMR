@@ -27,3 +27,7 @@ experiments/**/pids*.txt
 FP32_Hessian/experiments/**/pids*.txt
 experiments/**/*.o[0-9]*
 FP32_Hessian/experiments/**/*.o[0-9]*
+
+# 金标帧级大 JSONL 与本地备份不进仓
+experiments/**/frames.jsonl
+*.bak_*

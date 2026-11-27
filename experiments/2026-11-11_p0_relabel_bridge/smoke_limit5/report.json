@@ -1,0 +1,32 @@
+{
+ "gates": {
+  "axis_order_sentinel": true,
+  "counts_reconciled": true,
+  "unique_identity": true,
+  "cross_source_overlap_n": 0,
+  "round_trip_all": true,
+  "failures": []
+ },
+ "totals": {
+  "jsonl": 5,
+  "tail": 5,
+  "written": 10
+ },
+ "quality_summary": {
+  "asym_max_eV_A2": {
+   "median": 0.0003010273316335077,
+   "max": 0.00396160880372598
+  },
+  "asr_max_eV_A2": {
+   "median": 0.19987293454045948,
+   "max": 1.384013798734246
+  },
+  "rot_max_eV_A": {
+   "median": 0.4975406963600131,
+   "max": 1.430624071590721
+  },
+  "scf_converged_all": true,
+  "protocol_inferred_frames": 5
+ },
+ "wall_s": 1.6236416259780526
+}

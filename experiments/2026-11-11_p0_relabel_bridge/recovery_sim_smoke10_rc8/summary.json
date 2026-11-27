@@ -1,0 +1,45 @@
+{
+ "n_frames": 10,
+ "n_errors": 0,
+ "args": {
+  "jsonl": "/home/ruigengji/CC-MACE/experiments/2026-10-29_label_audit/relabel/horm_pyscf_relabel.jsonl",
+  "tail_dir": "/home/ruigengji/CC-MACE/experiments/2026-11-01_tail_diag/pyscf",
+  "source": "both",
+  "limit": "10",
+  "r_c": "8.0",
+  "h": "0.005",
+  "k": "0",
+  "n_holdout": "5",
+  "seed": "0",
+  "sigmas": "[0.0, 1e-08, 1e-06]",
+  "out": "experiments/2026-11-11_p0_relabel_bridge/recovery_sim_smoke10_rc8"
+ },
+ "colors": {
+  "min": 12,
+  "median": 17.0,
+  "max": 21
+ },
+ "by_sigma": {
+  "s0": {
+   "mad_eV_A2_median": 0.0001246173331695385,
+   "mad_eV_A2_max": 0.0003582038601099503,
+   "lam1_err_median": 0.0005719444568411478,
+   "nneg_mismatch_n": 1,
+   "holdout_max_worst": 0.00015607898601885498
+  },
+  "s1e-08": {
+   "mad_eV_A2_median": 0.00019613006062347025,
+   "mad_eV_A2_max": 0.0004139284321432131,
+   "lam1_err_median": 0.000684611381429925,
+   "nneg_mismatch_n": 1,
+   "holdout_max_worst": 0.00015714221550374786
+  },
+  "s1e-06": {
+   "mad_eV_A2_median": 0.007357515908264509,
+   "mad_eV_A2_max": 0.00780537680507031,
+   "lam1_err_median": 0.030250479102268076,
+   "nneg_mismatch_n": 4,
+   "holdout_max_worst": 0.0015111534969324846
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "frame": "w1_config:formamide_opt_01",
+ "engine": "gpu4pyscf",
+ "nao": 141,
+ "grids": 3,
+ "nlcgrids": 1,
+ "df": true,
+ "e_tot": -169.9001580131067,
+ "t_scf_s": 1.4440698623657227,
+ "t_hess_s": 5.810544013977051,
+ "t_total_s": 7.254613876342773,
+ "vs_gold": {
+  "n_vib": 12,
+  "nu_min_ref": 606.8432115448232,
+  "nu_min_apx": 609.1088211536298,
+  "n_neg_ref": 0,
+  "n_neg_apx": 0,
+  "max_abs_dnu": 5.371137275163278,
+  "mad_dnu": 1.2395387248905365,
+  "max_abs_dnu_lt_200": NaN,
+  "n_lt_200": 0,
+  "max_abs_dnu_200_1000": 5.371137275163278,
+  "n_200_1000": 4,
+  "max_abs_dnu_1000_inf": 2.0097868997622754,
+  "n_1000_inf": 8,
+  "max_angle_low10_deg": 0.18664207194495003,
+  "rel_err_2": 0.00564391302801539
+ }
+}

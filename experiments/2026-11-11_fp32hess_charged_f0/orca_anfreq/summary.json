@@ -1,0 +1,14 @@
+[
+ {
+  "frame": "w1_config:ammonia_opt_01",
+  "error": "ORCA failed, see .out"
+ },
+ {
+  "frame": "w1_config:oxocarb_cat_opt_01",
+  "error": "ORCA failed, see .out"
+ },
+ {
+  "frame": "q1_first:2bu_min_001",
+  "error": "ORCA failed, see .out"
+ }
+]

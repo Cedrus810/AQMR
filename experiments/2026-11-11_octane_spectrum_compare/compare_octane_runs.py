@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 from aqmr.metrics import freq_comparison
 
-RUNS = Path(__file__).resolve().parents[1] / "runs"
+RUNS = Path(__file__).resolve().parents[2] / "runs"   # AQMR/runs (2026-11-11 Claude: was parents[1] -> experiments/runs)
 TAGS = ("BASE", "B1", "REF")
 DIRS = {t: RUNS / f"aqmr-{t}-alkane-octane-20261019-0" for t in TAGS}
 

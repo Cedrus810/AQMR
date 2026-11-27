@@ -1,0 +1,21 @@
+{
+  "n_calls": 48,
+  "total_wall_s": 309.3357232445851,
+  "wall_clock_s": 311.08623760100454,
+  "by_mode": {
+    "p_fast": {
+      "n": 48,
+      "wall_s": 309.3357232445851,
+      "scf_iters": 678
+    }
+  },
+  "by_phase": {
+    "probe": {
+      "n": 48,
+      "wall_s": 309.3357232445851
+    }
+  },
+  "recompute_fraction": 0.0,
+  "diagnostics_fraction": 0.0,
+  "scf_iters_total": 678
+}

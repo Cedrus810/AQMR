@@ -1,0 +1,16 @@
+{
+ "variant": "A2g",
+ "workers": 1,
+ "threads_per_worker": 40,
+ "mem_fraction": null,
+ "n_displaced": 36,
+ "wall_total_s": 395.54232239723206,
+ "wall_ref_s": 16.880391597747803,
+ "wall_displaced_s": 378.4994738101959,
+ "throughput_s_per_grad": 10.513874272505442,
+ "latency_median_s": 10.405238270759583,
+ "cycles_median": 8.0,
+ "fallbacks": 0,
+ "asym_raw_maxabs_eh_bohr2": 0.00055021911219158,
+ "ref_cycles": 4
+}
