@@ -461,3 +461,117 @@ class OrcaEnGradBackend(GradientBackend):
             meta={"skipped": self._skipped_for_mode(mode),
                   "orca_input": str(inp)},
         )
+
+
+# ---------------------------------------------------------------------------
+# omegaB97M-V through pyscf_wb97mv (2026-11-11: AQMR x pyscf_wb97mv labelling)
+
+
+class PyscfWb97mvBackend(GradientBackend):
+    """omegaB97M-V / COSX(pjs=True) gradients with the user's pyscf_wb97mv.
+
+    float_path 'staged-fp32' (p_fast): pyscf_wb97mv production StagedSCF
+    (GPU stages 0-2, FP64 final, GPU K, fp64_conv_tol 1e-7, cache_ao=True);
+    float_path 'fp64' (p_ref): stock PySCF CPU FP64 SCF at the mode's grid.
+    Gradient as pyscf_wb97mv benchmarks/xc/dm_grad_common.observables: stock
+    sgx grad on a fresh mf with the converged orbitals, sgx_grid_response
+    False (PySCF 2.14 gives NaN with it on).  Warm start: dm of the last
+    converged call of the same mode label unless mode.cold_start."""
+
+    name = "wb97mv"
+    unverified = (
+        "XC grid_response=True together with the sgx gradient (p_ref path)",
+        "staged-fp32 gradient accuracy vs p_ref (B1 item)",
+    )
+
+    def __init__(self, basis: str = "def2-tzvpd", xc: str = "wb97m-v",
+                 wb97mv_root: str = "/home/ruigengji/pyscf_wb97mv",
+                 verbose: int = 0, max_memory: int = 20000):
+        self.basis, self.xc, self.verbose = basis, xc, verbose
+        self.max_memory = max_memory
+        self.wb97mv_root = wb97mv_root
+        self._dm_cache: dict[str, np.ndarray] = {}
+        self._spec = None
+
+    def prepare(self, spec, geometry):
+        import sys as _sys
+        for p in (self.wb97mv_root, f"{self.wb97mv_root}/benchmarks/xc"):
+            if p not in _sys.path:
+                _sys.path.insert(0, p)
+        self._spec = spec
+        self._atoms = list(geometry.atoms)
+        self._base = geometry.coords_ang.copy()
+        self._n_dof = geometry.n_dof
+        if spec.spin:
+            raise NotImplementedError("pyscf_wb97mv path is RKS only")
+
+    def gradient(self, vec, h, sign, mode) -> GradientResult:
+        from pyscf import dft, gto
+        from pyscf_wb97mv_fast.core.sgx_patch import apply as sgx_apply, \
+            revert as sgx_revert
+        mode = get_mode(mode)
+        v = np.asarray(vec, float)
+        coords = self._base + sign * h * v.reshape(-1, 3) * 0.529177210903
+        mol = gto.M(atom=list(zip(self._atoms, coords.tolist())), unit="Angstrom",
+                    basis=self.basis, charge=self._spec.charge, spin=0,
+                    verbose=self.verbose, max_memory=self.max_memory)
+        mf = dft.RKS(mol, xc=self.xc).COSX(pjs=True)
+        mf.conv_tol = mode.conv_tol
+        if mode.conv_tol_grad is not None:
+            mf.conv_tol_grad = mode.conv_tol_grad
+        mf.max_cycle = mode.max_cycle
+        applied = [f"xc={self.xc}", f"basis={self.basis}", "cosx=pjs"]
+        dm0 = None if mode.cold_start else self._dm_cache.get(mode.label)
+        applied.append("guess=warm" if dm0 is not None else "guess=cold")
+        t0 = time.perf_counter()
+        sgx_apply()
+        try:
+            if mode.float_path == "staged-fp32":
+                from pyscf_wb97mv_fast.staging.schedule import StagedSCF
+                staged = StagedSCF(mf, gpu_stages=(0, 1, 2), fp64_final=True,
+                                   gpu_kwargs={"k": True, "k_tile_tol": 1e-11,
+                                               "cache_ao": True},
+                                   fp64_conv_tol=1e-7)
+                with staged:
+                    e = mf.kernel(dm0=dm0)
+                    staged.add_nonscf_vv10()
+                e = float(mf.e_tot)
+                applied.append("staged GPU (0,1,2) + fp64_final, cache_ao")
+            else:
+                mf.grids.level = mode.grid_level
+                e = float(mf.kernel(dm0=dm0))
+                applied.append(f"stock CPU fp64, grids.level={mode.grid_level}")
+        finally:
+            sgx_revert()
+        if not mf.converged:
+            raise RuntimeError(f"SCF not converged ({mode.label})")
+        # gradient on a fresh stock mf with the converged orbitals
+        gmf = dft.RKS(mol, xc=self.xc).COSX(pjs=True)
+        if mode.float_path != "staged-fp32":
+            gmf.grids.level = mode.grid_level
+        gmf.build()
+        gmf.mo_coeff, gmf.mo_occ, gmf.mo_energy = mf.mo_coeff, mf.mo_occ, mf.mo_energy
+        gmf.e_tot, gmf.converged = e, True
+        gmf.with_df.build(level=gmf.with_df.grids_level_f)
+        dm = gmf.make_rdm1()
+        gmf.get_veff(mol, dm)
+        gobj = gmf.nuc_grad_method()
+        gobj.sgx_grid_response = False
+        gobj.grid_response = bool(mode.grid_response)
+        gobj.verbose = 0
+        g = np.asarray(gobj.kernel(), float).ravel()
+        wall = time.perf_counter() - t0
+        applied.append(f"grid_response={gobj.grid_response}, sgx_grid_response=False")
+        if not np.isfinite(g).all():
+            raise RuntimeError(f"non-finite gradient ({mode.label})")
+        if not mode.cold_start:
+            self._dm_cache[mode.label] = dm
+        snap = StateSnapshot(
+            energy=e, converged=True, scf_iters=int(mf.cycles),
+            occupations=tuple(np.asarray(mf.mo_occ).tolist()),
+            mo_coeff=np.asarray(mf.mo_coeff)[:, np.asarray(mf.mo_occ) > 0],
+            ao_overlap=mol.intor_symmetric("int1e_ovlp"), meta={})
+        return GradientResult(
+            ok=True, gradient=g, state=snap, wall_s=wall,
+            key=call_key(v, h, sign, mode.label), mode_label=mode.label,
+            meta={"applied": applied, "skipped": []})

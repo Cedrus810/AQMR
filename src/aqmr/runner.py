@@ -101,6 +101,9 @@ def make_backend(spec: RunSpec):
     if spec.backend == "gpu4pyscf":
         from .backends import GPU4PySCFBackend
         return GPU4PySCFBackend(spec.method, spec.basis, spec.dispersion)
+    if spec.backend == "wb97mv":
+        from .backends import PyscfWb97mvBackend
+        return PyscfWb97mvBackend(basis=spec.basis)
     raise ValueError(f"unknown backend {spec.backend!r}")
 
 
