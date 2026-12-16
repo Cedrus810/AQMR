@@ -169,3 +169,16 @@ RRHO 与 qRRHO 两列并排输出;拿外部程序(ORCA/gx/xtb)同设置数字对
 - 冒烟:不设 env 时导入成功,解析到 `AQMR/FP32_Hessian/src`;走旧路径(软链接)导入成功;`example_b1_c8.toml --dry-run` 通过,输出在 `experiments/2026-10-28_repo_merge_smoke/`。
 - 撤回:`rm /home/ruigengji/FP32_Hessian`(只删软链接),再 `mv AQMR/FP32_Hessian /home/ruigengji/`,`systems.py` 改回原来的默认值。
 - git 还没接远端:原来的 /tmp 组装仓已经没了,远端 URL 和布局我都不知道。命令草稿在 `.commit_drafts/`,由用户执行。
+
+### 2026-12-16 批量 Hessian 打标 P0–P2
+
+- 新管线与旧 `aqmr.runner` 并存;接口、存储、预算、原生 E/F/H、统一质检、A2g FD、多进程/多 GPU 调度与恢复已落地。
+- 运行说明与示例见 README.zh.md「批量 Hessian 打标」;完整交接见 `HANDOFF_2026-12-16_batch_p0_p2.md`。
+- 本轮只做静态编译、导入冒烟和测试收集;真实 QM/GPU、ORCA 对照与 pytest 执行留在计算节点。
+
+### 2026-12-16 共享响应 P3 与多后端准入 P4
+
+- P3 新增共享参考 SCF、分块 CPSCF、逐列真实残差、HV 收缩和原生/FD 研究对照;不进入生产路径。
+- P4 新增能力分级/准入、UKS 状态证据与序列检查、r2scan_jax energy-only 适配;未验证能力保持 experimental/unsupported。
+- 运行说明见 README.zh.md;交接见 `HANDOFF_2026-12-16_response_p4.md`。
+- 181 实测后已修复残差漏项、测试夹具、电子数/多重度校验、非法示例帧,并补回共享响应缺失的色散 Hessian;真实重跑结果待回填。

@@ -59,6 +59,54 @@ python -m aqmr.runner --spec data/runspecs/example_b1_c8.toml --dry-run
 
 不装包也能跑(tests/conftest.py 把 `src/` 挂进 `sys.path`);要装就 `pip install -e .`。
 
+## 批量 Hessian 打标(P0–P2,2026-12-16)
+
+新增独立的批量管线,不改变原有 `aqmr.runner` 单帧自适应链路:
+
+```bash
+# 干跑:只解析身份/协议并写计划,零 QM、零 GPU
+PYTHONPATH=src python -m aqmr.batch_runner \
+  --config data/runspecs/batch_native_example.toml --dry-run
+
+# 计算节点执行(示例协议,生产前须先做原生/ORCA 与 FD 配对验收)
+PYTHONPATH=src python -m aqmr.batch_runner \
+  --config data/runspecs/batch_native_example.toml
+
+# A2g 批量有限差分
+PYTHONPATH=src python -m aqmr.batch_runner \
+  --config data/runspecs/batch_fd_example.toml
+```
+
+- P0:`batch_schema/store/budget` — 完整协议与 frame/reference/point 身份、内容校验、点缓存、单写者原子提交、冲突拒绝、故障恢复、调用/成本账本。
+- P1:`batch_native/batch_quality` — GPU4PySCF/PySCF RKS 同帧 E/F/H、ORCA EnGrad+NumFreq 导入、原始非对称与逐轴平移/转动/方向质检。
+- P2:`batch_fd/planner/executor/runner` — A2g/staged、双侧/单侧/四点模板、刚体补列、成对持久预算、spawn 多进程/多 GPU 配额、失败隔离与断点续跑。
+- 产物在 `runs/<batch>/store/`:逐点 NPZ、Hessian 数组、label NPZ、manifest、attempt 与 ledger。只有 `status=committed` 的 label 进入训练清单;`quarantined` 保留用于复核。
+- P3 共享电子响应与 P4 UKS/r2scan_jax **未在本轮实现**;当前后端遇到 UKS 会明确拒绝。
+
+详细边界与验证记录见 `HANDOFF_2026-12-16_batch_p0_p2.md`。
+
+## 共享电子响应研究(P3)与多后端准入(P4,2026-12-16)
+
+```bash
+# P3:零计算 dry-run;实跑在计算节点,输出 prepare/solve/contract、真实残差、
+# 原生 H 与 FD HVP 对照。它不发布训练 label,也不预设共享响应更快。
+PYTHONPATH=src python -m aqmr.response_study \
+  --config data/runspecs/response_study_example.toml --dry-run
+
+# P4:r2scan_jax phase-1 只做能量/UKS 状态证据,不产梯度/Hessian
+PYTHONPATH=src python -m aqmr.batch_runner \
+  --config data/runspecs/batch_energy_r2scan_example.toml --dry-run
+```
+
+- `batch_response.py`：一次参考 SCF、共享 `gen_vind`、显式二阶项/H1 缓存、RKS/UKS RHS、分块 CPSCF、逐列虚拟空间真实残差、HV 收缩与完整 H 构造标记。
+- `response_study.py`：块宽 1/2/4/8、算子调用数、prepare/solve/contract 计时、原生 H/FD HVP 对照和互易性检查。
+- `batch_capabilities.py`：每个后端按 `unsupported / experimental / verified` 声明能量、梯度、原生 H、直接 HVP、响应算子、状态证据、重启、UKS；严格策略只允许 verified。
+- `state_evidence.py`：占据模式、S2、轨道/密度证据与 UKS 位移点序列检查；跨几何轨道重叠不可验证时明确标记，不伪造通过。
+- `r2scan_adapter.py`：外部 r2scan_jax 能量适配器;其第一阶段明确无梯度/Hessian,因此只能进入 `energy_only`。
+- UKS 原生/通用 FD 路径已扩为实验性;真实数值验收前不得标为生产就绪。
+
+详细边界见 `HANDOFF_2026-12-16_response_p4.md`。
+
 ## 状态与纪律
 
 - 自适应层代码与测试于 2026-10-18 全量写完(登录节点仅静态验证);10 月末起实跑与验收全部在标签主线下进行,逐项记录见各 HANDOFF 与 `experiments/`。验收清单:[HANDOVER.md](HANDOVER.md);历史状态:[STATUS.md](STATUS.md)。

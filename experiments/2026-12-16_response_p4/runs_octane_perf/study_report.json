@@ -1,0 +1,1 @@
+{"frames":[{"block_widths":[4,8,16],"compare_fd":false,"compare_native":true,"frame_id":"octane_c1","identity":"8f99ae1151bb347852ed9ffa9499f24bc23acde0b531b2a9de5c62f6cb27814f","max_memory":4000,"n_dof":78,"n_random":78,"native_cpscf_tols":[1e-09]}],"status":"planned"}

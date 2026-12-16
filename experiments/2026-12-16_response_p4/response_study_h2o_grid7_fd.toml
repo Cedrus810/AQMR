@@ -1,0 +1,33 @@
+# Attribution run for the remaining shared-response vs native-H difference.
+# Same H2O frame/protocol as the 2026-12-16 rerun; sweep native CPSCF tolerance.
+[input]
+frames_jsonl = "data/frames/example_h2o.jsonl"
+
+[protocol]
+engine = "pyscf"
+engine_version = "2.14.0"
+method = "b3lyp"
+basis = "def2-svp"
+spin_form = "RKS"
+dispersion = "d3bj"
+grid_level = 7
+conv_tol = 1e-10
+conv_tol_grad = 1e-8
+max_cycle = 100
+verbose = 0
+
+[study]
+block_widths = [1, 2, 4, 8]
+n_random = 3
+seed = 0
+max_cycle = 50
+cpscf_tol = 1e-9
+max_memory = 4000
+residual_atol = 1e-8
+residual_rtol = 1e-6
+compare_native = true
+compare_fd = true
+fd_h_bohr = 0.005
+
+[output]
+root = "experiments/2026-12-16_response_p4/runs_h2o_grid7_fd"

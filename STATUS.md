@@ -1,8 +1,34 @@
 # AQMR 项目状态(STATUS)
 
-> 更新:2026-10-18(全量代码+测试写完,无视阶段门提前写——用户指示)
+> 更新:2026-12-16(批量 P0–P2 + 共享响应 P3 + 多后端准入 P4;P3/P4 已在 181 实测并修复,修复后待重跑)
 > 分工:**ZCode 只写代码与文档;所有计算、测试执行、跑数由用户完成。**
 > 设计:DESIGN_DRAFT.md v0.2;验收清单:HANDOVER.md
+
+## 2026-12-16 批量打标 P0–P2
+
+- 新增 `src/aqmr/batch_{schema,store,budget,native,quality,fd,planner,executor,runner}.py`,与旧 `runner.py` 单帧自适应链路并存。
+- P0:完整协议/frame/reference/point 身份、内容校验、点级缓存、单写者原子提交、label 冲突拒绝、attempt 故障恢复、持久预算与成本账本。
+- P1:GPU4PySCF/PySCF RKS 原生同帧 E/F/H;ORCA EnGrad+NumFreq 只读导入;统一原始 H、轴序、单位、平移/转动、方向与能量–梯度质检。
+- P2:A2g/staged FD、刚体补列、双侧/单侧/四点模板、成对预算、spawn 多进程/多 GPU 分配、失败隔离、断点续跑、批量 label 发布。
+- 新增 18 项离线测试;`py_compile`、import smoke、`pytest --collect-only` 通过。按登录节点纪律**未执行 pytest、未启动 QM/GPU**。
+- 未做:真实原生 vs ORCA 辨别实验、多 GPU benchmark。P3/P4 另见下节。
+- 运行说明与示例:README.zh.md「批量 Hessian 打标」、`data/runspecs/batch_*_example.toml`;交接:`HANDOFF_2026-12-16_batch_p0_p2.md`。
+
+## 2026-12-16 共享响应 P3 与多后端准入 P4
+
+- P3:`batch_response.py` / `response_study.py` — 一次参考 SCF、共享响应算子、显式二阶项/H1 缓存、RKS/UKS 分块 CPSCF、逐列真实残差、HV 收缩、原生 H/FD HVP 对照与计时。
+- P4:`batch_capabilities.py` / `state_evidence.py` / `r2scan_adapter.py` — 能力分级、requested/effective 准入、UKS 占据/S2/轨道/密度证据、序列隔离、r2scan_jax energy-only 外部适配。
+- UKS 原生/通用 FD 代码已扩为实验性;pyscf_wb97mv 仍 RKS-only;r2scan_jax 明确无梯度/Hessian。
+- 新增离线测试覆盖响应收缩/残差、能力严格策略、UKS 态漂移和 energy-only dry-run;全库 `pytest --collect-only` 133/133 通过。H2O RKS CPSCF 已在 181 跑通;UKS/r2scan 数值验证未运行,修复后待重跑。
+- 交接:`HANDOFF_2026-12-16_response_p4.md`。
+
+### 2026-12-16 P3/P4 实测修复
+
+- 修正 CPSCF 残差：补回虚-占块 `(e_a−e_i)x` 对角项;RKS/UKS 同步。
+- 共享响应显式 Hessian 补回 PySCF `Hessian.kernel()` 中的色散 Hessian,解释 H2O 上约 2.4e-5 的原生/共享差异。
+- 修正测试夹具 `arange(27)`;frame 校验改为电子数/多重度奇偶兼容,Fe²⁺ 五重态合法、H3 单重态拒绝。
+- 示例帧改为 H2O;新增残差、色散和电子数/多重度回归。
+- 第二次实测后修正剩余测试夹具;新增原生 CPSCF 容差扫描、原始/对称 H 对比和显式项内存口径。全库测试收集 134/134;归因 study 待 181 重跑。
 
 ---
 
