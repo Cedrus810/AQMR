@@ -1,0 +1,41 @@
+# P1 native-path example.  This is a protocol declaration, not a claim that
+# GPU4PySCF reproduces ORCA NumFreq.  Run the comparison before production.
+[input]
+frames_jsonl = "data/frames/example_h2o.jsonl"
+
+[protocol]
+engine = "gpu4pyscf"
+engine_version = "1.8.1"
+method = "wb97m-v"
+basis = "def2-tzvpd"
+spin_form = "RKS"
+native_hessian = true
+density_fit = true
+auxbasis = "def2-universal-jkfit"
+grid_level = 3
+nlc_grid_level = 1
+conv_tol = 1e-10
+conv_tol_grad = 1e-8
+grid_response = true
+max_cycle = 100
+verbose = 0
+
+[path]
+kind = "native"
+
+[resources]
+total_cores = 40
+gpu_ids = [0]
+max_workers = 1
+
+[budget]
+max_native_calls = 100
+
+[quality]
+require_finite = true
+require_converged = true
+
+[output]
+root = "runs/batch_native"
+dataset_version = "dev-native-v1"
+quality_rules_version = "q1"
