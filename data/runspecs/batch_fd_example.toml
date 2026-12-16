@@ -1,0 +1,48 @@
+# P2 A2g finite-difference example.  Each frame gets one staged-seeded
+# reference, fixed-final-operator displaced points, and independent holdout.
+[input]
+frames_jsonl = "data/frames/example_h2o.jsonl"
+
+[protocol]
+engine = "pyscf_wb97mv"
+engine_version = "local"
+method = "wb97m-v"
+basis = "def2-tzvpd"
+spin_form = "RKS"
+path = "a2g"
+wb97mv_root = "/home/ruigengji/pyscf_wb97mv"
+grid_level = 3
+nlc_grid_level = 3
+sgx_level = 2
+energy_conv_tol = 1e-7
+orbital_grad_tol = 1e-6
+seed_conv_tol = 1e-9
+cold_start = false
+grid_response = false
+max_cycle = 100
+verbose = 0
+
+[path]
+kind = "fd"
+h_bohr = 0.005
+holdout_h_bohr = 0.001
+n_holdout = 4
+seed = 0
+sided = "double"
+
+[resources]
+total_cores = 40
+gpu_ids = [0]
+max_workers = 4
+
+[budget]
+max_gradient_calls = 1000
+
+[quality]
+require_finite = true
+require_converged = true
+
+[output]
+root = "runs/batch_fd"
+dataset_version = "dev-fd-v1"
+quality_rules_version = "q1"
