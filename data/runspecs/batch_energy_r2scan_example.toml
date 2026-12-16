@@ -1,0 +1,33 @@
+# P4 r2scan_jax phase-1 energy/state adapter.  No gradient or Hessian is
+# produced; this path cannot be admitted for FD/native/response labelling.
+[input]
+frames_jsonl = "data/frames/example_h2o.jsonl"
+
+[protocol]
+engine = "r2scan_jax"
+engine_version = "local"
+method = "r2scan"
+basis = "def2-svp"
+spin_form = "UKS"
+r2scan_root = "/home/ruigengji/r2scan_jax"
+hf_fraction_a = 0.25
+grid_level = 3
+sgx_level = 2
+conv_tol = 1e-7
+max_cycle = 100
+final = "fp64"
+state_evidence_full = false
+
+[path]
+kind = "energy_only"
+
+[policy]
+allow_experimental = true
+
+[budget]
+max_native_calls = 100
+
+[output]
+root = "runs/r2scan_energy"
+dataset_version = "r2scan-energy-v1"
+quality_rules_version = "q1"
