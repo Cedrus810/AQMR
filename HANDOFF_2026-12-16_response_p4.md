@@ -230,3 +230,12 @@ PYTHONPATH=src python -m aqmr.response_study \
 结论：vs_native 对照应在同一个格点级别下解读；grid 3 下约 2e-5 的差是 PySCF 两种公式本身的格点不一致，不是 AQMR 的缺陷。没有设新阈值。
 
 下一步（§5 第 3 条）：性能对比要换更大的体系，并且需要用户定方法和资源（见本节之后的计划）。
+
+### 6.4 辛烷性能作业（2026-12-16 20:18 JST 在 183 上启动）
+
+用户原话："跑"。按与 wcraft 商定的分配，用 183 的 24 核（OMP/MKL=24），GPU 归 wcraft。配置 `experiments/2026-12-16_response_p4/response_study_octane_perf.toml`：辛烷 B3LYP-D3BJ/def2-SVP grid 3，原生完整 H 对比共享响应 78 个随机方向，块宽 4/8/16。
+
+- PID 记在 `experiments/2026-12-16_response_p4/pids.txt`：187077（bash 启动器）和 187078（python）。
+- 20:21 时 187078 还在从 NFS 导入 PySCF（状态 `D`，RSS 在增长），没开始计算。
+- `study_octane_perf.log` 只在结束时一次性写出 JSON，中途为空；报错看 `study_octane_perf.err`。
+- 判断是否跑完：187078 已退出且 `.log` 非空。读结果时看原生 `total_s` 与各块宽的 prepare + solve 用时、`operator_calls`、`vs_native`。
