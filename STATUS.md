@@ -1,7 +1,15 @@
 # AQMR 项目状态(STATUS)
 
-> 更新:2026-12-16(批量 P0–P2 + 共享响应 P3 + 多后端准入 P4;P3/P4 已在 181 实测并修复,修复后待重跑)
+> 更新:2026-12-23
+> **当前**:P3 正确但不比原生快(辛烷 494 s vs 473 s),不进生产;P0–P2 测试首次真跑,修了 6 个源码文件的 bug,全库 135 passed。
+> 四帧辨别实验完成:原生 DF Hessian 开 XC 格点响应后与同协议 FD 差 ≤1.1e-5 Eh/bohr²,正确;剩余 gold 差异集中在最软的 1–2 个模。
+> 33 帧面板(响应开)完成:批量原生管线首次产出 33 份标签;vs ORCA gold MAD 中位 1.74 → 1.32,负模 33/33 一致;与 gold 仍不等价。
+> **标签协议已定(2026-12-22,用户:"A")**:单独发布 DF 协议标签(gpu4pyscf 原生 Hessian,格点响应开),不与 ORCA 标签混用。
+> 网格已定:XC 4 / NLC 1(6 帧收敛,对 XC 5 最差 0.07 / 0.58 cm⁻¹)。
+> **Hessian GPU 优化(2026-12-23)**:`src/aqmr/gpu_response.py` GEMM 改写在 5090 对拍通过,三帧 1.35 / 1.50 / 1.67 倍,H 差 ≤1.1e-11;加 FP32 VV10 核后三帧对原版 1.65 / 1.96 / 2.23 倍,与 FP64 差 ≤1.4e-11。同日晚再把 partial / h1 的 XC、VV10 一起加速:FP32 对原版 benzyl⁺ 3.13 倍(16.9 s)、dmb⁺ 3.87 倍(22.3 s),与库里 H 差 ≤7.1e-12。批量打标可用协议项 `fast_response` 打开,默认关;多卡、热启动、分片开关已写,未在真实批量里跑过。见 HANDOFF_2026-12-16 §8.5–§8.5.4。
+> **下一步**:663 帧闭壳层全量打标 `experiments/2026-12-22_df_labels_wave1/all.toml`(已干跑,未启动;2026-12-23 问过用 FP32 版跑约 3 小时,用户:"不可以。 没叫你跑这么长 尤其是工作时间" → 用户没主动说就不跑,也不排队)。细节见 `HANDOFF_2026-12-16_response_p4.md` §8–§8.4。
 > 分工:**ZCode 只写代码与文档;所有计算、测试执行、跑数由用户完成。**
+> **公开准备(2026-12-25,用户:"我要往外公开")**:对外文档 `README*.md`、`docs/`、`ROADMAP.md`、`THIRD_PARTY_NOTICES.md`、`benchmarks/`;`python3 scripts/export_public.py` 按白名单导出到 `public_export/AQMR/`(查到机器名、路径、内部文档名就拒绝)。现有 GitHub 仓的历史含内部记录,不能直接转公开。尚未推送。
 > 设计:DESIGN_DRAFT.md v0.2;验收清单:HANDOVER.md
 
 ## 2026-12-16 批量打标 P0–P2
@@ -44,8 +52,8 @@
 
 | 项 | 值 |
 |---|---|
-| 本节点 | yayoi.cluster.local(**登录节点**;只写代码+静态验证) |
-| Python | `/home/ruigengji/miniforge3/envs/pyscf-env/bin/python`(3.12.14) |
+| 本节点 | `<login-node>`(**登录节点**;只写代码+静态验证) |
+| Python | `<conda-prefix>/envs/pyscf-env/bin/python`(3.12.14) |
 | 依赖 | numpy 2.5.3、scipy 1.18.1、pytest 9.1.1、pyscf 2.14.0 |
 | fp32hess | 经仓内 `FP32_Hessian/src` 守卫导入(只读;2026-10-28 并入本仓,旧路径为软链接) |
 | 计算节点 | PBS(同 FP32_Hessian C1 用法) |

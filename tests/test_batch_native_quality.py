@@ -14,10 +14,11 @@ def _frame():
 
 
 def _spring():
-    h = np.zeros((6, 6))
-    h[0, 0] = h[3, 3] = 2.0
-    h[0, 3] = h[3, 0] = -2.0
-    return h
+    # Central spring along the bond, so rotations are also free.
+    r = _frame().R_bohr
+    u = (r[1] - r[0]) / np.linalg.norm(r[1] - r[0])
+    block = 2.0 * np.outer(u, u)
+    return np.block([[block, -block], [-block, block]])
 
 
 def test_quality_preserves_raw_and_checks_each_translation_axis():
@@ -91,3 +92,16 @@ def test_import_orca_reference_verifies_geometry_and_force_sign(tmp_path):
     bad = Frame(frame.Z, frame.R_bohr + 1e-3, 0, 1)
     with pytest.raises(ValueError, match="geometry mismatch"):
         import_orca_reference(bad, engrad, hess, protocol)
+
+
+def test_read_engrad_accepts_real_orca_coordinate_rows(tmp_path):
+    from aqmr.orca import read_engrad
+    path = tmp_path / "real.engrad"
+    path.write_text("#\n# Number of atoms\n#\n 2\n#\n# energy\n#\n  -1.1\n#\n# gradient\n#\n"
+                    + "".join(f"  {x:.12f}\n" for x in range(6))
+                    + "#\n# The atomic numbers and current coordinates in Bohr\n#\n"
+                    + "   1     0.0000000    0.0000000    0.0000000 \n"
+                    + "   1     1.5000000    0.2000000   -0.3000000 \n")
+    rec = read_engrad(path)
+    assert np.allclose(rec.coords_ang / BOHR, _frame().R_bohr, atol=1e-12)
+    assert np.array_equal(rec.gradient, np.arange(6.0))

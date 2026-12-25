@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""thermo_check — HANDOVER section 4 helper.
+"""thermo_check — thermochemistry cross-check helper.
 
 Prints RRHO and qRRHO thermochemistry side by side for a frequency list, so
 the numbers can be cross-checked against an external program (ORCA / gx /

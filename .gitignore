@@ -31,3 +31,18 @@ FP32_Hessian/experiments/**/*.o[0-9]*
 # 金标帧级大 JSONL 与本地备份不进仓
 experiments/**/frames.jsonl
 *.bak_*
+
+# scripts/export_public.py 的输出与本地工具
+public_export/
+scripts/export_public.py
+CLAUDE.md
+**/CLAUDE.md
+.claude/
+.zcode/
+.compact_summaries/
+
+# 2026-12 原始实验运行产物（含大量中间 store/profile 文件）
+experiments/2026-12-22_df_labels_wave1/
+experiments/2026-12-22_native_fd_discrim/
+experiments/2026-12-22_panel33_gridresp/
+experiments/2026-12-23_hessian_gpu_profile/

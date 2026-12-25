@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .backends import WB97MV_ROOT
 from .batch_schema import Frame, Protocol
 
 
@@ -126,7 +127,7 @@ class Wb97mvPointSolver(PointSolver):
         if self.p.get("path", "a2g") not in ("a2g", "staged"):
             raise ValueError("wb97mv FD path must be 'a2g' or 'staged'")
         import sys
-        root = self.p.get("wb97mv_root", "/home/ruigengji/pyscf_wb97mv")
+        root = self.p.get("wb97mv_root", WB97MV_ROOT)
         for path in (root, f"{root}/benchmarks/xc"):
             if path not in sys.path:
                 sys.path.insert(0, path)

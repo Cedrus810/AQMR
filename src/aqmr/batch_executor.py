@@ -40,6 +40,8 @@ def _worker_init(protocol: dict, Z: list[int], R: np.ndarray, density_path: str 
 def _worker_compute(payload: dict) -> dict:
     """Runs in a spawned process; writes only its private attempt directory."""
     attempt_dir = Path(payload["attempt_dir"])
+    attempt_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.monotonic()
     try:
         if _WORKER["solver"] is None:
             from .batch_schema import Frame, Protocol
@@ -47,7 +49,7 @@ def _worker_compute(payload: dict) -> dict:
                           payload["multiplicity"], payload.get("target_state", "ground"))
             _WORKER["solver"] = make_point_solver(Protocol(_WORKER["protocol"]), frame,
                                                   _WORKER["density"])
-        t0 = time.monotonic()
+            t0 = time.monotonic()  # exclude solver construction
         out = _WORKER["solver"].solve(np.asarray(payload["coords_bohr"], float),
                                       _WORKER["density"])
         density = out.pop("_density", None)
@@ -67,6 +69,66 @@ def _worker_compute(payload: dict) -> dict:
         return {"point_id": payload["point_id"], "attempt_id": payload["attempt_id"],
                 "attempt_dir": str(attempt_dir), "ok": False, "error": repr(exc),
                 "wall_s": time.monotonic() - t0}
+
+
+def _native_init(protocol: dict, warm_start: bool, resources: dict, counter) -> None:
+    with counter.get_lock():
+        index = counter.value
+        counter.value += 1
+    from .batch_budget import Resources
+    from .batch_schema import Protocol
+    res = Resources(total_cores=resources["total_cores"], gpu_ids=tuple(resources["gpu_ids"]),
+                    max_workers=resources["max_workers"],
+                    max_memory_mb=resources.get("max_memory_mb"))
+    os.environ.update(res.worker_env(index))  # pins the GPU; CUDA is not imported yet
+    _WORKER["native"] = NativeHessianBackend(Protocol(protocol), warm_start=warm_start)
+
+
+def _native_compute(frame) -> NativeResult:
+    return _WORKER["native"].compute(frame)
+
+
+class NativePool:
+    """Native Hessians on several GPUs: one spawned process per worker.
+
+    Workers only compute.  The coordinator keeps sole ownership of store and
+    ledger, so files are written exactly as in the serial path.
+    """
+
+    def __init__(self, protocol, resources, warm_start: bool = False):
+        ctx = mp.get_context("spawn")
+        self._pool = ProcessPoolExecutor(
+            max_workers=resources.max_workers, mp_context=ctx, initializer=_native_init,
+            initargs=(protocol.values, warm_start, resources.to_dict(), ctx.Value("i", 0)))
+        self._done: dict = {}
+
+    def schedule(self, frames, is_cached, limit: int | None = None):
+        """Yield cached frames, then the others as they finish (largest first).
+
+        The sort is stable, so frames of one series stay consecutive for the warm
+        start.  Frames beyond ``limit`` (native budget) are yielded uncomputed; the
+        ledger rejects them before ``compute`` is reached.
+        """
+        todo = {}
+        for frame in frames:
+            if is_cached(frame):
+                yield frame
+            else:
+                todo.setdefault(frame.identity, frame)
+        order = sorted(todo.values(), key=lambda f: -f.n_atoms)
+        limit = len(order) if limit is None else limit
+        futures = {self._pool.submit(_native_compute, f): f for f in order[:limit]}
+        for future in as_completed(list(futures)):
+            frame = futures.pop(future)
+            self._done[frame.identity] = future
+            yield frame
+        yield from order[limit:]
+
+    def compute(self, frame) -> NativeResult:
+        return self._done.pop(frame.identity).result()
+
+    def close(self) -> None:
+        self._pool.shutdown(wait=True, cancel_futures=True)
 
 
 class _SerialSolver:
@@ -226,9 +288,11 @@ class BatchExecutor:
             self.ledger.record("native", frame_id, protocol.identity, cached=False,
                                ok=False, wall_s=time.monotonic() - t0, detail={"error": repr(exc)})
             raise
+        wall_s = (result.cost["total_s"] if isinstance(backend, NativePool)
+                  else time.monotonic() - t0)
         self.store.finish_attempt(attempt_id, "succeeded")
         self.ledger.record("native", frame_id, protocol.identity, cached=False,
-                           ok=True, wall_s=time.monotonic() - t0, cost=result.cost)
+                           ok=True, wall_s=wall_s, cost=result.cost)
         return result
 
     def prepare_fd_reference(self, frame, protocol, workdir: str | Path) -> dict:

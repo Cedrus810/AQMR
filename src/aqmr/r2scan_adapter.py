@@ -1,6 +1,7 @@
 """P4 external r2scan_jax adapter (energy/state only, no Hessian claims)."""
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -9,6 +10,9 @@ import numpy as np
 
 from .batch_schema import Frame, Protocol
 from .state_evidence import evidence_from_mf
+
+# r2scan_jax is a separate project, expected next to this repository by default.
+R2SCAN_ROOT = os.environ.get("R2SCAN_ROOT", str(Path(__file__).resolve().parents[3] / "r2scan_jax"))
 
 
 class R2scanEnergyAdapter:
@@ -29,7 +33,7 @@ class R2scanEnergyAdapter:
 
     def compute(self, frame: Frame) -> dict:
         p = self.protocol.values
-        root = Path(p.get("r2scan_root", "/home/ruigengji/r2scan_jax"))
+        root = Path(p.get("r2scan_root", R2SCAN_ROOT))
         src = root / "src"
         if str(src) not in sys.path:
             sys.path.insert(0, str(src))

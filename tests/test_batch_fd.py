@@ -156,7 +156,7 @@ class FakeNative:
 def _config(tmp_path, frame, kind="native"):
     frames = tmp_path / "frames.jsonl"
     frames.write_text(json.dumps({"frame_id": "h2o", "split": "train", "Z": list(frame.Z),
-                                  "R_A": frame.R_bohr * 0.529177210903,
+                                  "R_A": (frame.R_bohr * 0.529177210903).tolist(),
                                   "Q": 0, "mult": 1}) + "\n")
     config = tmp_path / "batch.toml"
     config.write_text(f'''
@@ -170,6 +170,7 @@ basis = "none"
 spin_form = "RKS"
 [path]
 kind = "{kind}"
+n_holdout = 0
 [resources]
 total_cores = 1
 max_workers = 1

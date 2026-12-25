@@ -157,6 +157,7 @@ class BatchStore:
             return False
         directory = self.path("points", request.identity)
         tmp_npz = self.path("attempts", f"{attempt_id or request.identity}.point.npz")
+        tmp_npz.parent.mkdir(parents=True, exist_ok=True)
         with tmp_npz.open("wb") as fh:
             np.savez(fh, point_id=request.identity, energy_eh=result.energy_eh,
                      gradient=result.gradient)
@@ -189,6 +190,7 @@ class BatchStore:
                   "gradient": record.gradient}
         arrays.update(extra_arrays or {})
         tmp = self.path("attempts", f"{hid}.hessian.npz")
+        tmp.parent.mkdir(parents=True, exist_ok=True)
         with tmp.open("wb") as fh:
             np.savez(fh, **arrays)
         directory.mkdir(parents=True, exist_ok=True)

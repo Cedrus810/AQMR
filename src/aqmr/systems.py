@@ -114,7 +114,7 @@ REGISTRY: dict[str, MoleculeSpec] = {s.name: s for s in [
     MoleculeSpec("fe_hexaaqua", "metals", "[Fe(H2O)6]2+", "open-shell",
                  charge=2, spin=4, xyz="fe_hexaaqua.xyz"),   # high-spin S=2, candidate
     MoleculeSpec("water", "smoke", "H2O", "smoke", builder="builtin:water"),
-    # wave1 charged label frames (gold ORCA NumFreq exists; xyz written from the gold .hess $atoms)
+    # small charged system; like the entries above without a builder, needs its xyz file
     MoleculeSpec("oxocarb_cat_opt_03", "charged", "C2H5O+", "smoke", charge=1,
                  xyz="oxocarb_cat_opt_03.xyz"),
 ]}

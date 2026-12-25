@@ -11,7 +11,7 @@ Output layout (design doc v0.2 section 10):
         H.npy            recovered Hessian
 
 ``--dry-run`` builds everything and writes manifest + spec only, with ZERO
-gradient calls — safe to execute on the login node.
+gradient calls — safe to execute on a login node.
 """
 
 from __future__ import annotations

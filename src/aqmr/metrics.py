@@ -213,7 +213,7 @@ def thermochemistry(nu: np.ndarray, coords_ang: np.ndarray,
 
     q_rot(nonlinear) = sqrt(pi)/sigma (8 pi^2 kT/h^2)^{3/2} sqrt(I_A I_B I_C);
     Sackur-Tetrode translation.  Candidate convention: acceptance must
-    cross-check against an external program (HANDOVER item).
+    cross-check against an external program (scripts/thermo_check.py).
     """
     nu = np.asarray(nu, float)
     rot = rotor_info(coords_ang, masses)

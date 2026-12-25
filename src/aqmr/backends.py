@@ -6,9 +6,8 @@ return the gradient of E at R + s*h*v in Hartree/bohr, together with an
 electronic-state snapshot for consistency bookkeeping (section 6 of the
 design doc).
 
-Everything not statically verifiable on the login node is explicitly marked
-A0 in ``unverified`` and must be confirmed by the integration tests
-(tests_integration/, compute node, run by the user).
+Whatever has not been confirmed numerically is listed in ``unverified`` and is
+covered by the integration tests (tests_integration/, needs PySCF).
 """
 
 from __future__ import annotations
@@ -26,6 +25,10 @@ import numpy as np
 
 from .config import PrecisionMode, get_mode
 from .systems import Geometry, MoleculeSpec
+
+# pyscf_wb97mv is a separate project (https://github.com/Cedrus810/pyscf-wb97mv-fast);
+# by default its checkout is expected next to this repository.
+WB97MV_ROOT = os.environ.get("WB97MV_ROOT", str(Path(__file__).resolve().parents[3] / "pyscf_wb97mv"))
 
 
 def call_key(vec: np.ndarray, h: float, sign: int, mode_label: str) -> str:
@@ -373,20 +376,20 @@ class GPU4PySCFBackend(PySCFBackend):
 
 
 class OrcaEnGradBackend(GradientBackend):
-    """ORCA EnGrad probes at the wave1 charged protocol (wB97M-V/def2-TZVPD,
+    """ORCA EnGrad probes at the charged-label protocol (wB97M-V/def2-TZVPD,
     DEFGRID2, TightSCF - keyword string fixed in aqmr.orca.grad_input_text).
 
     The SCF protocol lives in the ORCA keywords, not in PrecisionMode knobs:
     whatever the mode asks for beyond the fixed protocol (conv_tol etc.) is
     recorded as skipped knobs, never silently applied.  The ORCA binary comes
     from ``orca_cmd`` / env ``ORCA_CMD``; **stdin is /dev/null** (mpirun would
-    eat it, 2026-11-08 charged_labels lesson).  Per-call input/output/.gbw
+    eat it).  Per-call input/output/.gbw
     files are kept under ``workdir`` for provenance and optional Moread
     guess reuse (``use_moread``: rate lever only, recorded per call)."""
 
     name = "orca_engrad"
     unverified = (
-        "probe gradients vs wave1 gold EnGrad (F0 smoke must pass first)",
+        "probe gradients vs reference EnGrad files",
         "Moread reuse rate gain",
         "nlc survives GPU4PySCF to_gpu() (if ever combined)",
     )
@@ -468,7 +471,7 @@ class OrcaEnGradBackend(GradientBackend):
 
 
 class PyscfWb97mvBackend(GradientBackend):
-    """omegaB97M-V / COSX(pjs=True) gradients with the user's pyscf_wb97mv.
+    """omegaB97M-V / COSX(pjs=True) gradients with pyscf_wb97mv.
 
     float_path 'staged-fp32' (p_fast): pyscf_wb97mv production StagedSCF
     (GPU stages 0-2, FP64 final, GPU K, fp64_conv_tol 1e-7, cache_ao=True);
@@ -485,7 +488,7 @@ class PyscfWb97mvBackend(GradientBackend):
     )
 
     def __init__(self, basis: str = "def2-tzvpd", xc: str = "wb97m-v",
-                 wb97mv_root: str = "/home/ruigengji/pyscf_wb97mv",
+                 wb97mv_root: str = WB97MV_ROOT,
                  verbose: int = 0, max_memory: int = 20000):
         self.basis, self.xc, self.verbose = basis, xc, verbose
         self.max_memory = max_memory

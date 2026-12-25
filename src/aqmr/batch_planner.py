@@ -176,6 +176,7 @@ def assemble_fd(plan: FDPlan, lookup, reference_H: np.ndarray | None = None) -> 
     ycols, direction_records = [], []
     for group in plan.groups:
         y, rec = _response_from_points(plan, group[0], lookup)
+        rec["y"] = y
         ycols.append(y)
         direction_records.append(rec)
     Yint = np.column_stack(ycols)

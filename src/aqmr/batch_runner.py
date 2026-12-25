@@ -15,8 +15,8 @@ import numpy as np
 
 from .batch_budget import BatchLedger, Budget, BudgetExceeded, Resources
 from .batch_capabilities import admit
-from .batch_executor import BatchExecutor
-from .batch_native import import_orca_reference
+from .batch_executor import BatchExecutor, NativePool
+from .batch_native import NativeHessianBackend, import_orca_reference
 from .batch_planner import IncompleteHessian, assemble_fd, plan_fd_frame, rigid_system
 from .batch_quality import QualityRules, quality_report
 from .batch_schema import (Frame, HessianRecord, Protocol, Reference,
@@ -140,11 +140,31 @@ def _find_reference(store: BatchStore, frame: Frame, protocol: Protocol) -> tupl
 
 
 def run_batch(config_path: str | Path, *, dry_run: bool = False,
-              native_backend=None, point_solver=None, reference_solver=None) -> dict:
+              native_backend=None, point_solver=None, reference_solver=None,
+              shard: tuple[int, int] | None = None) -> dict:
+    pools: list[NativePool] = []
+    try:
+        return _run_batch(config_path, dry_run=dry_run, native_backend=native_backend,
+                          point_solver=point_solver, reference_solver=reference_solver,
+                          pools=pools, shard=shard)
+    finally:
+        for pool in pools:
+            pool.close()
+
+
+def _run_batch(config_path: str | Path, *, dry_run: bool, native_backend, point_solver,
+               reference_solver, pools: list, shard: tuple[int, int] | None) -> dict:
     cfg = load_config(config_path)
     frames = load_frames(cfg["input"]["frames_jsonl"])
     protocol = Protocol(cfg["protocol"])
     output = Path(cfg["output"]["root"])
+    if shard is not None:
+        # One node per shard, each with its own store: large frames are dealt out in turn.
+        index, count = shard
+        if not 0 <= index < count:
+            raise ValueError("shard must be I/N with 0 <= I < N")
+        frames = sorted(frames, key=lambda f: -f.n_atoms)[index::count]
+        output = output / f"shard_{index}of{count}"
     output.mkdir(parents=True, exist_ok=True)
     store = BatchStore(output / "store")
     resources = Resources(**cfg.get("resources", {}))
@@ -191,6 +211,23 @@ def run_batch(config_path: str | Path, *, dry_run: bool = False,
         report = {"status": "planned", "frames": plans, "store": store.summary()}
         atomic_write_json(output / "batch_report.json", report)
         return report
+
+    if path_kind == "native" and native_backend is None:
+        # [resources] max_workers > 1: one process per worker, GPUs taken in turn from gpu_ids.
+        # [path] warm_start = true: start each SCF from the previous frame of its series.
+        warm_start = bool(cfg.get("path", {}).get("warm_start", False))
+        if resources.max_workers > 1:
+            pool = NativePool(protocol, resources, warm_start)
+            pools.append(pool)
+            executor.native_backend = pool
+            version = cfg["output"]["dataset_version"]
+            limit = (None if budget.max_native_calls is None else
+                     max(0, budget.max_native_calls - ledger.reserved_native))
+            frames = pool.schedule(
+                frames, lambda f: store.find_label(version, f.identity, protocol.identity)
+                is not None, limit)
+        elif warm_start:
+            executor.native_backend = NativeHessianBackend(protocol, warm_start=True)
 
     rows = []
     for frame in frames:
@@ -281,7 +318,8 @@ def run_batch(config_path: str | Path, *, dry_run: bool = False,
                                          assembled["H_raw"], rules, ref.summary.get("state", {}),
                                          assembled["directions"] + assembled["holdout"],
                                          _reference_quality(frame, assembled["H_raw"], reference, rules))
-                quality["holdout"] = assembled["holdout"]
+                quality["holdout"] = [{k: v.tolist() if isinstance(v, np.ndarray) else v
+                                       for k, v in rec.items()} for rec in assembled["holdout"]]
                 if protocol.values.get("spin_form", "RKS").upper() == "UKS":
                     ref_state = ElectronicStateEvidence.from_dict(ref.summary["state"])
                     candidates = []
@@ -325,8 +363,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="aqmr-batch")
     ap.add_argument("--config", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--shard", metavar="I/N", help="compute only shard I of N (0-based), "
+                    "written to <output.root>/shard_IofN")
     args = ap.parse_args(argv)
-    report = run_batch(args.config, dry_run=args.dry_run)
+    shard = tuple(int(x) for x in args.shard.split("/")) if args.shard else None
+    if shard is not None and len(shard) != 2:
+        ap.error("--shard must be I/N")
+    report = run_batch(args.config, dry_run=args.dry_run, shard=shard)
     print(json.dumps(report, indent=2, default=float))
     return 0
 

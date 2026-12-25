@@ -120,7 +120,8 @@ class Frame:
                 f"incompatible electron count/multiplicity: n_e={n_electrons}, "
                 f"mult={multiplicity}")
         object.__setattr__(self, "Z", tuple(int(x) for x in z))
-        object.__setattr__(self, "R_bohr", np.ascontiguousarray(r, dtype="<f8"))
+        # + 0.0 canonicalises negative zero before the coordinates are hashed.
+        object.__setattr__(self, "R_bohr", np.ascontiguousarray(r + 0.0, dtype="<f8"))
         object.__setattr__(self, "charge", charge)
         object.__setattr__(self, "multiplicity", multiplicity)
 
@@ -195,7 +196,7 @@ class PointRequest:
         if r.ndim != 2 or r.shape[1] != 3 or not np.isfinite(r).all():
             raise ValueError("point coordinates must be finite (N, 3)")
         canonical_json(self.policy)
-        object.__setattr__(self, "coords_bohr", np.ascontiguousarray(r, dtype="<f8"))
+        object.__setattr__(self, "coords_bohr", np.ascontiguousarray(r + 0.0, dtype="<f8"))
 
     @property
     def identity_payload(self) -> dict:

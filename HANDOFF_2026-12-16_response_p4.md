@@ -51,7 +51,7 @@ UKS 状态证据包括：占据模式、S2、占据轨道、AO overlap、密度�
 ## 3. 运行
 
 ```bash
-cd /home/ruigengji/AQMR
+cd <repo>
 export PYTHONPATH=src
 
 # P3 dry-run：零 QM
@@ -239,3 +239,186 @@ PYTHONPATH=src python -m aqmr.response_study \
 - 20:21 时 187078 还在从 NFS 导入 PySCF（状态 `D`，RSS 在增长），没开始计算。
 - `study_octane_perf.log` 只在结束时一次性写出 JSON，中途为空；报错看 `study_octane_perf.err`。
 - 判断是否跑完：187078 已退出且 `.log` 非空。读结果时看原生 `total_s` 与各块宽的 prepare + solve 用时、`operator_calls`、`vs_native`。
+
+### 6.5 辛烷性能结果（12-16 21:14 跑完，2026-12-22 Claude 读出）
+
+183，24 线程，B3LYP-D3BJ/def2-SVP grid 3，78 个随机方向（= 3N）。`runs_octane_perf/study_report.json`。报告里各块宽的 `total_s` 不含 prepare，下表已加上。
+
+| 路径 | prepare（显式二阶项 + H1） | 求解及其余（含残差复算） | 合计 | 算子调用 | vs_native 相对 L2 |
+|---|---|---|---|---|---|
+| 原生完整 H | — | — | **473 s** | — | — |
+| 共享响应，块宽 4 | 277 s | 439 s | 716 s | 259 | 1.19e-6 |
+| 共享响应，块宽 8 | 219 s | 317 s | 536 s | 111 | 1.19e-6 |
+| 共享响应，块宽 16 | 223 s | 271 s | 494 s | 46 | 1.19e-6 |
+
+- 正确性成立，但最快的一档仍比原生慢 4%。显式二阶项 + H1 就占约 220 s，这部分与方向数无关。
+- 按 §5 第 3 条和 12-12 设计稿 P3 的退出条件：**保留原生实现，P3 不进生产。** 单次运行，没有重复计时。
+
+## 8. 2026-12-22 Claude：P0–P2 首次真跑测试 + 四帧辨别实验准备
+
+用户原话："好了 我们这个项目是时候继续往下推了"。目录 `experiments/2026-12-22_native_fd_discrim/`。
+
+全库 pytest 首次执行：9 failed / 125 passed（`pytest_full.log`）→ 修复后 134 passed（`pytest_full_fixed.log`）。源码 bug：
+
+| 文件 | 问题 |
+|---|---|
+| `batch_schema.py` | 坐标 −0.0 与 0.0 得到不同身份 |
+| `batch_store.py` | 提交点 / H 时 `attempts/` 目录可能不存在 |
+| `batch_executor.py` | 没建 attempt 目录，每个 FD 点都写盘失败；求解器构造失败时 `t0` 未定义 |
+| `batch_planner.py` | 方向记录缺 `y`，质检 `KeyError` |
+| `batch_runner.py` | 留出记录含 ndarray，发布时 JSON 序列化失败 |
+| `batch_native.py` | `compute()` 引用未定义的 `actual_version`；版本检测只查 `gpu4pyscf`，实际包名是 `gpu4pyscf-cuda13x`，会拒绝运行；`grid_response` 只给了梯度，没给 Hessian |
+
+测试夹具：ndarray 直接进 JSON、弹簧方向不沿键轴、没关留出点，共 3 处。
+
+读码发现：gpu4pyscf 1.8.1 的解析 Hessian 支持 XC 格点响应（含 DF），默认关；11-11 的 33 帧面板没有开。CPU 版 PySCF 的 DF Hessian 忽略此开关（H2O 冒烟：开关两次的 H 只差 3.9e-10）。
+
+四帧实验脚本 `discrim.py`（设计稿 12-12 §7）：每帧原生 H 开 / 关格点响应各一次，3 个方向 × 2 个步长 × 双侧共 12 个位移 SCF，每点各取开 / 关响应的梯度。181 上 H2O/def2-SVP CPU 冒烟通过（`smoke_181.log`）。正式四帧结果见 §8.1。
+
+### 8.1 四帧辨别实验结果（2026-12-22，<gpu-host> 5090；用户："可以 给你 你跑"）
+
+`run_5090/`（每帧 `result.json`、`arrays.npz`）、日志 `run_5090.log`、离线分析 `analyze.py` → `analyze.log`。4/4 成功，513 s。期间同卡有 GROMACS 作业，**耗时不可用作性能数据**。设置：gpu4pyscf 1.8.1，ωB97M-V/def2-TZVPD，DF，XC 3，NLC 1，conv_tol 1e-10 / grad 1e-8。
+
+| 帧 | 原生 H·v vs 同协议 FD，最大偏差（Eh/bohr²），响应关 → 开 | vs ORCA gold 频率 MAD / max（cm⁻¹），关 → 开 | 负模数 gold / 关 / 开 |
+|---|---|---|---|
+| methylamine | 6.8e-4 → 7.8e-6 | 0.91 / 2.8 → 0.75 / 3.9 | 1 / 1 / 1 |
+| enolate⁻ | 2.7e-3 → 1.1e-5 | 3.51 / 22.9 → 3.12 / 18.1 | 2 / 2 / 2 |
+| allyl⁺ | 7.0e-4 → 5.6e-6 | 3.07 / 28.0 → 2.66 / 24.3 | 1 / 1 / 1 |
+| acetaldehyde | 2.5e-3 → 6.1e-6 | 7.17 / 89.3 → 3.65 / 35.7 | 2 / 1 / 2 |
+
+- **原生 DF Hessian（开 XC 格点响应）是自己梯度的正确导数**：四帧三方向两步长全部 ≤1.1e-5，低于开发筛查线 1e-4；h 减半偏差基本不变。平移残差 1e-3 量级 → ≤7e-10。VV10 响应因此也无需自研（设计稿 12-12 §5 的首要辨别项）。
+- 11-11 面板（§8.10–8.11）关着格点响应；acetaldehyde 的负模数不一致由此而来，打开后一致。原生路径今后 `grid_response = true`（示例配置本来就这么写，但修复前没传给 Hessian）。
+- （仅这四帧；33 帧面板不普遍成立，见 §8.2）剩余的 gold 差异几乎全在最软的 1–2 个模上（\|ν\| < 400 cm⁻¹）；其余模 MAD 0.53–1.76、max ≤5.7 cm⁻¹。
+- gold 自身的转动恒等式残差 1.2e-3–2.7e-3，是原生（开）1.4e-4–3.1e-4 的约 4–19 倍。
+
+未确认（Claude 推断）：剩余差异来自协议不同（网格、DF vs COSX）还是 gold 自身数值误差，没有区分；上面的转动残差只说明 gold 的数值自洽性较差，不能证明差异都归它。
+
+### 8.2 33 帧面板，格点响应开（2026-12-22，<gpu-host> 5090；用户："开干"）
+
+批量原生管线首次真实产出：33/33 `committed`，墙钟 712 s（计算 664 s）。`experiments/2026-12-22_panel33_gridresp/`：`panel33.toml`、`run/store/labels/`（33 份）、`analyze.py` → `analyze.log`、`summary.json`。协议同 §8.1（响应开）。没有设质量阈值，`committed` 只表示有限且收敛。对照 = 11-11 `panel_df`（响应关），同一批帧、同一质量与投影；与 ORCA gold 比频率：
+
+| | 响应关（11-11） | 响应开 |
+|---|---|---|
+| MAD 中位 / 最差（cm⁻¹） | 1.74 / 7.17 | 1.32 / 3.65 |
+| 最大误差 中位 / 最差 | 7.38 / 89.3 | 6.13 / 35.7 |
+| \|ν\|≥400 的模：最大误差 中位 / 最差 | 4.59 / 15.8 | 4.13 / 15.2 |
+| 负模数一致 | 32/33 | 33/33 |
+| MAD≤1 且 max≤5 且负模一致（开发筛查，未定稿） | 2/33 | 4/33 |
+
+- MAD 变好 29/33 帧，最大误差变好 26/33 帧；变差最明显的是 vinyl⁺（1.19/3.26 → 1.73/9.38）。
+- 平移残差全部 ≤1.9e-9，转动残差 ≤2.4e-3。
+- 开响应后仍偏大的：acetaldehyde 35.7、allyl⁺ 24.3、enolate⁻ 18.1、ethyl⁺ 15.2、tbu_min 13.6。硬模也有大误差的帧（ethyl⁺ 15.2、benzyl⁺ 10.1、methylamide⁻ 9.2、acetate⁻ 8.2），所以差异不只在最软模。
+- 结论：响应开是正确设置，但与 ORCA gold 仍不等价，两套标签不能混用。剩余差异来源（协议 vs gold 数值误差）未区分。
+
+过程中另修：`orca.py::read_engrad` 不认真实 ORCA 的 `Z x y z` 坐标行（夹具用了假格式），首次启动 33 帧全部在参考导入处失败、零计算（`run_fail1.log`）；已加回归，全库 135 passed。181 上读 `run/store` 会看到过期 NFS 视图，分析请在 <gpu-host> 上跑。
+
+### 8.3 标签协议决定（2026-12-22）
+
+选项原文："A. 单独发布一套 DF 标签" / "B. 必须复现 ORCA NumFreq"。用户原话："A"。对应设计稿 12-12 §7"需要定稿的三个选择"第 1 条。扩量准备在 `experiments/2026-12-22_df_labels_wave1/`（`prepare.py`、`make_configs.sh`）。
+
+### 8.4 网格收敛（2026-12-22，<gpu-host> 5090；用户："1 你先跑一下  现在应该全空"）
+
+6 帧（vinyl⁺、enolate⁻、acetaldehyde、ethyl⁺、methylamine、allyl⁺），`run_grid.sh`、`analyze_grid.py` → `analyze_grid.log`。18/18 成功。取 6 帧中的最差值：
+
+| 对比 | 频率 MAD / max（cm⁻¹） | 梯度最大差（Eh/bohr） | 转动残差 |
+|---|---|---|---|
+| XC 3 vs XC 5（NLC 1） | 0.38 / 3.57 | 1.2e-5 | 3.1e-4（XC 3） |
+| XC 4 vs XC 5（NLC 1） | 0.07 / 0.58 | 1.6e-6 | 5.6e-5（XC 4） |
+| NLC 3 vs NLC 1（XC 3） | 0.03 / 0.26 | 1.4e-6 | 几乎不变 |
+
+- 单帧计算时间（不含首帧 vinyl⁺ 的预热）合计：XC 3 42.1 s，XC 4 46.2 s（+10%），XC 5 51.5 s（+22%）；NLC 3 156 s（约 3.7 倍）。
+- **选定 XC 4 / NLC 1**（Claude 按上表选，用户未单独批）。
+- 与 ORCA gold 的差随我方网格几乎不动（XC 5：enolate⁻ 19.4、allyl⁺ 23.7、acetaldehyde 39.3、ethyl⁺ 15.4 cm⁻¹）→ 不是我方 XC / NLC 网格造成的。剩余候选：COSX、ORCA 网格、NumFreq 数值误差、两边实现差异，未区分。
+- 全量配置 `all.toml`（663 帧，XC 4 / NLC 1）已干跑通过，**未启动**。
+
+### 8.5 原生 Hessian 的 GPU 优化调查（2026-12-23，Claude；用户："我们研究研究可以 是不是再hessian 矩阵时候gpu计算优化优化"）
+
+只读了代码和已有计时，**没改算法、没跑新计算**。对象：gpu4pyscf 1.8.1 原生 DF Hessian，协议同 `all.toml`。
+
+- 33 帧面板计时：Hessian 549.5 s / 总 664.2 s = 83%，SCF 13%，梯度 4%。
+- 663 帧按面板（XC 3）各尺寸均值外推约 4.1 h，其中 14 / 18 / 19 原子的 106 帧占 61%；XC 4 另加约 10%（§8.4）。
+- 读码发现（`gpu4pyscf/hessian/rks.py`），CPSCF 每次算子调用：
+  1. `get_veff_resp_mo` 重算零阶 `cache_xc_kernel`（rho、fxc）；`nr_rks_fnlc_mo` 重算零阶 rho、omega 导数和 O(N²) 的 `UWABCE`。都只依赖参考态，可缓存，不改数值定义。
+  2. XC 与 VV10 响应逐方向建 nao×nao 矩阵再投到 MO；VV10 的一阶密度也用整块 nao×nao 密度矩阵，没用低秩 `mo1`。可直接在占据轨道上收缩。
+  3. VV10 响应核 `VXC_vv10nlc_hess_eval_f_t` 输入输出都是 FP64，每次 3N 个方向 × 格点对。`pyscf_wb97mv` 的 FP32 核只有基态，响应核要新写。
+- 由 NLC 1 / NLC 3 计时反推，5–8 原子的 VV10 格点对部分至少占 Hessian 的约 26–33%（nwchem 剪裁、假设纯平方增长）；大分子占比未测。
+- 分项计时脚本 `experiments/2026-12-23_hessian_gpu_profile/profile_hess.py`。181 的 2080 Ti 冒烟失败（`no kernel image is available`，`smoke_181.log`），脚本的 Hessian 部分还没有真跑过。
+- 下一步：在 5090 上跑分项计时，按占比决定先改哪项。改动放 `src/aqmr`，不动 `pyscf-env`。
+
+#### 8.5.1 GEMM 部分（2026-12-23，Claude；用户："主要是啊  一个问题叫做 矩阵gemm 的哪些大家可以优化优化是吧 啥的"）
+
+文件在 `experiments/2026-12-23_hessian_gpu_profile/`：`gemm_count.py`（计算量）、`gemm_bench.py`（181 2080 Ti，只用 CuPy，benzyl⁺ 维度，随机数据）。
+
+CPSCF 每次算子调用的 FP64 GEMM 计算量（不计 AO 筛选，是上限；benzyl⁺：nao 322、nocc 24、42 个方向）与单块实测：
+
+| GEMM | 占比 | 占据轨道收缩后计算量 | 单块 ms：现状 FP64 → 改写 FP64 → 改写 FP32 |
+|---|---|---|---|
+| XC 建 V（1 次 GGA + 3 次 tau，nao×nao） | 47% | 1/13.4 | 572 → 39 → 2.4 |
+| VV10 响应密度（`eval_rho(hermi=0)`，D·ao 与 Dᵀ·ao 各一次） | 21% | 1/6.7 | 214 → 27 → 2.5 |
+| VV10 建 V（2 次 nao×nao） | 21% | 1/6.7 | 未测 |
+| DF-K（SR + LR） | 7.5% | 不变 | 58 → 53 → 2.8（半变换） |
+| XC 响应密度（已用 mo1） | 3.5% | 不变 | 未测 |
+
+- 三个体系合计计算量降 4.8–5.4 倍。改写与原式一致到 1e-15；FP32 与 FP64 差 5–7e-7。
+- `pyscf-env` 装了 cuTENSOR 2.8.1，但加载器找不到 `libcutensor.so.2`，gpu4pyscf 退回 `cupy.einsum`。设 `LD_LIBRARY_PATH=<site-packages>/cutensor/lib` 即可加载，不改环境；这组测试里只快 0–12%。
+- 未测：GEMM 占 Hessian 墙钟的比例、5090 上的倍数、真实 AO 筛选下的倍数。O(N²) 的 VV10 格点对核不是 GEMM，不在此表。
+
+#### 8.5.2 GEMM 改写对拍与 FP32 核（2026-12-23，Claude；用户："好了 他们空了吧 开干"、"aqmr 开干"（后者由另一窗口转述））
+
+代码 `src/aqmr/gpu_response.py`（不动 `pyscf-env`）：`install(hobj)` 换掉原生 DF Hessian 的 `gen_vind`，零阶量缓存 + 占据轨道收缩 + 方向批量 GEMM。只支持 RKS 杂化、单卡，其余情况返回 False、走库里原实现。批量打标的开关已备好：协议里写 `fast_response = "fp64"` 或 `"fp32"`（`batch_native.py`），不写就是库里原路径、协议身份不变；写了会得到新的协议身份，与原标签分开存。实际用的是哪条记在 provenance。全库 135 passed；开关本身还没在 GPU 上经批量管线跑过。是否切换由用户定。
+
+<gpu-host> 5090 独占，协议同 `all.toml`，`profile_hess.py` → `profile_5090.log` / `.json`，每版单次计时，含分项同步开销：
+
+| 帧 | Hessian 旧 → 新（s） | 加速 | CPSCF 旧 → 新（s） | H 最大差（Eh/bohr²） |
+|---|---|---|---|---|
+| acetaldehyde（7） | 8.15 → 6.03 | 1.35 | 3.86 → 1.74 | 2.8e-12 |
+| benzyl⁺（14） | 52.78 → 35.16 | 1.50 | 31.20 → 13.57 | 1.1e-11 |
+| dmb⁺（19） | 86.51 → 51.93 | 1.67 | 56.50 → 21.91 | 6.0e-12 |
+
+- 三帧的 CPSCF 迭代向量数新旧相同。新版 dmb⁺ 里 VV10 核 `f_t` 占 42%（21.64 s，其中 CPSCF 之外的 H1 和显式二阶项各调用一次）；partial 17.8 s、H1 12.2 s 没动。
+- FP32 核：`install(hobj, nlc_fp32=True)`，只把 CPSCF 里 VV10 的格点对求和换成 FP32（块内 FP32、块间 FP64），逐点部分仍 FP64。181 上 `check_ft.py`：FP64 版与 PySCF CPU `_vv10nlc` 中心差分差 4.3e-6 / 1.1e-6（步长减半降到 1/4），FP32 与 FP64 差 1.2e-8。
+- 2080 Ti 核速度：FP32 每次 4 个方向 6.8e10 对·方向/s，8 个 4.4e10，16 个 2.5e10（寄存器 70 / 114 / 196）；FP64 8 个方向 1.05e10。
+- 5090 上早先一次微基准 110 s 没输出：没有直接证据；`fp32_5090.py` 启动时导入用了 94 s，进程停在 `rpc_wait_bit_killable`（等 NFS），很可能是同一原因。
+
+#### 8.5.3 FP32 的 5090 对拍（2026-12-23 12:16–12:21，Claude；用户："开干"）
+
+`fp32_5090.py` → `fp32_5090.log`、`fp32_5090/`（`result.json`、每帧 FP64 / FP32 的 H）。GEMM 新版 FP64 对 FP32，单次计时，独占：
+
+| 帧 | Hessian FP64 → FP32（s） | CPSCF 内 `f_t`（s） | H 最大差（Eh/bohr²） | 对最旧原版（§8.5.2，另一次运行） |
+|---|---|---|---|---|
+| acetaldehyde（7） | 6.05 → 4.93 | 1.28 → 0.18 | 5.6e-12 | 8.15 s，1.65 倍 |
+| benzyl⁺（14） | 35.14 → 26.95 | 9.56 → 1.39 | 6.6e-12 | 52.78 s，1.96 倍 |
+| dmb⁺（19） | 51.91 → 38.84 | 15.52 → 2.46 | 1.4e-11 | 86.51 s，2.23 倍 |
+
+- 四个体系（含 H2O，差 1.0e-11）的 CPSCF 迭代向量数 FP64 / FP32 完全相同，不需要另加 FP64 收尾。
+- 5090 核速度：FP32 每次 4 个方向 4.35e11 对·方向/s，8 个 3.06e11；默认 4。
+- H2O 上 FP32 反而慢（1.45 → 1.66 s），含首次编译。
+- 剩余大头：dmb⁺ 的显式二阶项约 17.8 s、H1 约 12.2 s（§8.5.2 分项，这次没动）。
+- 没做：`fast_response` 经批量管线在 GPU 上跑一次；663 帧是否打开由用户定。
+
+
+#### 8.5.4 显式项 / H1 加速、多卡、热启动（2026-12-23，Claude；用户："你只 负责 干代码 别他妈跑 nfs 炸了"、"整体 补一补  代码补好了 再说"）
+
+2026-12-23 19:26 装入，19:30–19:37 在 <gpu-host>（5090）对拍通过（用户："<gpu-host>开测"）。`check_explicit.py`，日志 `check_explicit.log`，数据 `check_explicit.json`，协议同 `all.toml`，各跑一次：
+
+| 帧 | 版本 | Hessian 总 | partial | h1 | cpscf | 对库里 | H 最大差（Eh/bohr²） |
+|---|---|---|---|---|---|---|---|
+| benzyl⁺（14 原子） | 库里 | 52.78 s | 13.73 | 7.82 | 31.21 | 1 | — |
+| | FP64 | 27.92 s | 12.86 | 1.61 | 13.44 | 1.89x | 9.4e-12 |
+| | FP32 | 16.85 s | 9.98 | 1.61 | 5.25 | 3.13x | 6.9e-12 |
+| dmb⁺（19 原子） | 库里 | 86.35 s | 17.77 | 12.20 | 56.37 | 1 | — |
+| | FP64 | 39.87 s | 16.35 | 1.75 | 21.75 | 2.17x | 4.1e-12 |
+| | FP32 | 22.29 s | 11.83 | 1.76 | 8.70 | 3.87x | 7.1e-12 |
+
+比上一版 FP32（当天上午：26.95 / 38.84 s）再快 1.60 / 1.74 倍。h1 里的 XC、VV10 已挪到 partial 里一起算，两列要合起来看。多卡、热启动、`--shard` 还没在真实批量里跑过。
+
+| 文件 | 改动 |
+|---|---|
+| `gpu_response.py` | `install()` 现在还替换 `partial_hess_elec` 和 `make_h1` 的 XC、VV10 部分（只在 `grid_response=True` 时；DF-JK 仍是库里的）。partial 和 h1 输入相同的量只算一次，h1 直接取 partial 里算好的结果。f_t 与 EUW_with_weight1 合并为一次格点对求和（库里共 4 次），`nlc_fp32=True` 时用 FP32。固定势的二阶项和 H1 都用占据轨道写，不建 nao×nao 矩阵。CPSCF 的 ao、C^T·ao 跨迭代缓存（≤ 可用显存 1/4） |
+| `batch_executor.py` | `NativePool`：每个 worker 进程绑一张卡，大帧先发；store / ledger 只由主进程写 |
+| `batch_native.py` | `warm_start`：同系列（帧名去掉末尾数字，且原子、电荷、自旋相同）上一帧的占据轨道，在新重叠矩阵下正交归一后作初猜；不收敛则用默认初猜重来；来源记在 provenance `init_guess` |
+| `batch_runner.py` | `[resources] max_workers > 1`（配 `gpu_ids`）开多卡；`[path] warm_start = true` 开热启动；`--shard I/N` 多节点分片，各写 `<root>/shard_IofN`（不读未分片目录里已有的标签，没有合并工具）。都不写则行为不变 |
+| `check_explicit.py`（实验目录） | 库里 / 新 FP64 / 新 FP32 整个 Hessian 对拍，分 partial、h1、cpscf 计时；`--h2o` 冒烟 |
+
+- 本地核对（numpy 代替 cupy，3 原子玩具体系，FP64）：显式二阶项与能量有限差分差 7e-8（XC，最大元 5.3）、3.5e-10（VV10，最大元 0.01）；H1 差 1.7e-9、1.3e-11。CPSCF 缓存版与旧版逐位相同。进程池、热启动投影用桩模块核对过。
+- 显式项用 FP32 的误差直接进 H，不像 CPSCF 那样只影响响应；上表 fp32 行已覆盖这一项。

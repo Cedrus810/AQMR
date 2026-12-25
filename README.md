@@ -1,117 +1,122 @@
+**English** | [中文](README.zh.md)
+
 # AQMR — Adaptive Quantum Molecular Response
 
-[English](README.md) | [简体中文](README.zh.md)
+Molecular Hessians and harmonic frequencies from quantum chemistry: a faster GPU path for
+gpu4pyscf's analytic Hessian, a resumable pipeline that turns geometries into E/F/H labels, and a
+research layer that chooses finite-difference directions, steps and settings adaptively.
 
-AQMR computes vibration-accuracy-directed adaptive quantum-chemical responses: given
-a geometry, a method and a harmonic-frequency accuracy target, it decides
-automatically **in which directions, at what finite-difference step, and with which
-calculation configuration** to run gradient responses, attributing each step's error
-source (truncation / solver / system / branching) online.
+**Status: research code, alpha (0.1.0).** The GPU Hessian is checked against stock gpu4pyscf. The
+labelling pipeline has produced small batches. The adaptive layer runs, but does not beat a
+plain finite-difference Hessian yet. See [What works](#what-works).
 
-The repository merges the two layers of this research line:
+## What works
 
-- **root — `aqmr`**: the adaptive control layer (probing, diagnostics, decision
-  table, budget, closed loop). Design: [`DESIGN_DRAFT.md`](DESIGN_DRAFT.md) (v0.2, Chinese).
-- **`fp32hess/`** — the engine layer: FP32-first, FP64-on-demand structured QM
-  Hessian and vibrational solvers (ODLR/HODLR/HSS structure, matrix-free HVP
-  probing, local-mode iterative solves).
+| Part | State | Evidence |
+|---|---|---|
+| Faster DF Hessian for gpu4pyscf (`aqmr.gpu_response`) | 3.1× and 3.9× on 14- and 19-atom cations, same Hessian to 1e-11 Eh/bohr² | [results §1](docs/results.md#1-gpu-hessian) |
+| Batch E/F/H labelling, native analytic path (`aqmr.batch_runner`) | 33-molecule panel completed, 33/33 | [results §2](docs/results.md#2-native-df-hessian-against-finite-differences-and-orca) |
+| Batch labelling: several GPUs, warm start, `--shard` | written, checked with stubs only | [ROADMAP](ROADMAP.md) |
+| Batch labelling by finite differences (ωB97M-V/COSX) | works; 1.6× slower than ORCA NumFreq on the one molecule compared | [results §4](docs/results.md#4-finite-difference-labels) |
+| Shared CPSCF response for many directions (`aqmr.response_study`) | correct, 4% slower than the native Hessian on octane; kept for research | [results §3](docs/results.md#3-shared-cpscf-response) |
+| Adaptive finite differences (`aqmr.runner`) | runs end to end; on octane it used more gradients than the reference | [results §5](docs/results.md#5-adaptive-finite-differences) |
+| Structured Hessian recovery and spectra (`FP32_Hessian/`) | tested on model Hessians and one real alkane | [FP32_Hessian](FP32_Hessian/README.md) |
 
-## Current main line (2026-11-11/12): Hessian label production for charged systems
+## Faster analytic Hessian for gpu4pyscf
 
-The research focus has moved to **producing ωB97M-V/def2-TZVPD Hessian training
-labels for the CC-MACE charged / multi-electronic-state line** (1k–5k configurations):
+For gpu4pyscf density-fitted RKS objects with a GGA or meta-GGA hybrid, on one GPU. Checked with
+ωB97M-V; other hybrids take the same code but were not run:
 
-- Route design: [FP32HESS charged label recovery route](FP32HESS_CHARGED_LABEL_ROUTE_2026-11-11.md)
-  (v0.1, Chinese; colored probes + holdout + rigid-body directions); upstream link:
-  [CC-MACE bridge plan](CC_MACE_BRIDGE_PLAN_2026-10-30.md) — its P1/P2 gate carries
-  over: few-direction recovery enters batch supply only if it matches accuracy at a
-  total-cost win.
-- **Key measurements** (details in [`HANDOFF_2026-11-11_label_route.md`](HANDOFF_2026-11-11_label_route.md),
-  `experiments/2026-11-11_*`, `experiments/2026-11-12_hessian_algorithm_study/`):
-  - `pyscf_wb97mv` with an AO cache (off by default): per-displacement gradient
-    8.0 → **5.5 s** (warm start); regression on the default path 79 passed.
-  - **Stationary-point Hessian prior: measured unusable** (negative result). At
-    σ = 0.04 Å displacements the H differs too much (median |H−H_base|/|H| = 0.29);
-    minimum-norm updates need m ≈ 3N directions. The only real saving is the free
-    translation/rotation relations (0.83× the gradient count).
-  - **Single-frame speed race** (CH₃OCH₂⁺, 8 atoms): gpu4pyscf 1.8.1
-    density-fitted **analytic Hessian 16.1 s** (frequency MAD vs gold 0.83 cm⁻¹);
-    parallel FD 125 s; ORCA NumFreq 118 s (cross-machine, magnitude only); a
-    33-system panel ran 33/33 in ~13 min.
-  - Cost-model correction (11-12): ORCA NumFreq's 3.7 s/gradient was a throughput
-    average; single-gradient latency needs its own measurement. Whole task on one
-    machine: ORCA NumFreq 159 s, AQMR × pyscf_wb97mv 771 s, PySCF CPU analytic 1278 s.
-- **Algorithm-study conclusions (11-12, [RESEARCH.md](experiments/2026-11-12_hessian_algorithm_study/RESEARCH.md),
-  Chinese)**: near term, feed displaced points directly into the final operator,
-  share SCF/gradient data at one geometry, and test displacement concurrency at
-  fixed resources; the follow-on main line is one reference SCF plus batched
-  electronic linear response with shared operators; **few-probe recovery is
-  deprioritized** (median coloring = atom count; priors and sparsity give no
-  order-of-magnitude advantage here).
+```python
+from pyscf import gto
+from gpu4pyscf.dft import rks
+from aqmr.gpu_response import install
 
-## The closed loop (adaptive layer)
+mol = gto.M(atom="O 0 0 0; H 0 0.76 0.59; H 0 -0.76 0.59", basis="def2-tzvpd")
+mf = rks.RKS(mol, xc="wb97m-v").density_fit(auxbasis="def2-universal-jkfit")
+mf.kernel()
 
-Each round: probe → diagnostics (five estimators: truncation T̂, configuration
-difference Ê, energy–gradient consistency, symmetry, slope test) → mid-loop refit +
-holdout-residual-triggered ADD_PROBE + negative-curvature eigenvector follow-up
-(O1NumHess protocol) → the decision table (§7.4). A runspec with `static = true`
-runs a frozen-configuration baseline (the control leg of the F3 paired experiment).
-
-## Layout
-
-```
-src/aqmr/           units, config (PrecisionMode p_ref/p_strict/p_fast), systems
-                    (xyz + fp32hess.geom adapter), synth (synthetic ground truth +
-                    error injection), backends (PySCF/GPU4PySCF/synthetic/replay),
-                    response (y(v;h,p) two-sided/one-sided/four-point, per-call JSONL
-                    log), directions (rigid/breathing/random/cheap-Hessian subspace),
-                    state (electronic-state consistency), diagnostics, recovery
-                    (full-Cartesian/prior least-squares/fp32hess adapter), vib
-                    (mass-weighting, projected frequencies), metrics (per-band
-                    MAD/Max, ZPE, RRHO/qRRHO, cost ledger), controller, runner
-                    (CLI, manifest)
-fp32hess/           engine subtree (src, tests, scripts, docs, experiments)
-tests/              offline tests (pure numpy/scipy; estimator validation + end-to-end loop)
-tests_integration/  integration tests (need pyscf + a compute node; run by the user)
-data/xyz/           optimized-geometry inputs; data/runspecs/ run-spec templates
-scripts/            cross-check printing helpers such as thermo_check.py
-experiments/        dated experiment records (the evidence behind the label route)
+hess = mf.Hessian()
+hess.grid_response = True          # the explicit terms and H1 are replaced only with grid response
+install(hess, nlc_fp32=True)       # returns False and changes nothing if unsupported
+H = hess.kernel()                  # (natm, natm, 3, 3), Hartree/bohr^2
 ```
 
-`aqmr` uses `fp32hess` through a guarded adapter (environment variable
-`FP32HESS_SRC`); from this merged repository point it at the in-repo copy:
-`export FP32HESS_SRC=/path/to/AQMR/fp32hess/src`.
+RTX 5090, ωB97M-V/def2-TZVPD, one run each:
+
+| Molecule | gpu4pyscf 1.8.1 | AQMR, FP64 | AQMR, FP32 VV10 sums | max difference in H |
+|---|---|---|---|---|
+| C₇H₇⁺ (14 atoms) | 52.8 s | 27.9 s | **16.9 s** | 6.9e-12 Eh/bohr² |
+| C₆H₁₃⁺ (19 atoms) | 86.4 s | 39.9 s | **22.3 s** | 7.1e-12 Eh/bohr² |
+
+It is written against gpu4pyscf **1.8.1** internals; other versions are untested. How it works:
+[docs/gpu-hessian.md](docs/gpu-hessian.md).
+
+## Installation
+
+Python ≥ 3.11. Keep the checkout: `FP32_Hessian/` and the example data are used from it.
+
+```bash
+git clone https://github.com/Cedrus810/AQMR.git && cd AQMR
+pip install -e .                 # numpy, scipy
+pip install -e ".[pyscf,test]"   # plus PySCF and pytest
+```
+
+GPU parts need a [gpu4pyscf](https://github.com/pyscf/gpu4pyscf) build for your CUDA version, e.g.
+`pip install gpu4pyscf-cuda12x==1.8.1`. The wheel we used has no kernels for an RTX 2080 Ti.
 
 ## Quick start
 
 ```bash
-# offline suite (pure numpy; any machine; run this first)
-python -m pytest tests/ -q
+python -m pytest tests -q                              # offline tests, seconds, no GPU
 
-# integration suite (compute node)
-python -m pytest tests_integration/ -q
+# parse a batch, write the plan, compute nothing
+python -m aqmr.batch_runner --config data/runspecs/batch_native_example.toml --dry-run
 
-# dry run (login-node safe: zero gradient calls, manifest only)
-python -m aqmr.runner --spec data/runspecs/example_b1_c8.toml --dry-run
+# E, forces and Hessian of the frames in the config (needs a GPU)
+python -m aqmr.batch_runner --config data/runspecs/batch_native_example.toml
+
+# compare stock and AQMR Hessians on your own molecule
+python benchmarks/hessian_gpu.py molecule.xyz --charge 1
 ```
 
-Runs without installation (`tests/conftest.py` puts `src/` on `sys.path`);
-`pip install -e .` also works.
+Input format, options, output files and resuming: [docs/batch-labelling.md](docs/batch-labelling.md).
 
-## Status and discipline
+## Layout
 
-- The adaptive layer's code and tests were fully written by 2026-10-18 (static
-  validation only on the login node); since late October all execution and
-  acceptance happen on the label main line, recorded per item in the HANDOFFs and
-  `experiments/`. Acceptance checklist: [`HANDOVER.md`](HANDOVER.md); historical
-  status: [`STATUS.md`](STATUS.md).
-- No computation or tests on the login node.
-- All thresholds/presets are candidates (design §13 decision points ★D1–★D8);
-  `p_fast` is a placeholder tier.
-- Backend relations (read-only integration): CPU PySCF by default; the
-  `pyscf_wb97mv` / `r2scan_jax` gradient interfaces are wired in after their A0
-  verification.
+```
+src/aqmr/
+  gpu_response.py         faster gpu4pyscf DF Hessian
+  batch_*.py              labelling: identities, store, budget, native/FD solvers, quality, CLI
+  response_study.py       shared CPSCF response versus native Hessian and finite differences
+  runner.py, controller.py, diagnostics.py, recovery.py, ...   adaptive finite differences
+FP32_Hessian/             fp32hess: structured Hessian recovery and vibrational solvers
+benchmarks/               GPU Hessian benchmark
+data/                     example frames, geometries and run specifications
+docs/                     design, usage, results
+tests/                    offline tests;  tests_integration/ needs PySCF
+```
+
+Optional companions, not needed for the parts above:
+[pyscf-wb97mv-fast](https://github.com/Cedrus810/pyscf-wb97mv-fast) (finite-difference labels) and
+`r2scan_jax` (energies only, not public yet).
+
+## Limits
+
+- The GPU Hessian covers closed-shell hybrids on one GPU. Everything else falls back to gpu4pyscf.
+- Timings are single runs on one machine.
+- Density-fitted labels are **not** interchangeable with ORCA NumFreq labels: on 33 small molecules
+  the median of the mean absolute frequency deviations is 1.3 cm⁻¹, the worst single mode 36 cm⁻¹.
+- UKS paths exist but are not validated.
+- Thresholds and presets of the adaptive layer are uncalibrated defaults.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md). What was tried and when, including what failed:
+[DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE), except `src/aqmr/gpu_response.py`, which is derived from GPU4PySCF and
+stays under the Apache License 2.0. Bundled third-party code is listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

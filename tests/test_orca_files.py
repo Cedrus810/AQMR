@@ -1,7 +1,7 @@
 """Offline tests for aqmr.orca (file IO, input template, failure paths).
 
 Pure numpy/text; no ORCA, no PySCF, no network.  The parsing conventions
-mirror CC-MACE qmio.py (validated there against disp_geoms at 7e-9 A).
+follow the units documented in aqmr.orca.
 """
 
 import numpy as np

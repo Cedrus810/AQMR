@@ -1,14 +1,8 @@
-"""ORCA file IO for the fp32hess charged-label route (2026-11-11).
+"""ORCA file IO: .engrad and .hess readers, EnGrad inputs.
 
-Readers mirror the conventions validated in CC-MACE
-(`experiments/2026-11-09_charged_generalization/qmio.py`, whose geometry
-check against disp_geoms passed at 7e-9 A): .engrad = Eh / Eh/bohr,
-.hess $hessian = Eh/bohr^2 with $atoms coordinates in bohr.  This module
-keeps AQMR's internal units (Eh, Eh/bohr, Eh/bohr^2, Angstrom coordinates);
+.engrad = Eh and Eh/bohr; .hess $hessian = Eh/bohr^2 with $atoms coordinates
+in bohr.  This module keeps AQMR's internal units (Eh, Eh/bohr, Eh/bohr^2, Angstrom coordinates);
 unit conversion to eV happens only at export/report time.
-
-Constants are the bridge-plan contract values (a, b in §4), identical to
-qmio's EH / BOHR.
 """
 
 from __future__ import annotations
@@ -51,11 +45,14 @@ def read_engrad(path: str | Path) -> EngradRecord:
         raise ValueError(f"{path}: expected {3 * n} gradient values, got {g.size}")
     coords = None
     rest = lines[2 + 3 * n:]
-    if len(rest) >= 3 * n:
-        try:
+    try:
+        if len(rest) >= n and all(len(l.split()) == 4 for l in rest[:n]):
+            # Real ORCA layout: one "Z x y z" row per atom, bohr.
+            coords = np.array([[float(x) for x in l.split()[1:]] for l in rest[:n]]) * BOHR
+        elif len(rest) >= 3 * n:
             coords = np.array([float(x) for x in rest[:3 * n]]).reshape(n, 3) * BOHR
-        except ValueError:
-            coords = None
+    except ValueError:
+        coords = None
     return EngradRecord(energy_eh=energy, gradient=g, coords_ang=coords)
 
 
