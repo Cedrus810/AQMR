@@ -2,25 +2,44 @@
 
 # AQMR — Adaptive Quantum Molecular Response
 
-Molecular Hessians and harmonic frequencies from quantum chemistry: a faster GPU path for
-gpu4pyscf's analytic Hessian, a resumable pipeline that turns geometries into E/F/H labels, and a
-research layer that chooses finite-difference directions, steps and settings adaptively.
+**Hessian (E/F/H) labelling for Machine Learning Potentials (MLPs).**
 
-**Status: research code, alpha (0.1.0).** The GPU Hessian is checked against stock gpu4pyscf. The
-labelling pipeline has produced small batches. The adaptive layer runs, but does not beat a
-plain finite-difference Hessian yet. See [What works](#what-works).
+Training and evaluating second-order MLPs (Hessian-supervised potentials, vibrational spectra,
+charged/flexible molecules, transition states) requires accurate, reproducible **Energy / Force /
+Hessian (E/F/H)** datasets at scale. AQMR provides the quantum-chemistry tooling to produce those
+labels faster and verify their vibrational spectra:
 
-## What works
+- **Core AQMR (`src/aqmr/`)**: a faster GPU analytic DF-Hessian path for `gpu4pyscf`, a resumable
+  batch E/F/H labelling pipeline with content-addressed storage and quality checks, and an adaptive
+  finite-difference research layer.
+- **`FP32_Hessian/` (`fp32hess`)**: structured Hessian recovery (local + low-rank, HODLR) and
+  FP32/JAX vibrational spectrum solvers.
 
-| Part | State | Evidence |
+**Status: research code, alpha (0.1.0).** The GPU Hessian is verified against stock `gpu4pyscf`.
+The batch labelling pipeline has completed small-scale panels. The adaptive finite-difference layer
+runs end-to-end, but does not beat a plain finite-difference Hessian yet. See
+[Performance & Status](#performance--status).
+
+## Performance & Status
+
+| Component | Performance & Accuracy | Evidence |
 |---|---|---|
-| Faster DF Hessian for gpu4pyscf (`aqmr.gpu_response`) | 3.1× and 3.9× on 14- and 19-atom cations, same Hessian to 1e-11 Eh/bohr² | [results §1](docs/results.md#1-gpu-hessian) |
-| Batch E/F/H labelling, native analytic path (`aqmr.batch_runner`) | 33-molecule panel completed, 33/33 | [results §2](docs/results.md#2-native-df-hessian-against-finite-differences-and-orca) |
-| Batch labelling: several GPUs, warm start, `--shard` | written, checked with stubs only | [ROADMAP](ROADMAP.md) |
-| Batch labelling by finite differences (ωB97M-V/COSX) | works; 1.6× slower than ORCA NumFreq on the one molecule compared | [results §4](docs/results.md#4-finite-difference-labels) |
-| Shared CPSCF response for many directions (`aqmr.response_study`) | correct, 4% slower than the native Hessian on octane; kept for research | [results §3](docs/results.md#3-shared-cpscf-response) |
-| Adaptive finite differences (`aqmr.runner`) | runs end to end; on octane it used more gradients than the reference | [results §5](docs/results.md#5-adaptive-finite-differences) |
-| Structured Hessian recovery and spectra (`FP32_Hessian/`) | tested on model Hessians and one real alkane | [FP32_Hessian](FP32_Hessian/README.md) |
+| GPU analytic DF Hessian (`aqmr.gpu_response`) | **3.1×–3.9× faster** than stock `gpu4pyscf 1.8.1` on 14- and 19-atom cations (RTX 5090, ωB97M-V/def2-TZVPD); max Hessian diff **< 7.1e-12 Eh/bohr²** | [results §1](docs/results.md#1-gpu-hessian) |
+| Batch E/F/H labelling, analytic path (`aqmr.batch_runner`) | **33/33** molecules completed on the validation panel; agrees with finite differences to **1.1e-5 Eh/bohr²** with grid response enabled | [results §2](docs/results.md#2-native-df-hessian-against-finite-differences-and-orca) |
+| Multi-GPU, warm start, `--shard` batching | Implemented, verified with stubs only | [ROADMAP](ROADMAP.md) |
+| Batch labelling by finite differences (ωB97M-V/COSX) | Powered by [pyscf-wb97mv-fast](https://github.com/Cedrus810/pyscf-wb97mv-fast); 3.1× faster than naive PySCF FD, 1.6× slower than ORCA NumFreq on the one molecule compared | [results §4](docs/results.md#4-finite-difference-labels) |
+| Shared CPSCF response (`aqmr.response_study`) | Numerically exact, 4% slower than native Hessian on octane; kept for research | [results §3](docs/results.md#3-shared-cpscf-response) |
+| Adaptive finite differences (`aqmr.runner`) | Runs end-to-end; currently uses more gradients than reference FD on octane | [results §5](docs/results.md#5-adaptive-finite-differences) |
+| Structured Hessian recovery & spectra (`FP32_Hessian/`) | FP32 LOBPCG adds **< 0.01 cm⁻¹** error on 26- and 50-atom alkanes; tested on model Hessians and real octane | [FP32_Hessian](FP32_Hessian/README.md) |
+
+## Related Project: `pyscf-wb97mv-fast`
+
+Part of AQMR's finite-difference labelling workflow builds on our companion project
+**[pyscf-wb97mv-fast](https://github.com/Cedrus810/pyscf-wb97mv-fast)** — a high-throughput
+ωB97M-V / COSX energy and analytic gradient engine for PySCF. In AQMR, it serves as the optional
+fast gradient backend for finite-difference Hessian generation (`batch_fd` / `wb97mv` label routes),
+while the GPU analytic DF-Hessian path (`aqmr.gpu_response`) runs directly on `gpu4pyscf` without
+requiring it.
 
 ## Faster analytic Hessian for gpu4pyscf
 

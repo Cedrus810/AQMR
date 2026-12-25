@@ -2,23 +2,30 @@
 
 # AQMR — 自适应量子化学分子响应
 
-用量子化学算分子的 Hessian 和谐振频率。包含三部分：给 gpu4pyscf 解析 Hessian 提速的 GPU 实现；把一批几何
-算成 E/F/H 标签、可断点续跑的管线；以及自动选择差分方向、步长和计算设置的研究代码。
+**面向机器学习势（MLP）的分子 Hessian（E/F/H）打标工具链。**
 
-**状态：研究代码，alpha（0.1.0）。** GPU Hessian 已和原版 gpu4pyscf 对拍。打标管线跑过小批量。自适应层能跑通，
-但还没有胜过普通的有限差分 Hessian。
+训练和评测带二阶导数监督的机器学习势（Hessian-informed MLP、振动谱预测、带电/柔性体系及过渡态建模）需要大规模、可复现的**能量 / 力 / Hessian（E/F/H）**量子化学标签。AQMR 围绕这一目标由两大块组成：
 
-## 现状
+- **核心 AQMR（`src/aqmr/`）**：面向 `gpu4pyscf` 的解析 DF Hessian GPU 加速路径、支持断点续跑与质检的批量 E/F/H 打标管线，以及自适应有限差分研究层。
+- **`FP32_Hessian/`（`fp32hess`）**：结构化 Hessian 恢复（局部+低秩、HODLR）与 FP32/JAX 振动谱求解器。
 
-| 部分 | 状态 | 依据 |
+**状态：研究代码，alpha（0.1.0）。** GPU 解析 Hessian 已与原版 `gpu4pyscf` 对拍通过；批量打标管线已跑通小规模验证面板；自适应层可端到端运行，但尚未胜过普通有限差分。详见[性能与现状](#性能与现状)。
+
+## 性能与现状
+
+| 模块 | 性能与精度表现 | 依据 |
 |---|---|---|
-| gpu4pyscf DF Hessian 提速（`aqmr.gpu_response`） | 14、19 原子阳离子上快 3.1、3.9 倍，Hessian 相差不到 1e-11 Eh/bohr² | [结果 §1](docs/results.md#1-gpu-hessian) |
-| 批量 E/F/H 打标，解析路径（`aqmr.batch_runner`） | 33 个分子全部完成 | [结果 §2](docs/results.md#2-native-df-hessian-against-finite-differences-and-orca) |
-| 批量打标的多卡、热启动、`--shard` | 已写，只用桩模块核对过 | [ROADMAP](ROADMAP.md) |
-| 有限差分批量打标（ωB97M-V/COSX） | 可用；唯一对比过的分子上比 ORCA NumFreq 慢 1.6 倍 | [结果 §4](docs/results.md#4-finite-difference-labels) |
-| 多方向共享 CPSCF 响应（`aqmr.response_study`） | 结果正确，辛烷上比原生 Hessian 慢 4%，留作研究 | [结果 §3](docs/results.md#3-shared-cpscf-response) |
-| 自适应有限差分（`aqmr.runner`） | 能端到端跑通；辛烷上用的梯度比参考还多 | [结果 §5](docs/results.md#5-adaptive-finite-differences) |
-| 结构化 Hessian 恢复与求谱（`FP32_Hessian/`） | 在模型 Hessian 和一个真实烷烃上测过 | [FP32_Hessian](FP32_Hessian/README.md) |
+| gpu4pyscf DF Hessian 提速（`aqmr.gpu_response`） | RTX 5090（ωB97M-V/def2-TZVPD）上，14/19 原子阳离子分别提速 **3.1× / 3.9×**，与原版 `gpu4pyscf 1.8.1` 最大差 **< 7.1e-12 Eh/bohr²** | [结果 §1](docs/results.md#1-gpu-hessian) |
+| 批量 E/F/H 打标，解析路径（`aqmr.batch_runner`） | 验证面板 **33/33** 全部完成；开启格点响应后与有限差分一致到 **1.1e-5 Eh/bohr²** | [结果 §2](docs/results.md#2-native-df-hessian-against-finite-differences-and-orca) |
+| 批量打标的多卡、热启动、`--shard` | 已实现，目前仅通过桩模块验证 | [ROADMAP](ROADMAP.md) |
+| 有限差分批量打标（ωB97M-V/COSX） | 接入 [pyscf-wb97mv-fast](https://github.com/Cedrus810/pyscf-wb97mv-fast)；较朴素 PySCF 有限差分快 3.1×，单分子对比 ORCA NumFreq 慢 1.6× | [结果 §4](docs/results.md#4-finite-difference-labels) |
+| 多方向共享 CPSCF 响应（`aqmr.response_study`） | 数值正确，辛烷上比原生 Hessian 慢 4%，留作研究 | [结果 §3](docs/results.md#3-shared-cpscf-response) |
+| 自适应有限差分（`aqmr.runner`） | 可端到端跑通；目前辛烷上梯度调用数高于参考有限差分 | [结果 §5](docs/results.md#5-adaptive-finite-differences) |
+| 结构化 Hessian 恢复与求谱（`FP32_Hessian/`） | 26/50 原子烷烃上 FP32 LOBPCG 求解误差 **< 0.01 cm⁻¹**；已在模型 Hessian 与真实辛烷上验证 | [FP32_Hessian](FP32_Hessian/README.md) |
+
+## 配套项目：`pyscf-wb97mv-fast`
+
+本项目的有限差分打标路线中，有一部分能力来自配套项目 **[pyscf-wb97mv-fast](https://github.com/Cedrus810/pyscf-wb97mv-fast)**——这是一个面向 PySCF 的 ωB97M-V / COSX 高速能量与解析梯度计算引擎。在 AQMR 中，它作为可选的高速梯度后端用于有限差分 Hessian 打标（`batch_fd` / `wb97mv` 路线）；而基于 `gpu4pyscf` 的 GPU 解析 DF Hessian 路径（`aqmr.gpu_response`）可独立运行，不依赖该项目。
 
 ## gpu4pyscf 解析 Hessian 提速
 
