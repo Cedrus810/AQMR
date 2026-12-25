@@ -34,7 +34,7 @@ Gradient cost (1 thread/worker, 24 workers): ~120-130 s grid 3, ~171 s grid 5.
    half of it (L0: nearly all); double-sided 0.42 vs L0 0.32. h=0.001 at L1 is limited by 1a) and the larger
    gradient scatter; it was run with the default conv_tol_grad — tightening it is untested.
 
-3) 2026-10-25, PBS yayoi14 (48 cores, job 18978, 14:53–15:25), log alkC8L1_ct12_yayoi14.log
+3) 2026-10-25, PBS <login-node> (48 cores, job 18978, 14:53–15:25), log alkC8L1_ct12_yayoi14.log
    Same O1NumHess set with SCF conv_tol 1e-12 (conv_tol_grad left at PySCF default sqrt(conv_tol) = 1e-6).
    303 new gradients, 150 s/gradient (1 thread, 47 workers). ct1e-10 rows recomputed from cache (2 new gradients),
    numbers identical to 1). vs fd2 = vs fd2_real of conv_tol 1e-12 (asym 1.7e-4, was 3.1e-4 at 1e-10).

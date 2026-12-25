@@ -7,8 +7,8 @@
 ## 0. 前置
 
 ```bash
-cd /home/ruigengji/AQMR
-PY=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+cd <repo>
+PY=<home>/miniforge3/envs/pyscf-env/bin/python
 ```
 
 无需安装(tests 的 conftest 自动挂 `src/`)。**runner 不经 conftest:不装包时必须 `export PYTHONPATH=src`**(2026-10-19 更正;pyscf-env 生产属性未确认,不往里 pip install)。
@@ -164,10 +164,10 @@ RRHO 与 qRRHO 两列并排输出;拿外部程序(ORCA/gx/xtb)同设置数字对
 ### 2026-10-28 FP32_Hessian 并入本仓(用户:"是的我们要 合并俩本地项目到一个整库")
 
 - 移动前在 180/181/183/5090 上核对过:没有进程的命令行或工作目录用到 FP32_Hessian。
-- `mv /home/ruigengji/FP32_Hessian → AQMR/FP32_Hessian`(同一个 NFS,只改名,不拷数据);`/home/ruigengji/FP32_Hessian` 留了软链接指向新位置。
+- `mv <home>/FP32_Hessian → AQMR/FP32_Hessian`(同一个 NFS,只改名,不拷数据);`<home>/FP32_Hessian` 留了软链接指向新位置。
 - `src/aqmr/systems.py` `load_fp32hess`:`FP32HESS_SRC` 默认值从写死的绝对路径改成仓内 `FP32_Hessian/src`(相对包位置算出)。
 - 冒烟:不设 env 时导入成功,解析到 `AQMR/FP32_Hessian/src`;走旧路径(软链接)导入成功;`example_b1_c8.toml --dry-run` 通过,输出在 `experiments/2026-10-28_repo_merge_smoke/`。
-- 撤回:`rm /home/ruigengji/FP32_Hessian`(只删软链接),再 `mv AQMR/FP32_Hessian /home/ruigengji/`,`systems.py` 改回原来的默认值。
+- 撤回:`rm <home>/FP32_Hessian`(只删软链接),再 `mv AQMR/FP32_Hessian <home>/`,`systems.py` 改回原来的默认值。
 - git 还没接远端:原来的 /tmp 组装仓已经没了,远端 URL 和布局我都不知道。命令草稿在 `.commit_drafts/`,由用户执行。
 
 ### 2026-12-16 批量 Hessian 打标 P0–P2

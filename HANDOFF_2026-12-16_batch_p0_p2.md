@@ -59,7 +59,7 @@
 ## 3. 运行
 
 ```bash
-cd /home/ruigengji/AQMR
+cd <repo>
 export PYTHONPATH=src
 
 # 干跑：零 QM、零 GPU

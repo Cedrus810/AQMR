@@ -3,14 +3,14 @@
  "n_errors": 0,
  "errors": [],
  "args": {
-  "index": "/home/ruigengji/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json",
+  "index": "<home>/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json",
   "limit": null,
   "r_c": "4,6,8,100",
   "sigmas": "0,1e-8,1e-7,1e-6",
   "h": 0.005,
   "n_holdout": 5,
   "seed": 0,
-  "out": "/home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/recovery_gold"
+  "out": "<repo>/experiments/2026-11-11_fp32hess_charged_f0/recovery_gold"
  },
  "H_absmean_eV_A2_median": 4.0717465543597084,
  "by_rc": {

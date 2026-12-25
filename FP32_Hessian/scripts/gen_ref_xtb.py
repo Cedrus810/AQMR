@@ -10,7 +10,7 @@ import numpy as np
 from pyscf import gto
 from fp32hess import geom
 
-XTB = "/home/kasuga/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2/otool_xtb"
+XTB = "<home>/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2/otool_xtb"
 ACC = 1e-4  # both --acc and $hess sccacc; default sccacc=0.3 gives ~2e-4 relative noise (DESIGN 1.2b)
 T0 = time.time()
 

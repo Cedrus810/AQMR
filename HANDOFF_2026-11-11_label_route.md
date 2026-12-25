@@ -76,7 +76,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - 回填设计稿:§5(colors)、§4.6(σ 曲线)、§10(octane 行)、P0 门状态 — 等 §3.2/3.4/3.5
 - `out/` 路径写回 CC-MACE HANDOFF §3A — 等 §3.4(那边明确等着)
 - **F1 面板批跑器**(40–80 构型批量恢复 + 复用 CC-MACE `hip_aligned_metrics` 出对照表)— 等 M1 冒烟 verdict
-- `run_m1 --h-base npz` 接口 + H_base 生成脚本(fulda,EFH v2 torch)— 等你授权 checkpoint
+- `run_m1 --h-base npz` 接口 + H_base 生成脚本(<gpu-host>,EFH v2 torch)— 等你授权 checkpoint
 - octane B1 max_rounds 复盘所需的对拍数据已在 §3.2 产物里
 
 ### 4.2 等决策/等数据的代码(不预写)
@@ -120,7 +120,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - σ=0 时 LSQR 在真实 Hessian 上的条件数表现【--limit 10 先探】
 - 全量 validate 时长、colors 真实分布【估计 5–10】
 - PySCF wb97m_v 梯度的 VV10/NLC 是否默认含【M1 --smoke 第一问】
-- gpu4pyscf 在 5090(fulda)的 kernel 可用性【2080 Ti 1.8.1 无 kernel 前科在案】
+- gpu4pyscf 在 5090(<gpu-host>)的 kernel 可用性【2080 Ti 1.8.1 无 kernel 前科在案】
 
 ## 8. 2026-11-11 Claude 验证结果（接手后实测，181 本机，纯 numpy，零 QM）
 
@@ -181,7 +181,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - 实测结论：在 8 原子带电体系上，O1NumHess 唯一的节省来自单侧差分，而真实梯度下单侧误差 max 30 cm⁻¹；全双侧精度可以但梯度数 0.88× NumFreq，且单独 EnGrad 的单价约是 NumFreq 内部梯度（118 s / 42 ≈ 2.8 s）的 5 倍——**用单独 ORCA 梯度做方向差分，在小分子上比 NumFreq 慢，不是加速**。
 
 #### 未确认（Claude 推断）
-- 小分子上要加速，得降低单个梯度/二阶导的单价（例如 GPU 上的 PySCF 梯度或解析 Hessian），而不是减少方向数；gpu4pyscf 在 fulda 5090 上能否跑 ωB97M-V、多快，都没测过；PySCF 与 ORCA 是不同协议，须配对验收。
+- 小分子上要加速，得降低单个梯度/二阶导的单价（例如 GPU 上的 PySCF 梯度或解析 Hessian），而不是减少方向数；gpu4pyscf 在 <gpu-host> 5090 上能否跑 ωB97M-V、多快，都没测过；PySCF 与 ORCA 是不同协议，须配对验收。
 - real_ds 比 lin 多出的 MAD 0.7 cm⁻¹ 来自哪里（真实梯度噪声 vs gold NumFreq 自身噪声）未区分。
 
 ### 8.3 同赛道：ORCA EnGrad vs pyscf_wb97mv（2026-11-11 Claude，183）
@@ -200,18 +200,18 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - g0 有 1.07e-4 Eh/bohr 的系统差（PySCF 与 ORCA 不是同一协议；具体来源未查，候选：XC/COSX 网格、基组定义、关掉的 SGX 格点响应）。在差分里抵消，但 E/F 标签不能与 gold 混池。
 - PySCF 有 `df_jk` 病态警告（rcond ~1e-23，def2-TZVPD 的弥散函数），影响未查。
 
-### 8.4 pyscf_wb97mv 在 fulda 5090 上（2026-11-11 Claude；用户："直接 5090上 fulda上试试啊"）
+### 8.4 pyscf_wb97mv 在 <gpu-host> 5090 上（2026-11-11 Claude；用户："直接 5090上 fulda上试试啊"）
 
-同一脚本 `--engines fast`，fulda（24 核 + RTX 5090，跑前负载 0、GPU 空），产物 `race/oxocarb_cat_opt_03_fulda/`。fulda 没有量化 ORCA，所以这是单边，和 183 的 ORCA 不是同一赛道。
+同一脚本 `--engines fast`，<gpu-host>（24 核 + RTX 5090，跑前负载 0、GPU 空），产物 `race/oxocarb_cat_opt_03_fulda/`。<gpu-host> 没有量化 ORCA，所以这是单边，和 183 的 ORCA 不是同一赛道。
 
 - 首个梯度 321 s（新架构 sm_120 第一次 CuPy 编译，一次性）；之后 **8.8 / 8.7 s/梯度**（SCF 5.8 s，15 轮；梯度 1.55 s）。
 - 精度与 183 那次一致：g0 − gold 1.07e-4 Eh/bohr，Hv 相对误差 2.28e-3；能量与 183 差 ~1e-9 Ha。
 - 对比（不同机器，仅供量级）：ORCA 单独 EnGrad 21.3 s（183，40 rank）/ 13 s（gold，32 rank）；gold NumFreq 整个 118 s ≈ 2.8 s/内部梯度。按 8.7 s/梯度，全双侧 FD（6N−6=42 个）约 6 min，仍比该帧 NumFreq 慢约 3 倍。
 - 进程收尾：结果写完后 python 卡在退出（D 状态，占 3.2 GB 显存），已按 PID 516092 结束，GPU 已释放。
 
-### 8.5 热启动冒烟（2026-11-11 Claude，fulda 5090；用户："可以"）
+### 8.5 热启动冒烟（2026-11-11 Claude，<gpu-host> 5090；用户："可以"）
 
-`race_orca_vs_wb97mvfast.py --engines fast,fast_warm --ndir 3`（新增 `--ndir`、`fast_warm`：位移几何的 SCF 以 x0 收敛密度为初猜；结尾 `os._exit` 防 GPU 退出卡死），产物 `race/oxocarb_cat_opt_03_fulda_warm/`。跑前 fulda 负载 0、GPU 无进程；跑完进程正常退出、GPU 已释放。
+`race_orca_vs_wb97mvfast.py --engines fast,fast_warm --ndir 3`（新增 `--ndir`、`fast_warm`：位移几何的 SCF 以 x0 收敛密度为初猜；结尾 `os._exit` 防 GPU 退出卡死），产物 `race/oxocarb_cat_opt_03_fulda_warm/`。跑前 <gpu-host> 负载 0、GPU 无进程；跑完进程正常退出、GPU 已释放。
 
 | | SCF 轮数 | 每个位移梯度 | Hv 相对误差 vs gold（3 个方向） |
 |---|---|---|---|
@@ -222,7 +222,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - 热启动只省约 10%：轮数 15→11，但 SCF 时间只降 ~0.6 s；每个梯度还有约 1.3 s 花在 SCF 与梯度之外（`observables` 里重建 mf / SGX 网格 / get_veff）——这是读日志的推算，没做 profile。
 - 按 8.0 s/梯度，全双侧 FD（42 个）≈ 5.6 min，仍比该帧 NumFreq（118 s）慢约 3 倍。
 
-### 8.6 profile：一个 pyscf_wb97mv 梯度的时间去向（2026-11-11 Claude，fulda；用户："可以"）
+### 8.6 profile：一个 pyscf_wb97mv 梯度的时间去向（2026-11-11 Claude，<gpu-host>；用户："可以"）
 
 `experiments/2026-11-11_fp32hess_charged_f0/profile_fast_grad.py`，产物 `profile_fulda/profile_{cold,warm}.txt`（cProfile，带 profiler 开销：冷 9.9 s / 热 9.5 s，不带时约 8–9 s）。热启动那次的拆分：
 
@@ -241,7 +241,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 
 - 改动在 pyscf_wb97mv（`gpu/install.py`、`xc.py`、`vv10.py`），开关 `install_gpu(cache_ao=False)`，默认关闭、默认路径不变；与其 spec §7（AO 流式不存）不同，所以只对小分子打开。记录见 `pyscf_wb97mv/STATUS.md` 末节；补丁脚本与原文件备份 `experiments/2026-11-11_fp32hess_charged_f0/wb97mv_aocache/`。
 - 183 回归（默认路径）79 passed / 14 skipped / 0 failed。
-- fulda 实跑（`race/oxocarb_cat_opt_03_fulda_aocache/`，同一帧、3 个方向）：
+- <gpu-host> 实跑（`race/oxocarb_cat_opt_03_fulda_aocache/`，同一帧、3 个方向）：
 
 | 配置 | SCF | 每个位移梯度 | Hv 相对误差 vs gold |
 |---|---|---|---|
@@ -267,7 +267,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 #### 未确认（Claude 推断）
 - 先验必须随几何变化才可能有用，例如 ML 模型 Hessian（EFH v2 在训练邻域 H MAE 0.015 eV/Å²，约为 |H| 的 0.4%；但在新分子上 0.1–0.9 eV/Å²，见 CC-MACE 11-11 交接 §2）。是否能把方向数压到 m ≪ 3N 未测。
 
-### 8.9 求快：并行 FD vs 解析 Hessian（2026-11-11 Claude，fulda 5090；用户："我们就要 解决 快速做hessian 的 任务 现在它不快"）
+### 8.9 求快：并行 FD vs 解析 Hessian（2026-11-11 Claude，<gpu-host> 5090；用户："我们就要 解决 快速做hessian 的 任务 现在它不快"）
 
 同一帧 CH₃OCH₂⁺（8 原子，def2-TZVPD，nao 159）；对照 = 该帧 gold NumFreq（ORCA，32 rank，118 s，另一台机器——跨机器，只看量级）。
 
@@ -283,7 +283,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - 协议身份：解析路线是 gpu4pyscf 的 ωB97M-V，不走 COSX；DF 版和非 DF 版能量差 9e-5 Ha；与 ORCA RIJCOSX gold 不是同一协议，E/F 不混池。网格：XC level 3，**VV10（nlcgrids）level 1 是我脚本里的设定**，未与其他设定比较。
 - 实测结论：在这一帧上，gpu4pyscf DF 解析 Hessian 比并行 FD 快约 8 倍，比 gold NumFreq 的 118 s 快约 7 倍，频率误差与 ORCA 自己的双侧 FD 对 gold（0.91 / 3.73）同级。只测了 1 帧。
 
-### 8.10 解析 Hessian 面板：33 个体系各 1 帧（2026-11-11 Claude，fulda 5090；用户："可以。。。"）
+### 8.10 解析 Hessian 面板：33 个体系各 1 帧（2026-11-11 Claude，<gpu-host> 5090；用户："可以。。。"）
 
 `analytic_batch.py`（每体系取 1 个闭壳层位移构型，优先无 flag、wave1；每帧一个子进程；可续跑）→ `analytic/panel_df/`（每帧 `run.log`、`H_gpu4pyscf.npy`、`result_gpu4pyscf_df.json`；`summary.json`；`summary_vs_numfreq.json` 加上了每帧 gold NumFreq 的 ORCA 墙钟）。设置：gpu4pyscf 1.8.1 RKS ωB97M-V/def2-TZVPD，DF def2-universal-jkfit，XC grids 3，nlcgrids 1，conv_tol 1e-10。33/33 成功，全程约 13 min。
 
@@ -291,7 +291,7 @@ fp32hess 带电标签路线:设计稿 + 全部 F0/M1/P0 代码 + 两份专项 ha
 - 精度（投影频率 vs gold）：MAD 中位数 1.74 cm⁻¹（0.80–3.51，acetaldehyde 例外 7.17），max 中位数 7.4 cm⁻¹；负模数一致 32/33。偏差较大的：阴离子（methyl⁻ 3.35/13.4、enolate⁻ 3.51/22.9、cyanomethyl⁻ 3.02/8.9）、allyl⁺ 3.07/28.0、acetaldehyde（around_saddle 帧）7.17/89.3 且负模数不一致。
 - 误差来源未区分：协议差（PySCF DF + Becke 网格 vs ORCA RIJCOSX + DEFGRID2）、nlcgrids 1、DF 辅助基对弥散函数是否够、gold NumFreq 自身噪声，都可能；没有做区分性检验。参考自身噪声只在 1 帧上有数（ORCA 真实双侧 FD vs gold：0.91 / 3.73 cm⁻¹）。
 
-### 8.11 误差来源区分（2026-11-11 Claude，fulda；用户："可以。。。"）
+### 8.11 误差来源区分（2026-11-11 Claude，<gpu-host>；用户："可以。。。"）
 
 `analytic_discrim.sh` → `analytic/discrim/{nlc3,grids4,nodf}/<frame>/`，日志 `analytic/discrim.log`。面板最差 5 帧 + 对照 methylamine，每次只改一项（基线：DF、XC grids 3、nlcgrids 1）。频率 vs gold，MAD / max cm⁻¹：
 

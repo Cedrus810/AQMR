@@ -34,7 +34,7 @@ CC-MACE 训练时对模型求 HVP、再对参数反传的成本不因外部参�
 | `src/aqmr/recovery.py`、`systems.py` | AQMR 已通过适配器调用仓内 fp32hess，无需复制另一套恢复实现。 |
 | CC-MACE `experiments/2026-10-29_label_audit/` | 已有 `audit_pyscf.py`、`write_relabel.py`、`relabel_data.py`，应将复算入口纳入供应端合同，避免另起一条互不兼容的复算流程。 |
 | 同目录 `relabel/horm_pyscf_relabel.jsonl` | 本次核对为 **171 行**；README 记录为 171 帧。已存在 E/F/H、几何、split/idx、方法描述及 SCF/稳定性信息，但还需逐条检查身份、设置与来源完整性。 |
-| CC-MACE `cc_mace/data/horm.py`、`dataset.py` | 接收未质量加权的 Cartesian H，内部单位 eV/Å；canonical NPZ 可按固定原子顺序分文件；现有通用 loader 不保留完整的帧级来源元数据。 |
+| CC-MACE `cc_mace<data>/<user>`、`dataset.py` | 接收未质量加权的 Cartesian H，内部单位 eV/Å；canonical NPZ 可按固定原子顺序分文件；现有通用 loader 不保留完整的帧级来源元数据。 |
 
 上述均为本地代码/保存产物核对；不代表远程 worker 当前运行状态。CC-MACE 原始源码和数据本次未修改。
 

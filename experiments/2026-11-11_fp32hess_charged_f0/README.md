@@ -25,8 +25,8 @@
 ## 运行(计算节点;先报计划,用户执行)
 
 ```bash
-cd /home/ruigengji/AQMR
-PY=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+cd <repo>
+PY=<home>/miniforge3/envs/pyscf-env/bin/python
 
 # 0) 清点(任意节点安全,纯读 manifest)
 PYTHONPATH=src $PY experiments/2026-11-11_fp32hess_charged_f0/run_m1.py --list
@@ -44,8 +44,8 @@ PYTHONPATH=src $PY experiments/2026-11-11_fp32hess_charged_f0/run_m1.py \
 #    看什么:① holdout 残差;② rec vs gold 的 MAD/max 与 λ₁/负模态;③ 转动恒等式
 #    ||H(ΩR)−Ωg||(gold 值 = 恒等式自身地板,rec 超它太多 = 恢复或差分有问题)
 
-# 3) ORCA 轨冒烟(181:ORCA_CMD=/home/ruigengji/ORCA611/orca;PBS:module load orca/6.1.1)
-ORCA_CMD=/home/ruigengji/ORCA611/orca CCM_ORCA_NPROCS=36 \
+# 3) ORCA 轨冒烟(181:ORCA_CMD=<home>/ORCA611/orca;PBS:module load orca/6.1.1)
+ORCA_CMD=<home>/ORCA611/orca CCM_ORCA_NPROCS=36 \
 PYTHONPATH=src $PY experiments/2026-11-11_fp32hess_charged_f0/run_m1.py \
     --id acetaldehyde_opt_01 --backend orca --smoke
 #    自检:ORCA 探针应与 gold 精确一致(同协议同程序),除 FD 截断外应 ≈ 0

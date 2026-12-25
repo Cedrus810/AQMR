@@ -1,4 +1,4 @@
-"""Where do the ~8 s of one pyscf_wb97mv gradient go?  (fulda 5090, frame of the race)
+"""Where do the ~8 s of one pyscf_wb97mv gradient go?  (<gpu-host> 5090, frame of the race)
 
 x0 once (warm-up, not profiled), then cProfile around one displaced gradient, cold and warm start
 (race_orca_vs_wb97mvfast.fast_grad, unchanged).  Writes <out>/profile_{cold,warm}.txt (top by cumulative

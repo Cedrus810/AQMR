@@ -40,7 +40,7 @@ ORCA 主输出第 1205 行起明确写着 `40-process run`、`Translation invari
 - `../2026-11-11_label_wb97mv/compare_183/orca_numfreq/w1_config__oxocarb_cat_opt_03.out`
 - `../2026-11-11_fp32hess_charged_f0/race/oxocarb_cat_opt_03/race.json`
 
-### 2.2 fulda 缓存开启后的真实成本及收益上限
+### 2.2 <gpu-host> 缓存开启后的真实成本及收益上限
 
 从 `race/oxocarb_cat_opt_03_fulda_aocache/race.json` 中六个位移调用重新求均值：
 

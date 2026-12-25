@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 from aqmr.orca import BOHR, EH_BOHR2_TO_EV_A2, read_hess
 from aqmr.systems import load_fp32hess
 
-INDEX = "/home/ruigengji/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
+INDEX = "<home>/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
 USES = {"train", "dev", "train_candidate", "test_only"}
 
 

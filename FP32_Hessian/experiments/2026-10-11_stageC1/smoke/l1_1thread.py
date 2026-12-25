@@ -1,5 +1,5 @@
 import sys, time
-sys.path.insert(0, "/home/ruigengji/FP32_Hessian/scripts"); sys.path.insert(0, "/home/ruigengji/FP32_Hessian/src")
+sys.path.insert(0, "<home>/FP32_Hessian/scripts"); sys.path.insert(0, "<home>/FP32_Hessian/src")
 from pyscf import lib, gto
 from fp32hess import geom
 import c1_real as c

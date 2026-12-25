@@ -2,8 +2,8 @@
  "n_frames": 10,
  "n_errors": 0,
  "args": {
-  "jsonl": "/home/ruigengji/CC-MACE/experiments/2026-10-29_label_audit/relabel/horm_pyscf_relabel.jsonl",
-  "tail_dir": "/home/ruigengji/CC-MACE/experiments/2026-11-01_tail_diag/pyscf",
+  "jsonl": "<home>/CC-MACE/experiments/2026-10-29_label_audit/relabel/horm_pyscf_relabel.jsonl",
+  "tail_dir": "<home>/CC-MACE/experiments/2026-11-01_tail_diag/pyscf",
   "source": "both",
   "limit": "10",
   "r_c": "4.0",

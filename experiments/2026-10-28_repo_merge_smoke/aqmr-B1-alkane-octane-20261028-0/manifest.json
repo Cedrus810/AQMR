@@ -73,7 +73,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "platform": "Linux-7.3.0-4-cachyos-x86_64-with-glibc2.44",
-    "hostname": "kasuga01",
+    "hostname": "<host>",
     "pyscf": "2.14.0",
     "gpu4pyscf": "1.8.1",
     "fp32hess": "importable"

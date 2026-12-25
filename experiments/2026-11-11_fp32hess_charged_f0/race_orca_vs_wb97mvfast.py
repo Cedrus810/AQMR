@@ -26,7 +26,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 AQ = HERE.parents[1]
-WB = Path("/home/ruigengji/pyscf_wb97mv")
+WB = Path("<home>/pyscf_wb97mv")
 sys.path.insert(0, str(AQ / "src"))
 sys.path.insert(0, str(WB))
 sys.path.insert(0, str(WB / "benchmarks" / "xc"))
@@ -34,7 +34,7 @@ sys.path.insert(0, str(WB / "benchmarks" / "xc"))
 from aqmr.orca import BOHR, grad_input_text, parse_out_summary, read_engrad, read_hess  # noqa: E402
 from aqmr.systems import Geometry  # noqa: E402
 
-INDEX = "/home/ruigengji/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
+INDEX = "<home>/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
 T0 = time.time()
 
 
@@ -176,4 +176,4 @@ def main():
 if __name__ == "__main__":
     main()
     sys.stdout.flush()
-    os._exit(0)  # 2026-11-11: on fulda the process hung in GPU teardown after race.json was written
+    os._exit(0)  # 2026-11-11: on <gpu-host> the process hung in GPU teardown after race.json was written

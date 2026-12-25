@@ -9,7 +9,7 @@
       "aqmr_wb97mv": 771,
       "pyscf_cpu_analytic": 1278
     },
-    "source_process_times": "/home/ruigengji/AQMR/experiments/2026-11-11_label_wb97mv/compare_183/chain.log",
+    "source_process_times": "<repo>/experiments/2026-11-11_label_wb97mv/compare_183/chain.log",
     "aqmr_cost_ledger": {
       "n_calls": 48,
       "total_wall_s": 765.9873509815661,
@@ -31,7 +31,7 @@
       "diagnostics_fraction": 0.0,
       "scf_iters_total": 675
     },
-    "aqmr_ledger_source": "/home/ruigengji/AQMR/experiments/2026-11-11_label_wb97mv/compare_183/aqmr_wb97mv/aqmr-LABEL-charged-oxocarb_cat_opt_03-20261111-0/cost.json",
+    "aqmr_ledger_source": "<repo>/experiments/2026-11-11_label_wb97mv/compare_183/aqmr_wb97mv/aqmr-LABEL-charged-oxocarb_cat_opt_03-20261111-0/cost.json",
     "whole_job_aqmr_over_orca_ratio": 4.849056603773585,
     "orca_displaced_gradients": 42,
     "orca_reference_gradients": 1,
@@ -39,7 +39,7 @@
     "orca_159_div_43_s": 3.697674418604651,
     "orca_159_div_43_meaning": "job-amortized throughput cost, NOT individual gradient latency",
     "orca_reduction": "48 minus 6 from translation invariance; observed point group C1",
-    "orca_log_source": "/home/ruigengji/AQMR/experiments/2026-11-11_label_wb97mv/compare_183/orca_numfreq/w1_config__oxocarb_cat_opt_03.out",
+    "orca_log_source": "<repo>/experiments/2026-11-11_label_wb97mv/compare_183/orca_numfreq/w1_config__oxocarb_cat_opt_03.out",
     "old_standalone_40_core_displaced_latency_s": {
       "orca": {
         "plus": 21.214293241500854,
@@ -50,10 +50,10 @@
         "minus": 21.013368606567383
       }
     },
-    "standalone_source": "/home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/race/oxocarb_cat_opt_03/race.json",
+    "standalone_source": "<repo>/experiments/2026-11-11_fp32hess_charged_f0/race/oxocarb_cat_opt_03/race.json",
     "standalone_caveat": "independent cold EnGrad jobs, no MOREAD; older fast configuration without AO cache; not NumFreq subtask timings"
   },
-  "fulda_means": {
+  "<gpu-host>": {
     "fast_warm": {
       "wall_s": 7.96882959206899,
       "scf_s": 5.152533292770386,
@@ -79,14 +79,14 @@
       "n_displaced_calls": 6
     }
   },
-  "fulda_means_source": "/home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/race/oxocarb_cat_opt_03_fulda_aocache/race.json",
-  "fulda_timing_boundary": "recorded wall starts after mol/stock_mf creation; other is a residual, not separately profiled construction time",
-  "fulda_amdahl_ideal_limits": {
+  "<gpu-host>": "<repo>/experiments/2026-11-11_fp32hess_charged_f0/race/oxocarb_cat_opt_03_fulda_aocache/race.json",
+  "<gpu-host>": "recorded wall starts after mol/stock_mf creation; other is a residual, not separately profiled construction time",
+  "<gpu-host>": {
     "eliminate_scf_speedup": 1.9272957957825358,
     "eliminate_other_speedup": 1.281780244159711,
     "caveat": "arithmetic upper limits for recorded workload; not measured optimization speedups"
   },
-  "fulda_four_worker_fd": {
+  "<gpu-host>": {
     "workers": 4,
     "threads_per_worker": 6,
     "n_displaced_grads": 36,
@@ -95,13 +95,13 @@
     "per_grad_s_median": 11.794598698616028,
     "cycles_median": 11.0
   },
-  "fulda_four_worker_source": "/home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/parfd/oxocarb_cat_opt_03_w4b/result.json",
+  "<gpu-host>": "<repo>/experiments/2026-11-11_fp32hess_charged_f0/parfd/oxocarb_cat_opt_03_w4b/result.json",
   "analytic_panel": {
     "n_frames": 33,
     "median_orca_over_analytic_job_ratio": 11.878076945249717,
     "median_frequency_mad_cm1": 1.7420319710353926,
     "negative_mode_count_matches": 32,
     "caveat": "cross-machine and cross-protocol comparison; not a matched-resource speedup",
-    "source": "/home/ruigengji/AQMR/experiments/2026-11-11_fp32hess_charged_f0/analytic/panel_df/summary_vs_numfreq.json"
+    "source": "<repo>/experiments/2026-11-11_fp32hess_charged_f0/analytic/panel_df/summary_vs_numfreq.json"
   }
 }

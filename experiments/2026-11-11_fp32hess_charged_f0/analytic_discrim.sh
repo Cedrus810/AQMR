@@ -2,9 +2,9 @@
 # Error-source check on the worst panel frames (+1 control): one setting changed at a time vs the panel
 # baseline (gpu4pyscf DF, grids 3, nlcgrids 1).  Resumable: a variant/frame with a result json is skipped.
 set -uo pipefail
-cd /home/ruigengji/AQMR
+cd ${AQMR_ROOT:-$HOME/AQMR}
 D=experiments/2026-11-11_fp32hess_charged_f0
-PY=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+PY=$HOME/miniforge3/envs/pyscf-env/bin/python
 FRAMES="w1_config:methyl_an_opt_01 w1_config:enolate_an_opt_01 w1_config:cyanomethyl_an_opt_01 w1_config:allyl_cat_opt_01 w1_config:acetaldehyde_opt_01 w1_config:methylamine_opt_01"
 declare -A V=( [nlc3]="--df --nlcgrids 3" [grids4]="--df --grids 4" [nodf]="" )
 for v in nlc3 grids4 nodf; do

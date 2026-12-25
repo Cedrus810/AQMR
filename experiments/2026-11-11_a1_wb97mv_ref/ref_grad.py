@@ -18,11 +18,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 AQ = HERE.parents[1]
 sys.path.insert(0, str(AQ / "src"))
-sys.path.insert(0, "/home/ruigengji/pyscf_wb97mv")
+sys.path.insert(0, "<home>/pyscf_wb97mv")
 
 from aqmr.orca import BOHR, read_hess  # noqa: E402
 
-INDEX = "/home/ruigengji/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
+INDEX = "<home>/CC-MACE/experiments/2026-11-11_gold_hessian_index/gold_index.json"
 
 
 def p_ref_gradient(atoms, x_bohr, charge, mult, basis="def2-tzvpd"):

@@ -49,8 +49,8 @@
 > **权威执行文档:[HANDOFF_2026-11-11.md](HANDOFF_2026-11-11.md)**(必读清单、逐门期望值与红线、异常处理总则、未确认清单)。下节是其摘要。
 
 ```bash
-cd /home/ruigengji/AQMR
-PY=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+cd <repo>
+PY=<home>/miniforge3/envs/pyscf-env/bin/python
 EXP=experiments/2026-11-11_p0_relabel_bridge
 
 # 0) 离线测试(计算节点,或按你对登录节点的裁量——纯 numpy,秒级)

@@ -79,7 +79,7 @@ def _level_to_protocol(level: str) -> dict:
     raw string travels along untouched.  NOTE (CC-MACE HANDOFF_2026-11-11
     §3A): the machine name inside the level string ("183, pyscf-env") is
     UNRELIABLE - wave1 frames were actually computed across
-    yayoi45/183/181/fulda/180 (duplicate-frame energy spread 1e-10..4e-5 eV).
+    <login-node>/183/181/<gpu-host>/180 (duplicate-frame energy spread 1e-10..4e-5 eV).
     Host attribution therefore stays 'unknown' here; the per-machine
     assignment lives in the label_audit README §4, not in this field."""
     p = {"level_string": level, "hessian": "analytic",

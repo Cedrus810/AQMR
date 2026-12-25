@@ -1,5 +1,5 @@
 #!/bin/zsh
-# PBS 模板。只改标了 ← 的几处，其余不动。来源：/home/ruigengji/E3D/learn_thermal.zsh 头部（跑通过）。
+# PBS 模板。只改标了 ← 的几处，其余不动。来源：$HOME/E3D/learn_thermal.zsh 头部（跑通过）。
 # 不加 set -u（mamba activate 遇到未定义变量会退出）；不夹带冒烟/测试步骤。
 # 提交：qsub job.zsh
 # #PBS 行末尾不能带注释（qsub 报 directive error，2026-10-23 实测），要改的项说明写在上一行：
@@ -13,18 +13,18 @@
 # ← -N：作业名
 #PBS -N c1_C8L1_cg8
 test $PBS_O_WORKDIR && cd $PBS_O_WORKDIR
-. /home/apps/Modules/init/profile.sh
-export MODULEPATH=/home/ruigengji/modulefiles:$MODULEPATH
+. $HOME/Modules/init/profile.sh
+export MODULEPATH=$HOME/modulefiles:$MODULEPATH
 # module load CUDA                                         # ← 只有 pyscf-env 需要（用户印象，未核实），其他环境别加
 
-export MAMBA_EXE=/home/ruigengji/miniforge3/bin/mamba
-export MAMBA_ROOT_PREFIX=/home/ruigengji/miniforge3
-source /home/ruigengji/miniforge3/etc/profile.d/mamba.sh
+export MAMBA_EXE=$HOME/miniforge3/bin/mamba
+export MAMBA_ROOT_PREFIX=$HOME/miniforge3
+source $HOME/miniforge3/etc/profile.d/mamba.sh
 mamba activate pyscf-env                                   # ← 环境名
 
-cd /home/ruigengji/FP32_Hessian                            # ← 项目目录
+cd $HOME/FP32_Hessian                            # ← 项目目录
 export OMP_NUM_THREADS=48 MKL_NUM_THREADS=48               # ← 等于 ncpus
-P=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python     # ← 和环境名一起改
+P=$HOME/miniforge3/envs/pyscf-env/bin/python     # ← 和环境名一起改
 echo "=== $(date '+%F %T')  host $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 

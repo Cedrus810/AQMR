@@ -78,7 +78,7 @@ def main() -> None:
     ap.add_argument("--rate-s", type=float, default=75.0,
                     help="per-gradient wall estimate for --plan")
     ap.add_argument("--wave1-root",
-                    default="/home/ruigengji/CC-MACE/experiments/2026-11-10_multistate_labels")
+                    default="<home>/CC-MACE/experiments/2026-11-10_multistate_labels")
     ap.add_argument("--out-root", default=str(HERE))
     args = ap.parse_args()
 

@@ -9,7 +9,7 @@ for p in (AQ / "src", AQ / "FP32_Hessian" / "src", AQ / "experiments" / "2026-11
 from aqmr.orca import read_hess, BOHR, EH_BOHR2_TO_EV_A2
 from prior_gold import masses_from_hess
 from fp32hess.metrics import compare
-gp = Path("/home/ruigengji/CC-MACE/experiments/2026-11-10_multistate_labels/out/nf_oxocarb_cat_opt_03.hess")
+gp = Path("<home>/CC-MACE/experiments/2026-11-10_multistate_labels/out/nf_oxocarb_cat_opt_03.hess")
 gold = read_hess(gp); X = gold.geometry.coords_ang / BOHR; m = masses_from_hess(gp)
 S = np.load(HERE / "gate2" / "Strict_P4" / "H.npy")
 rows = {}

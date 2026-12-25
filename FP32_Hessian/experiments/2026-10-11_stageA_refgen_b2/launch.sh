@@ -3,7 +3,7 @@
 #   e.g. launch.sh "16 gen_ref.py alkane 16 L1" "16 gen_ref_xtb.py diamondoid 6.75"
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/home/ruigengji/miniforge3/envs/pyscf-env/bin/python
+PY=$HOME/miniforge3/envs/pyscf-env/bin/python
 for job in "$@"; do
   read -r th script args <<< "$job"
   tag="${script%.py}_$(echo "$args" | tr ' ' '_')"

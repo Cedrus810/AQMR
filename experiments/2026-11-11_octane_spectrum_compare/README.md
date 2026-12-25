@@ -7,8 +7,8 @@
 ## 运行
 
 ```bash
-cd /home/ruigengji/AQMR
-PYTHONPATH=src /home/ruigengji/miniforge3/envs/pyscf-env/bin/python \
+cd <repo>
+PYTHONPATH=src <home>/miniforge3/envs/pyscf-env/bin/python \
     experiments/2026-11-11_octane_spectrum_compare/compare_octane_runs.py
 ```
 

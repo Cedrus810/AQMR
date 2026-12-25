@@ -1,9 +1,9 @@
 import sys, time, multiprocessing
-sys.path.insert(0, "/home/ruigengji/FP32_Hessian/scripts")
+sys.path.insert(0, "<home>/FP32_Hessian/scripts")
 import numpy as np
 import c1_real as c
 if __name__ == "__main__":
-    wd = "/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0"
+    wd = "<home>/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L0"
     mol = c.load_opt_mol(wd, "sto-3g", 16000)
     x = mol.atom_coords().reshape(-1).copy(); x[5] += 0.005
     syms = [mol.atom_symbol(i) for i in range(mol.natm)]

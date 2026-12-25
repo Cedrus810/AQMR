@@ -42,7 +42,7 @@
 | AQMR 接线 | `directions.coloring_directions`、`recovery.FP32HessRecovery`、`response.ResponseDriver`(双侧/单侧/double4 + JSONL 逐调用日志 + g0 共享)、`backends.PySCFBackend`(RKS/UKS、dm 缓存、grid_response 施加)。 |
 | stageC1 L0/L1(C8H18,HF/STO-3G 与 B3LYP/def2-SVP,PySCF) | 双侧 h=0.005 可用(fd2 全笛卡尔 vs 解析 H:MAD 0.021/0.30 cm⁻¹);**单侧 h=0.005 不行**(MAD 1.5/1.26,max 9.3/13.3,出现伪负模态);warm-start SCF 偏置必须冷启动或紧判据压制;PySCF 解析梯度与解析 H 有 grid-response 不一致地板(~3.5e-5 Eh/bohr²,相对 ~1e-4),`grid_response=True` 使 FD H 对称但偏离解析 H。 |
 | octane 三 run(2026-10-19/20,B3LYP-D3BJ/def2-SVP) | 着色恢复端到端跑通:BASE(着色+fp32hess 恢复,p_fast)110 次梯度、holdout max 1.63e-3、72 模式 0 负频;REF(全笛卡尔 p_ref)164 次、holdout 5.4e-6。**两谱对比(freq_comparison)未做**——恢复谱 vs 参考谱的精度是本路线当前最大的未验收项。 |
-| wave1 实测费率(ORCA 6.1.1,yayoi45/183) | EnGrad 约 50 s(原子数口径未注明);NumFreq:8 原子约 140 s、14 原子 995–1329 s、19 原子约 1690 s。 |
+| wave1 实测费率(ORCA 6.1.1,<login-node>/183) | EnGrad 约 50 s(原子数口径未注明);NumFreq:8 原子约 140 s、14 原子 995–1329 s、19 原子约 1690 s。 |
 | PySCF 源码(pyscf-env 2.14,只读检查) | `grad/rks.py`、`hessian/rks.py` 含 wb97m/VV10(NLC)代码路径,含 grid_response;UKS 侧文件存在。**梯度可用性待冒烟**【未核实】。 |
 
 ## 4. 关键设计决定
@@ -164,6 +164,6 @@ M1 代码包已写完、未运行(静态验证:py_compile 全过、离线测试 
 | `experiments/2026-11-11_fp32hess_charged_f0/step_matrix.py` | F0④:h × conv_tol × 冷/暖 × stencil 矩阵,对拍 gold NumFreq H;log-log 斜率诊断区分截断/噪声/系统偏置(C1 口径);`--plan` 先报价 |
 | `experiments/2026-11-11_octane_spectrum_compare/compare_octane_runs.py` | 挂账验收项:BASE/B1 vs REF 谱对拍(`freq_comparison`,离线秒级)——恢复谱 vs 真参考的第一个实测数 |
 
-GPU 说明(用户 2026-11-11:"gpu 操纵 hessian 就可能了"):GPU 对本路线的杠杆在**探针源**(gpu4pyscf)与 **H_base 先验**(模型 Hessian 本来就在 GPU 上);恢复线性代数本身是毫秒级,无需 GPU。`--backend gpu4pyscf` 已接通(经 `to_gpu()`,失败干净报错);已知前科:2080 Ti 上 gpu4pyscf 1.8.1 无 kernel,5090(fulda)未核实——GPU 轨何时能当主轨,由冒烟实测,不预设。
+GPU 说明(用户 2026-11-11:"gpu 操纵 hessian 就可能了"):GPU 对本路线的杠杆在**探针源**(gpu4pyscf)与 **H_base 先验**(模型 Hessian 本来就在 GPU 上);恢复线性代数本身是毫秒级,无需 GPU。`--backend gpu4pyscf` 已接通(经 `to_gpu()`,失败干净报错);已知前科:2080 Ti 上 gpu4pyscf 1.8.1 无 kernel,5090(<gpu-host>)未核实——GPU 轨何时能当主轨,由冒烟实测,不预设。
 
 `--list` 实测(纯读 manifest):**501 个 gold 位移 Hessian 在盘**,510 构型 / 31 体系 / 4 种 (Q,M) 条件(oxocarb_cat 7/16 尾巴)——F1 参考面板现成,零新 QM。

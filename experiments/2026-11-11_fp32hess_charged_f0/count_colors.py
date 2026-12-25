@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 from aqmr.orca import read_hess
 from aqmr.systems import Geometry, load_fp32hess, read_xyz
 
-DEFAULT_WAVE1 = "/home/ruigengji/CC-MACE/experiments/2026-11-10_multistate_labels"
+DEFAULT_WAVE1 = "<home>/CC-MACE/experiments/2026-11-10_multistate_labels"
 BONDI = {"H": 1.20, "C": 1.70, "N": 1.55, "O": 1.52}   # Angstrom
 
 

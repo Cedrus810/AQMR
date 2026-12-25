@@ -22,7 +22,7 @@ Usage (compute node):
   PYTHONPATH=src python experiments/2026-11-11_fp32hess_charged_f0/run_m1.py \
       --id acetaldehyde_opt_01 --backend pyscf
 ORCA track (181 example):
-  ORCA_CMD=/home/ruigengji/ORCA611/orca CCM_ORCA_NPROCS=36 \
+  ORCA_CMD=<home>/ORCA611/orca CCM_ORCA_NPROCS=36 \
   PYTHONPATH=src python experiments/2026-11-11_fp32hess_charged_f0/run_m1.py \
       --id acetaldehyde_opt_01 --backend orca --smoke
 """
@@ -49,7 +49,7 @@ from aqmr.recovery import FP32HessRecovery, holdout_validation
 from aqmr.response import ResponseDriver
 from aqmr.systems import Geometry, MoleculeSpec
 
-DEFAULT_WAVE1 = "/home/ruigengji/CC-MACE/experiments/2026-11-10_multistate_labels"
+DEFAULT_WAVE1 = "<home>/CC-MACE/experiments/2026-11-10_multistate_labels"
 NEG_THRESH_EV_A2 = -1e-6   # HIP convention for negative-mode counting
 
 

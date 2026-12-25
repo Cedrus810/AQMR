@@ -1,5 +1,5 @@
 import os, sys, time
-sys.path.insert(0, "/home/ruigengji/FP32_Hessian/src")
+sys.path.insert(0, "<home>/FP32_Hessian/src")
 from pyscf import gto, dft
 from fp32hess import geom
 T0 = time.time()

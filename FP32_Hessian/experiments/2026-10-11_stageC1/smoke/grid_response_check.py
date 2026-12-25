@@ -4,12 +4,12 @@ Without grid response the gradient is not an exact derivative of E, so u.(FD H v
 With grid_response=True the FD Hessian should be symmetric. Also report rms|FD H u - H_ref u| for both.
 """
 import multiprocessing, os, sys, time
-sys.path.insert(0, "/home/ruigengji/FP32_Hessian/scripts")
+sys.path.insert(0, "<home>/FP32_Hessian/scripts")
 import numpy as np
 import c1_real as c
 from pyscf import gto
 
-WD = "/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L1"
+WD = "<home>/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L1"
 T0 = time.time()
 h = 0.005
 

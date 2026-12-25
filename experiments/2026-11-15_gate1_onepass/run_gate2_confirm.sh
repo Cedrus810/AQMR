@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd /home/ruigengji/AQMR
+cd ${AQMR_ROOT:-$HOME/AQMR}
 D=experiments/2026-11-15_gate1_onepass
-PY=/home/korakuen/micromamba/envs/pyscf-env/bin/python
+PY=$HOME/micromamba/envs/pyscf-env/bin/python
 export PYTHONPYCACHEPREFIX=/tmp/pycache_pyscf_wb97mv OPENBLAS_NUM_THREADS=1
 for i in 2 3; do
   o=$D/gate2/A2g_P4_r$i

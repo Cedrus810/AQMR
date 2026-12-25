@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-PKG = Path("/home/ruigengji/pyscf_wb97mv/pyscf_wb97mv_fast/gpu")
+PKG = Path("<home>/pyscf_wb97mv/pyscf_wb97mv_fast/gpu")
 HERE = Path(__file__).resolve().parent
 EVAL_OLD_COMMENT = "# FP64: see AoEvaluator.eval"
 
@@ -40,7 +40,7 @@ EDITS = {
 class AoCache:
     \"\"\"Opt-in device cache of per-block AO values (deriv=1), added 2026-11-11 for
     many small molecules (AQMR Hessian probes): at nao ~160 the per-cycle AO
-    re-evaluation is launch-overhead bound (fulda 5090 profile: 4.6 of ~8 s per
+    re-evaluation is launch-overhead bound (<gpu-host> 5090 profile: 4.6 of ~8 s per
     gradient).  Deviates from spec section 7 (AO streamed, never stored), so it
     is off by default.
 

@@ -43,9 +43,9 @@ from aqmr.relabel_bridge import (
     frame_manifest, read_relabel_jsonl, read_tail_diag, write_frame_npz,
 )
 
-DEFAULT_JSONL = ("/home/ruigengji/CC-MACE/experiments/2026-10-29_label_audit/"
+DEFAULT_JSONL = ("<home>/CC-MACE/experiments/2026-10-29_label_audit/"
                  "relabel/horm_pyscf_relabel.jsonl")
-DEFAULT_TAIL = "/home/ruigengji/CC-MACE/experiments/2026-11-01_tail_diag/pyscf"
+DEFAULT_TAIL = "<home>/CC-MACE/experiments/2026-11-01_tail_diag/pyscf"
 
 
 def main() -> None:

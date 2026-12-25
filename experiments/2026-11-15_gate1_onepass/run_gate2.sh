@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Gate 2 chain on 183, one job at a time.  Resumable: a step whose result.json exists is skipped.
 set -uo pipefail
-cd /home/ruigengji/AQMR
+cd ${AQMR_ROOT:-$HOME/AQMR}
 D=experiments/2026-11-15_gate1_onepass
-PY=/home/korakuen/micromamba/envs/pyscf-env/bin/python
+PY=$HOME/micromamba/envs/pyscf-env/bin/python
 export PYTHONPYCACHEPREFIX=/tmp/pycache_pyscf_wb97mv OPENBLAS_NUM_THREADS=1
 step() {  # step <name> <variant> <workers>
   o=$D/gate2/$1

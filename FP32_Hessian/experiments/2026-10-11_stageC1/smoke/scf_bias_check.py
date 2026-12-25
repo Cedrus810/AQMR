@@ -6,12 +6,12 @@ Configs: (a) conv_tol 1e-10 default conv_tol_grad (=1e-5), warm   [= the noise r
 If (b) and (c) drop well below (a): SCF bias. If all stay at ~2.5e-5..5e-5: the reference Hessian.
 """
 import multiprocessing, os, sys, time
-sys.path.insert(0, "/home/ruigengji/FP32_Hessian/scripts")
+sys.path.insert(0, "<home>/FP32_Hessian/scripts")
 import numpy as np
 import c1_real as c
 from pyscf import gto, lib
 
-WD = "/home/ruigengji/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L1"
+WD = "<home>/FP32_Hessian/experiments/2026-10-11_stageC1/alkC8L1"
 T0 = time.time()
 
 
